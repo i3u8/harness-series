@@ -1,0 +1,32 @@
+################ codex 174
+$ codex exec  "RUN:echo ok"
+exec
+/bin/bash -lc 'echo ok' in /workspace/harness-series/2026-12-13/proj
+Tool output was:
+Tool output was:
+  -> PLUGIN_DATA/calls: none ; data dirs: 
+$ codex exec --dangerously-bypass-hook-trust "RUN:echo ok"
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+exec
+/bin/bash -lc 'echo ok' in /workspace/harness-series/2026-12-13/proj
+Tool output was:
+Tool output was:
+  -> PLUGIN_DATA/calls: none ; data dirs: 
+################ codex 177
+$ codex exec  "RUN:echo ok"
+exec
+/bin/bash -lc 'echo ok' in /workspace/harness-series/2026-12-13/proj
+Tool output was:
+Tool output was:
+  -> PLUGIN_DATA/calls: none ; data dirs: agent-plugins 
+$ codex exec --dangerously-bypass-hook-trust "RUN:echo ok"
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'echo ok' in /workspace/harness-series/2026-12-13/proj
+Tool output was:
+Tool output was:
+  -> PLUGIN_DATA/calls: 1 ; data dirs: agent-plugins 

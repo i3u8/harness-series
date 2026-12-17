@@ -1,0 +1,9 @@
+# config.toml: approval_policy = "never"
+$ codex exec -c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"' "say hi"
+approval: on-request
+$ codex exec resume --last "say hi again"      # no overrides
+approval: on-request
+$ codex exec resume --last -c approval_policy='"never"' "third"
+approval: never
+$ codex exec resume --last "fourth"      # no overrides
+approval: never

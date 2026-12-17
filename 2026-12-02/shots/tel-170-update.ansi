@@ -1,0 +1,32 @@
+   [2m(https://github.com/earendil-works/pi/pull/12523)[0m by [38;5;4m@acmerfight[2m[39m (https://github.com/acmerfight)[0m)
+ [38;5;5m- [39mFixed [38;5;5mapp.message.followUp[39m (Alt+Enter) ignoring an open autocomplete menu and queuing the half-typed text.
+   It now applies the selected suggestion like Enter: a completed command name is queued, and other
+   completions are inserted without queuing
+ [38;5;5m- [39mFixed running [38;5;5m![39m commands showing the wrong cancel shortcut. The hint now names the configured
+   [38;5;5mapp.interrupt[39m key ([38;5;4m#12518[2m[39m (https://github.com/earendil-works/pi/pull/12518)[0m by [38;5;4m@acmerfight[2m[39m
+[0m   [2m(https://github.com/acmerfight)[0m)
+ [38;5;5m- [39mFixed [38;5;5m!![39m commands counting toward the context estimate even though the model never sees them. Large
+   outputs no longer trigger early compaction or crowd out recent history ([38;5;4m#12513[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12513)[0m)
+ [38;5;5m- [39mFixed Kitty images disappearing in Konsole and regular mode clearing the screen and scrollback when an
+   appended image extended past the bottom of the screen ([38;5;4m#12548[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12548)[0m)
+ [38;5;5m- [39mFixed Amazon Bedrock Kimi K3.1 and GLM 5.3 ignoring the selected thinking level ([38;5;4m#12462[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12462)[0m). Kimi K3 and K3.1 also no longer send earlier
+   reasoning back to Bedrock, which could make later turns fail
+ [38;5;5m- [39mFixed GitHub Copilot models using [38;5;5mopenai-completions[39m losing their reasoning state between turns ([38;5;4m#12418[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12418)[0m)
+ [38;5;5m- [39mFixed codemode image generation reporting success for failed OpenRouter responses. Image and classifier
+   usage now includes reasoning tokens when reported; image usage distinguishes image output tokens, and
+   OpenRouter costs use the reported total or the model's image output rate when estimating
+
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[39m [38;5;3mWarning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys on` to
+[39m [38;5;3m~/.tmux.conf and restart tmux.[39m
+
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[7m[39m [0m
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[2m[39m/workspace/harness-series/2026-12-02/proj[0m
+[2m0.0%/128k (auto)                                                                (mock) claude-mock-plain • low

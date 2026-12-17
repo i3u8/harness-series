@@ -1,0 +1,48 @@
+{
+  "customApiKeyResponses": {
+    "approved": [
+      "-for-local-mock-0000"
+    ],
+    "rejected": []
+  },
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "2.1.348",
+  "projects": {
+    "/workspace/harness-series/2026-12-16/sb/e4-auto/proj": {
+      "hasTrustDialogAccepted": true,
+      "allowedTools": []
+    }
+  },
+  "firstStartTime": "2026-12-16T01:06:37.529Z",
+  "firstStartVersion": "2.1.348",
+  "machineID": "e6daac8174ea4e80ad7e6a1fbdbe034dd5ed5e3dc09eae1cf6a1b33b6903fa66",
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "cb9e800b0d0ff01b7a4a5d5c617691e47f9aa127699038b8ee08012b6f548596",
+  "pluginUsage": {
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383197591,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383197591,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383197591,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-verbs@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383197591,
+      "lastUsedNumStartups": 0
+    }
+  },
+  "lowerAutoWindowAskedOf": [
+    "cb9e800b0d0ff01b7a4a5d5c617691e47f9aa127699038b8ee08012b6f548596"
+  ]
+}

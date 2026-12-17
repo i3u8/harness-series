@@ -1,0 +1,23 @@
+$ bin/claude --version && bin/claude --help | grep -A1 -E "^  --autocompact"
+2.1.327 (Claude Code)
+  --autocompact <auto|tokens>           Auto-compact window size (auto, or at
+                                        least 100k tokens)
+
+$ bin/codex --version && bin/codex features list | grep -E "^(unified_exec|multi_agent|multi_agent_v2|async_compaction|wake_on_agent_messages) "
+codex-cli 0.169.1
+async_compaction                         under development  false
+multi_agent                              deprecated         true
+multi_agent_v2                           stable             false
+unified_exec                             stable             true
+wake_on_agent_messages                   under development  false
+
+$ bin/gemini --version && grep -rhoE "DEFAULT_COMPRESSION_THRESHOLD = [0-9.]+|shellToolInactivityTimeout \?\? [0-9]+" tools/node_modules/@google/gemini-cli/bundle | sort -u
+0.68.0
+DEFAULT_COMPRESSION_THRESHOLD = 0.5
+shellToolInactivityTimeout ?? 300
+
+$ bin/qwen --version && grep -rhoE "DEFAULT_PCT=[0-9.]+|AUTOCOMPACT_BUFFER=[0-9e]+" tools/node_modules/@qwen-code/qwen-code/chunks | sort -u
+0.28.0
+AUTOCOMPACT_BUFFER=13e3
+DEFAULT_PCT=.85
+

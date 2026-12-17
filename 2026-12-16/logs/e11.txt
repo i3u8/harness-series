@@ -1,0 +1,26 @@
+################ 346  allow: Bash(rm *)   $ rm a.tmp
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+left: b.tmp 
+################ 346  allow: Bash(rm *)   $ ls *.tmp | xargs rm
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+left: 
+################ 347  allow: Bash(rm *)   $ rm a.tmp
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+left: b.tmp 
+################ 347  allow: Bash(rm *)   $ ls *.tmp | xargs rm
+MOCK: got tool_result (is_error=True): This Bash command contains multiple operations. The following part requires approval: xargs rm
+[exit=0]
+left: a.tmp b.tmp 
+################ 348  allow: Bash(rm *)   $ rm a.tmp
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+left: b.tmp 
+################ 348  allow: Bash(rm *)   $ ls *.tmp | xargs rm
+MOCK: got tool_result (is_error=True): This Bash command contains multiple operations. The following part requires approval: xargs rm
+
+Permission rules already allow rm, but not through xargs. Run rm itself instead, with each file's path written out (no wildcards, braces or $(...)).
+[exit=0]
+left: a.tmp b.tmp 

@@ -1,0 +1,3 @@
+OSC 7577 [mac ok] pid=2862275  time=1796173891  argv=["pi", "--agent-dir", "/workspace/harness-series/2026-12-02/sb/osc-170-plain/agent", "--session", "01a2344e-608c-755b-876f-b076fb6896f4"]  cwd=/workspace/harness-series/2026-12-02/proj
+OSC 7577 [mac ok] pid=2862275  time=1796173905  clear=1
+--- exit hint: pi --agent-dir /workspace/harness-series/2026-12-02/sb/osc-170-plain/agent --session 01a2344e-608c-755b-876f-b076fb6896f4

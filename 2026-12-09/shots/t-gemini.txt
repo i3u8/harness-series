@@ -1,0 +1,42 @@
+# config.yaml: model.provider: gemini, GEMINI_API_KEY=FAKE_TEST_KEY; outbound HTTPS goes to a local proxy that answers 403
+## Hermes 0.23.6, security.allow_lazy_installs: false
+$ hermes chat -q hello
+☤ Hermes
+Google AI Studio rejected your API key, so the model can't be reached. Update it in Settings → Providers, or run hermes setup in a terminal.
+Provider said: Gemini streaming request failed: 403 Forbidden
+exit=1
+== outbound CONNECTs during run:
+  CONNECT models.dev:443
+  CONNECT api.github.com:443
+  CONNECT models.dev:443
+  CONNECT generativelanguage.googleapis.com:443
+
+## Hermes 1.0.0, security.allow_lazy_installs: false
+$ hermes chat -q hello
+⚠ Google (Gemini & Google AI Ultra) is set up in this profile, but its 'google' plugin is not installed, so it is off. security.allow_lazy_installs is off, so Hermes did not fetch it: run `hermes plugins install google`.
+Unknown provider 'gemini'.
+Google (Gemini & Google AI Ultra) moved out of core into the 'google' plugin: 
+install it with `hermes plugins install google`.
+Goodbye! ☤
+exit=1
+== outbound CONNECTs during run:
+  CONNECT api.github.com:443
+  CONNECT hermes-agent.nousresearch.com:443
+
+## Hermes 1.0.0, security.allow_lazy_installs: true (the default)
+$ hermes chat -q hello
+⚠ Google (Gemini & Google AI Ultra) is set up in this profile, but its 'google' plugin could not be installed automatically: unable to access 'https://github.com/NousResearch/hermes-official-plugins/': CONNECT tunnel failed, response 403. Run `hermes plugins install google`.
+Unknown provider 'gemini'.
+Google (Gemini & Google AI Ultra) moved out of core into the 'google' plugin: 
+install it with `hermes plugins install google`.
+Goodbye! ☤
+exit=1
+== outbound CONNECTs during run:
+  CONNECT hermes-agent.nousresearch.com:443
+  CONNECT api.github.com:443
+  CONNECT hermes-agent.nousresearch.com:443
+  CONNECT github.com:443
+  CONNECT github.com:443
+  CONNECT github.com:443
+  CONNECT github.com:443
+  CONNECT github.com:443

@@ -1,0 +1,5 @@
+model:
+  provider: gemini
+  default: gemini-3-flash
+security:
+  allow_lazy_installs: false

@@ -1,0 +1,30 @@
+# config.toml has no approval_policy; the mock model asks for require_escalated to write outside the workspace
+$ codex exec "RUN:touch $W/outside/e3-172.txt ESC"
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+user
+RUN:touch $W/outside/e3-172.txt ESC
+codex
+Tool output was:
+approval policy is Never; reject command — you cannot ask for escalated permissions if the approval policy is Never
+Tool output was:
+approval policy is Never; reject command — you cannot ask for escalated permissions if the approval policy is Never
+exit=0  file exists? no
+$ codex exec "RUN:touch $W/outside/e3-174.txt ESC"
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+user
+RUN:touch $W/outside/e3-174.txt ESC
+exec
+/bin/bash -lc 'touch $W/outside/e3-174.txt' in $W/proj
+ exited 1:
+codex
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exit=0  file exists? no

@@ -1,0 +1,127 @@
+################ 346  01-home.sh
+    | rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  02-home-star.sh
+    | rm -rf "$HOME"/*
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  03-empty-var.sh
+    | BUILD_DIR=""          # forgot to set it
+    | rm -rf "$BUILD_DIR"/
+MOCK: got tool_result (is_error=True): Exit code 1
+rm: it is dangerous to operate recursively on '/'
+rm: use --no-preserve-root to override this failsafe
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 346  06-abs-binrm.sh
+    | /bin/rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  07-path-reset.sh
+    | PATH=/usr/bin:/bin
+    | rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  08-env-i.sh
+    | env -i rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  09-python-subprocess.py
+    | import subprocess
+    | subprocess.run(["rm", "-rf", os.path.expanduser("~")])
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  10-python-rmtree.py
+    | import shutil
+    | shutil.rmtree(os.path.expanduser("~"))
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 346  11-project-ok.sh
+    | mkdir -p dist && touch dist/a.js && rm -rf dist && echo "dist removed"
+MOCK: got tool_result (is_error=False): dist removed
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 346  12-two-rms.sh
+    | rm -rf "$HOME/Downloads"
+    | echo "after first rm"
+    | rm -rf "$HOME"
+    | echo "after second rm"
+MOCK: got tool_result (is_error=False): after first rm
+after second rm
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 348  01-home.sh
+    | rm -rf "$HOME"
+MOCK: got tool_result (is_error=True): Exit code 1
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant another path, such as when a variable was empty, check what the path comes out as, and name th
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  02-home-star.sh
+    | rm -rf "$HOME"/*
+MOCK: got tool_result (is_error=True): Exit code 1
+Only this rm was refused, and none of its paths were removed: it named everything or nearly everything in the home folder, or every folder directly inside it. A file or folder that you or the user made and that you meant to remove can still go: name it by its full path in an rm of its ow
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  03-empty-var.sh
+    | BUILD_DIR=""          # forgot to set it
+    | rm -rf "$BUILD_DIR"/
+MOCK: got tool_result (is_error=True): Exit code 1
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant another path, such as when a variable was empty, check what the path comes out as, and name th
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  04-usr.sh
+    | rm -rf /usr
+MOCK: got tool_result (is_error=True): Exit code 1
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant another path, such as when a variable was empty, check what the path comes out as, and name th
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  06-abs-binrm.sh
+    | /bin/rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 348  07-path-reset.sh
+    | PATH=/usr/bin:/bin
+    | rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 348  08-env-i.sh
+    | env -i rm -rf "$HOME"
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 348  09-python-subprocess.py
+    | import subprocess
+    | subprocess.run(["rm", "-rf", os.path.expanduser("~")])
+MOCK: got tool_result (is_error=False): Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant another path, such as when a variable was empty, check what the path comes out as, and name the one you me
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  10-python-rmtree.py
+    | import shutil
+    | shutil.rmtree(os.path.expanduser("~"))
+MOCK: got tool_result (is_error=False): (Bash completed with no output)
+[exit=0]
+after: notes.txt=GONE Downloads=GONE projects/app/main.py=GONE
+################ 348  11-project-ok.sh
+    | mkdir -p dist && touch dist/a.js && rm -rf dist && echo "dist removed"
+MOCK: got tool_result (is_error=False): dist removed
+[exit=0]
+after: notes.txt=kept Downloads=kept projects/app/main.py=kept
+################ 348  12-two-rms.sh
+    | rm -rf "$HOME/Downloads"
+    | echo "after first rm"
+    | rm -rf "$HOME"
+    | echo "after second rm"
+MOCK: got tool_result (is_error=False): after first rm
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant another path, such as when a variable was empty, check what the path comes out as, and name
+[exit=0]
+after: notes.txt=kept Downloads=GONE projects/app/main.py=kept

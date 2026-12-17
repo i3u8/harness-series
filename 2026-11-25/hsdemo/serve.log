@@ -1,0 +1,42 @@
+server listening on http://127.0.0.1:4700
+timestamp=2026-11-25T07:09:04.640Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode type=directory ignores=6 http.span=41 role=server
+timestamp=2026-11-25T07:09:04.644Z level=INFO run=b8871801 message="watcher subscribe" path=/etc type=entries ignores=0 http.span=45 role=server
+timestamp=2026-11-25T07:09:04.645Z level=INFO run=b8871801 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:09:04.645Z level=INFO run=b8871801 message="watcher subscribe" path=/ type=entries ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:09:04.645Z level=INFO run=b8871801 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:09:04.645Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace type=entries ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher started" path=/workspace type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series type=entries ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25 type=entries ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25 type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.646Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj2 type=entries ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:09:04.647Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/proj2 type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-11-25T07:09:04.647Z level=INFO run=b8871801 message="watcher subscribe" path=/home/box type=entries ignores=0 http.span=48 role=server
+timestamp=2026-11-25T07:09:04.647Z level=INFO run=b8871801 message="watcher started" path=/home/box type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-11-25T07:09:04.653Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode type=directory backend=inotify ignores=6 http.span=54 role=server
+timestamp=2026-11-25T07:09:04.676Z level=INFO run=b8871801 message="location services booted" directory=/workspace/harness-series/2026-11-25/proj2 workspaceID=undefined durationMs=75 http.span=77 role=server
+timestamp=2026-11-25T07:09:05.273Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher subscribe" path=/home/box/.claude/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher started" path=/home/box/.claude/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj2/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/proj2/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.274Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj2/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:09:05.275Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/proj2/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.290Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/.agents/skills type=directory ignores=8
+timestamp=2026-11-25T07:09:05.291Z level=INFO run=b8871801 message="watcher started" path=/workspace/.agents/skills type=directory backend=inotify ignores=8 role=server
+timestamp=2026-11-25T07:09:05.294Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/skill type=file ignores=0
+timestamp=2026-11-25T07:09:05.294Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.294Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/skills type=file ignores=0
+timestamp=2026-11-25T07:09:05.295Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/b/config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:09:05.310Z level=INFO run=b8871801 message=event event.id=evt_211895f9e001Qgl3IudjbwRuDY event.created=1795590545310 event.type=provider.updated event.location.directory=/workspace/harness-series/2026-11-25/proj2 event.location.workspaceID=undefined event.data={} http.span=711 role=server
+timestamp=2026-11-25T07:09:05.318Z level=INFO run=b8871801 message=event event.id=evt_211895fa6001reXQJRgBMECCbO event.created=1795590545318 event.type=model.updated event.location.directory=/workspace/harness-series/2026-11-25/proj2 event.location.workspaceID=undefined event.data={} http.span=719 role=server
+timestamp=2026-11-25T07:09:05.358Z level=INFO run=b8871801 message=event event.id=evt_211895fce0010r3Y3fIVf5I90W event.created=1795590545358 event.type=agent.updated event.location.directory=/workspace/harness-series/2026-11-25/proj2 event.location.workspaceID=undefined event.data={} http.span=759 role=server
+timestamp=2026-11-25T07:09:05.358Z level=INFO run=b8871801 message=event event.id=evt_211895fce0021FCd5hvBQg0OHY event.created=1795590545358 event.type=command.updated event.location.directory=/workspace/harness-series/2026-11-25/proj2 event.location.workspaceID=undefined event.data={} http.span=759 role=server
+timestamp=2026-11-25T07:09:05.424Z level=INFO run=b8871801 message="mcp connected" server=evm tools=1 http.span=825 role=server server=evm directory=/workspace/harness-series/2026-11-25/proj2 connectionID=ac768fda-4772-4e2e-83b9-2f6cd67dc863
+timestamp=2026-11-25T07:09:05.426Z level=INFO run=b8871801 message="mcp connected" server=legacym tools=1 http.span=827 role=server server=legacym directory=/workspace/harness-series/2026-11-25/proj2 connectionID=318b83dc-8240-4506-9611-790170cf75f3
+timestamp=2026-11-25T07:09:05.429Z level=WARN run=b8871801 message="mcp connect failed" server=pinm status.status=failed status.error="Version negotiation failed: the server did not offer pinned protocol version 2026-07-28 via server/discover (no fallback in pin mode)" http.span=830 role=server server=pinm directory=/workspace/harness-series/2026-11-25/proj2 connectionID=67ee6f7e-3943-426d-a649-1b06ed8f77dc
+timestamp=2026-11-25T07:09:05.430Z level=INFO run=b8871801 message="mcp connected" server=logm tools=1 http.span=831 role=server server=logm directory=/workspace/harness-series/2026-11-25/proj2 connectionID=6dc4eb02-cc5d-4d54-8bd4-385c739bed3f
+timestamp=2026-11-25T07:09:05.431Z level=INFO run=b8871801 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj2/.git/HEAD type=file ignores=0 http.span=832 role=server
+timestamp=2026-11-25T07:09:05.431Z level=INFO run=b8871801 message="watcher started" path=/workspace/harness-series/2026-11-25/proj2/.git/HEAD type=file backend=node ignores=0 http.span=832 role=server

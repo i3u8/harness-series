@@ -1,0 +1,4 @@
+[permissions.ws]
+extends = ":workspace"
+[permissions.ws.filesystem]
+"/workspace/harness-series/2026-12-06/sbx/w3/links/a-home" = "write"

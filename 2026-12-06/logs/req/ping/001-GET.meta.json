@@ -1,0 +1,9 @@
+{
+ "path": "/v1/models",
+ "time": 1796519028.5238948,
+ "headers": {
+  "Host": "127.0.0.1:18090",
+  "User-Agent": "curl/8.14.1",
+  "Accept": "*/*"
+ }
+}

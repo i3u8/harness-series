@@ -1,0 +1,22 @@
+{
+ "path": "/v1/responses",
+ "time": 1796519147.6107929,
+ "headers": {
+  "x-codex-exclude-stream-fields": "delta.sequence_number,reasoning.added.encrypted_content",
+  "x-codex-exclude": "tools,usage.attribution",
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-codex-window-id": "01a248e2-b51a-7a80-ba15-75ab2e1e08d9:0",
+  "x-codex-turn-metadata": "{\"installation_id\":\"06526b75-5957-44f3-8eef-430a1a72b5ba\",\"session_id\":\"01a248e2-b51a-7a80-ba15-75ab2e1e08d9\",\"thread_id\":\"01a248e2-b51a-7a80-ba15-75ab2e1e08d9\",\"agent_name\":\"/root\",\"turn_id\":\"01a248e2-b7e6-79f3-a272-eec6f92d3991\",\"window_id\":\"01a248e2-b51a-7a80-ba15-75ab2e1e08d9:0\",\"window_number\":0,\"context_window_id\":\"01a248e2-b51b-7621-b0f9-d7d557149e39\",\"request_kind\":\"turn\",\"history_initialization\":\"cold_resume\",\"root_turn_id\":\"01a248e2-b7e6-79f3-a272-eec6f92d3991\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":false,\"node_repl_disabled\":false,\"workspaces\":{\"/workspace/harness-series/2026-12-06/proj\":{\"has_changes\":true}},\"turn_started_at_unix_ms\":1796519147495,\"analytics_enabled\":false,\"model\":\"gpt-5.5\",\"reasoning_effort\":\"medium\"}",
+  "x-client-request-id": "01a248e2-b51a-7a80-ba15-75ab2e1e08d9",
+  "session-id": "01a248e2-b51a-7a80-ba15-75ab2e1e08d9",
+  "thread-id": "01a248e2-b51a-7a80-ba15-75ab2e1e08d9",
+  "accept": "text/event-stream",
+  "content-type": "application/json",
+  "authorization": "<redacted>",
+  "originator": "codex_exec",
+  "user-agent": "codex_exec/0.174.0 (Debian 13.0.0; x86_64) dumb (codex_exec; 0.174.0)",
+  "accept-encoding": "zstd,gzip",
+  "host": "127.0.0.1:18090",
+  "content-length": "41504"
+ }
+}

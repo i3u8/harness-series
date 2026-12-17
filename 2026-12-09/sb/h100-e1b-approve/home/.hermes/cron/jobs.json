@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "id": "09cb56af2a14",
+      "name": "vcs2",
+      "prompt": "RUN:timeout 20 git push origin HEAD:main 2>&1; echo PUSH_EXIT=$?",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 60,
+        "display": "every 60m"
+      },
+      "schedule_display": "every 60m",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-09T09:03:24.571402+08:00",
+      "next_run_at": "2026-12-09T10:03:24.574620+08:00",
+      "last_run_at": "2026-12-09T09:03:32.324142+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": "/workspace/harness-series/2026-12-09/sb/h100-e1b-approve/proj",
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "c29391da2f9547c19ae1466a47e2f74f"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-09T09:03:32.324504+08:00"
+}

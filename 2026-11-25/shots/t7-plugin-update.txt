@@ -1,0 +1,18 @@
+$ jq -c .plugins opencode-plugins.json
+["oc-ver-probe@^1.0.0","oc-ver-pinned@1.0.0"]
+$ npm view oc-ver-probe versions --registry http://127.0.0.1:4873/
+[ '1.0.0', '1.1.0', '1.2.0', '2.0.0' ]
+$ cat plugin-load.log
+15:02:24 oc-ver-probe setup v1.0.0
+15:02:35 oc-ver-pinned setup v1.0.0
+15:02:59 oc-ver-probe setup v1.1.0
+15:02:59 oc-ver-pinned setup v1.0.0
+15:03:14 oc-ver-probe setup v1.1.0
+15:03:14 oc-ver-pinned setup v1.0.0
+15:05:34 oc-ver-probe v1.2.0 import -> throw
+$ grep -o 'message="kept the running plugin version[^"]*" target=[^ ]* version=[^ ]*' serve-plugins.log
+message="kept the running plugin version after the new one failed to load" target=oc-ver-probe@^1.0.0 version=1.1.0
+$ curl -su opencode:$OCPW -H "$H" localhost:4701/api/plugin | jq -c '.data[] | select(.source.type=="package") | {target: .source.target, version: .source.version, status: .state.status}'
+{"target":"oc-ver-probe@^1.0.0","version":"1.1.0","status":"active"}
+{"target":"oc-ver-pinned@1.0.0","version":"1.0.0","status":"active"}
+{"target":"oc-ver-probe@^1.0.0","version":null,"status":"failed"}

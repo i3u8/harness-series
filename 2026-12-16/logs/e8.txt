@@ -1,0 +1,42 @@
+################ 346  managed hook: fail
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 346  managed hook: timeout
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 346  managed hook: badjson
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 346  managed hook: missing
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 348  managed hook: fail
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 348  managed hook: timeout
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+Warning: Your organization's UserPromptSubmit hook (command hook) failed, so the session continued without it. To see why, add --debug-file <path> to the next run.
+--- exit=0
+################ 348  managed hook: badjson
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+--- exit=0
+################ 348  managed hook: missing
+--- stdout:
+MOCK-REPLY: ok (587 chars in last user turn)
+--- stderr:
+Warning: Your organization's UserPromptSubmit hook (does-not-exist.sh) failed, so the session continued without it. To see why, add --debug-file <path> to the next run.
+--- exit=0

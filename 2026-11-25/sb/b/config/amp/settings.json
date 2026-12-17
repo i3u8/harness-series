@@ -1,0 +1,10 @@
+{
+  "amp.mcpServers": {
+    "logm": {
+      "command": "/workspace/harness-series/2026-11-25/mcp/logmcp.py",
+      "env": {
+        "MCPLOG": "/workspace/harness-series/2026-11-25/mcp/amp.log"
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+=== shutdown diagnostic @ SIGTERM ===
+--- date ---
+2026-12-09T01:02:37Z
+--- ps (top 60 by cpu, comm only) ---
+    PID    PPID USER     %CPU %MEM STAT COMMAND
+1441826 1160699 sand-ho+ 94.3 13.7 Rsl  node
+1504320      54 box      57.4  2.1 Ssl  hermes
+ 453295      54 box      27.8 17.5 Ssl  python
+ 646831      54 box      11.4  9.5 Ssl  python
+1443699 1160775 box       5.5  0.5 Ssl  node
+ 761499   15632 orbitd    2.3  0.0 Sl   orbitd
+    374      54 box       2.0  0.3 Ssl  node
+1466680 1466017 box       1.8  0.0 S    tail
+  16018      54 box       1.8  0.1 Ssl  xfce4-panel
+1443695 1160775 box       1.7  0.4 Ssl  node
+  15475   15349 box       1.3  0.0 Sl   pulseaudio
+    350      54 box       1.2  0.2 Ssl  node
+1466614      54 box       1.0  0.1 Ssl  xfce4-panel
+1466090 1466017 box       1.0  0.0 Sl   pulseaudio
+  15530   15349 box       1.0  0.4 S    Xvfb
+  15637   15349 box       0.9  0.1 S    x11vnc
+    326      54 box       0.9  0.1 S    box-websockify.
+1466309 1466017 box       0.8  0.1 S    x11vnc
+  15712   15710 box       0.8  0.1 Sl   node
+  15666   15349 box       0.8  0.1 S    box-websockify.
+  16040   16032 box       0.7  0.1 Sl   node
+  15766   15764 box       0.7  0.1 Sl   node
+  15673   15672 box       0.7  0.1 Sl   node
+  15645   15643 box       0.7  0.1 Sl   node
+  15537   15536 box       0.7  0.1 Sl   node
+  15483   15481 box       0.7  0.1 Sl   node
+  15447   15445 box       0.7  0.1 Sl   node
+  15414   15412 box       0.7  0.1 Sl   node
+1466360 1466358 box       0.6  0.1 Sl   node
+  15701   15349 box       0.6  0.0 Sl   xfwm4
+  15586      54 root      0.6  0.1 Ss   sand-memory-wat
+    464      54 box       0.6  0.4 Ssl  node
+1466634 1466630 box       0.5  0.1 Sl   node
+1466417 1466414 box       0.5  0.1 Sl   node
+1466318 1466315 box       0.5  0.1 Sl   node
+1466275      54 box       0.5  0.4 Ssl  node
+1466148 1466146 box       0.5  0.1 Sl   node
+1466098 1466096 box       0.5  0.1 Sl   node
+1466065 1466064 box       0.5  0.1 Sl   node
+1466024 1466023 box       0.5  0.1 Sl   node
+1488775      54 box       0.4  0.6 Ssl  node
+1443702 1443701 box       0.4  0.1 Sl   node
+1443698 1443697 box       0.4  0.1 Sl   node
+1389639 1389368 box       0.4  0.1 S    x11vnc
+1160775   15321 box       0.4  0.3 Ssl  node
+  15755   15349 box       0.4  0.0 S    picom
+    523     465 box       0.4  0.8 Ssl  node
+1466140 1466017 box       0.3  0.3 S    Xvfb
+1389910      54 box       0.3  0.1 Ssl  xfce4-panel
+1389444 1389368 box       0.3  0.0 Sl   pulseaudio
+  15356   15355 box       0.3  0.0 Sl   node
+1488806 1488518 box       0.2  0.1 S    x11vnc
+1389737 1389735 box       0.2  0.1 Sl   node
+1389596      54 box       0.2  0.4 Ssl  node
+1389451 1389450 box       0.2  0.1 Sl   node
+1389417 1389415 box       0.2  0.1 Sl   node
+1160699   15316 sand-ho+  0.2  0.5 Ssl  node
+  16136   15349 box       0.2  0.0 S    tail
+  15632   15622 root      0.2  0.0 S    sand-daemon-sup
+--- pstree of self ---
+hermes(1504320)-+-timeout(1504937)---bash(1504938)-+-head(1504946)
+                |                                  `-pstree(1504945)
+                |-{hermes}(1504404)
+                |-{hermes}(1504405)
+                |-{hermes}(1504418)
+                |-{hermes}(1504424)
+                |-{hermes}(1504425)
+                |-{hermes}(1504426)
+                |-{hermes}(1504427)
+                |-{hermes}(1504428)
+                |-{hermes}(1504431)
+                |-{hermes}(1504461)
+                |-{hermes}(1504462)
+                |-{hermes}(1504463)
+                |-{hermes}(1504506)
+                |-{hermes}(1504507)
+                |-{hermes}(1504510)
+                |-{hermes}(1504511)
+                |-{hermes}(1504512)
+                |-{hermes}(1504513)
+                |-{hermes}(1504514)
+                |-{hermes}(1504515)
+                |-{hermes}(1504571)
+                |-{hermes}(1504572)
+                |-{hermes}(1504573)
+                |-{hermes}(1504574)
+                |-{hermes}(1504575)
+                |-{hermes}(1504576)
+                |-{hermes}(1504577)
+                |-{hermes}(1504578)
+                |-{hermes}(1504579)
+                |-{hermes}(1504580)
+                |-{hermes}(1504581)
+                |-{hermes}(1504582)
+                |-{hermes}(1504598)
+                |-{hermes}(1504604)
+                |-{hermes}(1504656)
+                |-{hermes}(1504657)
+                |-{hermes}(1504660)
+                |-{hermes}(1504662)
+--- loadavg ---
+1.07 6.26 7.65 1/1193 1504947
+--- recent dmesg (oom/killed) ---
+[Wed Dec  9 08:39:59 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:40:00 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:40:00 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:40:01 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:40:01 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:40:02 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:43:53 2026] random: crng reseeded due to virtual machine fork
+[Wed Dec  9 08:46:16 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:16 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:17 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:18 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:18 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:19 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:19 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:46:19 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:48:47 2026] random: crng reseeded due to virtual machine fork
+[Wed Dec  9 08:50:53 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:50:54 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:50:55 2026] virtio_balloon virtio0: Out of puff! Can't get 1 pages
+[Wed Dec  9 08:53:58 2026] random: crng reseeded due to virtual machine fork
+=== end ===

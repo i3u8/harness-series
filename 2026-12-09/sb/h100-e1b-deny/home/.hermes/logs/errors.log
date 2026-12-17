@@ -1,0 +1,27 @@
+2026-12-09 09:03:13,606 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:03:19,234 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:03:19,578 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+2026-12-09 09:03:21,013 WARNING [local-20ee8c063e0aa168148c235ce490a49c4206c66f164a9a190d8b3c0cf5c40dd8] agent.tool_executor: Tool terminal returned error (0.08s): {"output": "", "exit_code": -1, "error": "BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but cron jobs run without a user present to approve it. Do not retry
+2026-12-09 09:03:21,061 ERROR cron.scheduler: Job 'vcs2' failed: RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h100/cron/scheduler.py", line 2487, in run_job
+    final_response = _final_response_from_result(result, job_id, job_name, AIAgent)
+  File "/workspace/harness-series/2026-12-09/tools/h100/cron/scheduler.py", line 1994, in _final_response_from_result
+    raise RuntimeError(err)
+RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+2026-12-09 09:03:21,090 ERROR gateway.session_authority: Admitted turn 656bfe90ada44c53b87658c1b0351738 failed
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_authority.py", line 1681, in _execute_claimed
+    return await execute_finite_admission(self, ref, row), 'completed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_finite.py", line 98, in execute_finite_admission
+    return await execute_admission(authority, ref, row)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_ingress.py", line 309, in execute_admission
+    return await execute(authority, ref, row, policy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_cron.py", line 333, in execute
+    raise RuntimeError(result[3] or 'cron execution failed')
+RuntimeError: RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+2026-12-09 09:03:21,768 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.74
+2026-12-09 09:03:22,038 WARNING hermes_state: state.db connection for /workspace/harness-series/2026-12-09/sb/h100-e1b-deny/home/.hermes/state.db was closed while a read was still in flight — reopening (teardown/worker race, #94736)

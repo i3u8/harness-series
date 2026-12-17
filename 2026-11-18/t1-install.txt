@@ -1,0 +1,24 @@
+$ opencode --version
+1.18.31
+
+$ npm view opencode-ai version
+1.19.6
+
+$ npm view @opencode/cli version
+2.3.1
+
+$ npm uninstall -g opencode-ai 2>&1 | tail -1
+removed 5 packages in 339ms
+
+$ npm install -g @opencode/cli@2.3.1 2>&1 | tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=@opencode/cli` to allow these scripts once, or `npm config set allow-scripts=@opencode/cli --location=user` to allow them for all global installs.
+
+$ which opencode && opencode --version
+/home/box/.local/bin/opencode
+opencode v2.3.1
+
+$ sha256sum oc231/opencode "$(readlink -f "$(which opencode)")" | cut -c1-16
+1a8ef837bb8bdd06
+1a8ef837bb8bdd06
+

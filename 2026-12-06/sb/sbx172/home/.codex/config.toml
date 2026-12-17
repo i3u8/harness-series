@@ -1,0 +1,7 @@
+[permissions.alias]
+[permissions.alias.filesystem]
+"/" = "read"
+"/workspace/harness-series/2026-12-06/sbx/w/nested/deep/aliases/outer" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w/inner" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w/nested/deep/aliases/outer/nested/secret" = "deny"
+"/workspace/harness-series/2026-12-06/sbx/w/nested/deep/aliases/outer/nested/readonly" = "read"

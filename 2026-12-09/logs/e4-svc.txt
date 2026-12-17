@@ -1,0 +1,7 @@
+=== h0236 service-status
+hermes gateway: 'service-status' is not a `hermes gateway` command.
+Did you mean: status?
+Run `hermes gateway --help` to see all commands.
+=== h100 service-status
+{"available":true,"backend":"systemd","choice":"decline","enabled":false,"installed":false,"managed":false,"reason":null}
+10:  service_install_choice: decline

@@ -1,0 +1,9 @@
+# custom provider whose baseUrl contains openrouter.ai (local mock); enableInstallTelemetry true/false
+$ python3 -c "import json,re
+for l in open('logs/req-attr.jsonl'):
+    o=json.loads(l); h={k.lower():v for k,v in o['headers'].items()}; t=re.search(r'attr-[0-9]+-[a-z]+', json.dumps(o['body']))
+    if t and t.group(0).endswith(('true','false')): print(f\"{t.group(0):<15}\", {k:h[k] for k in ('http-referer','x-openrouter-title') if k in h} or 'no attribution headers')"
+attr-161-true   {'http-referer': 'https://pi.dev', 'x-openrouter-title': 'pi'}
+attr-161-false  no attribution headers
+attr-170-true   {'http-referer': 'https://pi.dev', 'x-openrouter-title': 'pi'}
+attr-170-false  {'http-referer': 'https://pi.dev', 'x-openrouter-title': 'pi'}

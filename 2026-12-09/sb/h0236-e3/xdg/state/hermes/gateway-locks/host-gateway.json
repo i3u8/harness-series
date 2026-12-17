@@ -1,0 +1,16 @@
+{
+  "role": "gateway",
+  "home": "/workspace/harness-series/2026-12-09/sb/h0236-e3/home/.hermes",
+  "pid": 1524952,
+  "createTime": 1796778376.32,
+  "startTime": 6991232,
+  "bootEpoch": "2f167d81-e641-44c4-97e3-568510ec429f:120",
+  "host": "",
+  "port": null,
+  "protocolVersion": 1,
+  "tokenFingerprint": "",
+  "profiles": [
+    "default"
+  ],
+  "updatedAt": "2026-12-09T01:06:20.314894+00:00"
+}

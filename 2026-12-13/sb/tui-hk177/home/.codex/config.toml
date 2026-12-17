@@ -1,0 +1,35 @@
+model = "gpt-5.5"
+model_provider = "mock"
+approval_policy = "never"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[feedback]
+enabled = false
+[model_providers.mock]
+name = "mock"
+base_url = "http://127.0.0.1:18190/t/hk177/v1"
+env_key = "MOCK_KEY"
+wire_api = "responses"
+[features]
+plugins = true
+hooks = true
+[plugins."sample@test"]
+enabled = true
+[projects."/workspace/harness-series/2026-12-13/proj"]
+trust_level = "trusted"
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 1
+
+[notice.model_migrations]
+"gpt-5.5" = "gpt-6-sol"
+
+[hooks.state]
+
+[hooks.state."sample@test:.codex-plugin/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:54a161ce633e9852beeaa0ad0db300b26e9d4ebf3ad3d889854b467ed56f2831"
+trusted_content_hash = "sha256:60e93757f7f61bda9be93e69a9f62ae911b9b84e91f361fded0d125a51d801d2"

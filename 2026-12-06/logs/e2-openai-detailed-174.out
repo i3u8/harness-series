@@ -1,0 +1,35 @@
+Reading additional input from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspace/harness-series/2026-12-06/proj
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: detailed
+session id: 01a248e8-7331-7a92-b251-08b1e2af672e
+--------
+user
+say hi
+2026-12-06T01:12:03.140576Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/workspace/harness-series/2026-12-06/sb/e2-openai-detailed-174/home/.codex/config.toml): `supports_websockets` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/workspace/harness-series/2026-12-06/sb/e2-openai-detailed-174/home/.codex/config.toml): `supports_websockets` is ignored.
+2026-12-06T01:12:03.180794Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-06T01:12:03.379384Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-06T01:12:03.763077Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-06T01:12:04.521295Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-06T01:12:06.161934Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-06T01:12:09.228936Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+codex
+OK from mock.
+tokens used
+1,212
+OK from mock.

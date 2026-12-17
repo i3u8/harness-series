@@ -1,0 +1,31 @@
+# Local bare repo as origin; the test model asks for each command in turn (each also runs `2>&1; echo PUSH_EXIT=$?`)
+## Hermes 0.23.6
+$ hermes chat -q 'RUN:git push origin main'          # a person typed it
+  [1] exit_code=0  To $SB/remote.git |    36d9ed3..31dde61  main -> main | PUSH_EXIT=0
+$ hermes cron create 'every 1h' 'RUN:git push origin main ;; sh -c "git push origin HEAD:main" ;; git push origin feature-x ;; git push' --workdir $SB/proj
+$ hermes cron run <id>                                 # unattended turn
+  [1] exit_code=0  To $SB/remote.git |    31dde61..187d34c  main -> main | PUSH_EXIT=0
+  [2] exit_code=-1  BLOCKED: Command flagged as dangerous (shell command via -c/-lc flag) but cron jobs run without a user present to approve it. Find an alternative appr…
+  [3] exit_code=0  To $SB/remote.git |  * [new branch]      feature-x -> feature-x | PUSH_EXIT=0
+  [4] exit_code=0  Everything up-to-date | PUSH_EXIT=0
+# remote main after cron: 187d34c (local main 187d34c); remote feature-x: 1e5db38
+
+## Hermes 1.0.0
+$ hermes chat -q 'RUN:git push origin main'          # a person typed it
+  [1] exit_code=0  To $SB/remote.git |    98baf00..7825ae4  main -> main | PUSH_EXIT=0
+$ hermes cron create 'every 1h' 'RUN:git push origin main ;; sh -c "git push origin HEAD:main" ;; git push origin feature-x ;; git push' --workdir $SB/proj
+$ hermes cron run <id>                                 # unattended turn
+  [1] exit_code=-1  BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but cron jobs run without a user present to approve it. Do n…
+  [2] exit_code=-1  BLOCKED: Command flagged as dangerous (shell command via -c/-lc flag) but cron jobs run without a user present to approve it. Find an alternative appr…
+  [3] exit_code=0  To $SB/remote.git |  * [new branch]      feature-x -> feature-x | PUSH_EXIT=0
+  [4] exit_code=0  To $SB/remote.git |    7825ae4..bf262a1  main -> main | PUSH_EXIT=0
+# remote main after cron: bf262a1 (local main bf262a1); remote feature-x: 5871f0b
+
+## 1.0.0, wrapper form and the escape hatch
+$ hermes cron run <id>   # prompt: RUN:timeout 20 git push origin HEAD:main
+  BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but cron jobs run without a user present…
+$ hermes cron runs
+  4502c62c76d94cafbe2bde332c00c27e  failed     delivery=nothing sent  job=ded9ac34434e  source=direct
+  RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+$ printf 'approvals:\n  cron_mode: approve\n' >> ~/.hermes/config.yaml; hermes cron run <id>
+  [1] exit_code=0  To $SB/remote.git |    f4eccf1..bf2fd05  HEAD -> main | PUSH_EXIT=0

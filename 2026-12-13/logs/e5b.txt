@@ -1,0 +1,14 @@
+$ codex exec "RUN:echo ok"    # hook trusted in /hooks
+hook: PreToolUse
+hook: PreToolUse Completed
+  -> calls=1
+# append one comment line to record.py (hooks.json unchanged)
+$ codex exec "RUN:echo ok"
+hook: PreToolUse
+hook: PreToolUse Failed
+  -> calls=1
+# remove the appended line again (bundle back to the trusted content)
+$ codex exec "RUN:echo ok"
+hook: PreToolUse
+hook: PreToolUse Completed
+  -> calls=2

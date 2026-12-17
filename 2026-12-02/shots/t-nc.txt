@@ -1,0 +1,10 @@
+# proj-nc/AGENTS.md contains AGENTS-MARKER. Session started with -nc (--no-context-files), then resumed
+$ pi -p first -nc                       # request 1
+$ pi -p second-noflag --session <id>     # request 2: what the exit hint gives you
+$ pi -p third-flag --session <id> -nc    # request 3: what OSC 7577 reports
+$ python3 -c "import json
+for l in open('logs/req-nc.jsonl'):
+    o=json.loads(l); b=o['body']; print('request', o['n'], 'messages', len(b['messages']), 'AGENTS.md in request:', 'AGENTS-MARKER' in json.dumps(b))"
+request 1 messages 1 AGENTS.md in request: False
+request 2 messages 4 AGENTS.md in request: True
+request 3 messages 7 AGENTS.md in request: True

@@ -1,0 +1,4 @@
+server listening on http://127.0.0.1:47123
+server password 9k-gLymW8is3CGuSlerfSuXe3oh9Hb9sIHm2NXVIzXI
+timestamp=2026-11-18T01:06:28.563Z level=INFO run=d42035d4 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/info http.status=401
+timestamp=2026-11-18T01:06:34.297Z level=INFO run=d42035d4 message="shutdown started" signal=SIGTERM role=cli

@@ -1,0 +1,56 @@
+{
+  "jobs": [
+    {
+      "id": "ded9ac34434e",
+      "name": "vcs2",
+      "prompt": "RUN:timeout 20 git push origin HEAD:main 2>&1; echo PUSH_EXIT=$?",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 60,
+        "display": "every 60m"
+      },
+      "schedule_display": "every 60m",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-09T09:03:13.906653+08:00",
+      "next_run_at": "2026-12-09T10:03:13.909472+08:00",
+      "last_run_at": "2026-12-09T09:03:21.546562+08:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.",
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-09T09:03:21.546562+08:00",
+        "detail": "RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done."
+      },
+      "failure_streak": 1,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": "/workspace/harness-series/2026-12-09/sb/h100-e1b-deny/proj",
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "4502c62c76d94cafbe2bde332c00c27e"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-09T09:03:21.547109+08:00"
+}

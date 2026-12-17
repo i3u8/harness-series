@@ -1,0 +1,5 @@
+{
+ "defaultProvider": "mockor",
+ "defaultModel": "claude-mock-or",
+ "defaultThinkingLevel": "low"
+}

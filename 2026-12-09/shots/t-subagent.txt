@@ -1,0 +1,23 @@
+# The test model makes the subagent call terminal('echo step k') 260 times before it answers
+## Hermes 0.23.6
+$ hermes chat -q 'DELEGATE:260'
+[subagent-0] ⚠️ Iteration budget exhausted (250/250) — asking model to summarise
+⚠️  Reached maximum iterations (250). Requesting summary...
+🔀 Delegate LOOP:260 (call the terminal tool repeatedly as instructed by the test model)  18.6s
+  child result: status="completed", summary="I reached the iteration limit and couldn't generate a summary.", api_calls=250, exit_reason="max_iterations", truncated=true
+== elapsed 27s; requests to mock: 254
+== config delegation.max_iterations: 250
+
+## Hermes 1.0.0
+$ hermes chat -q 'DELEGATE:260'
+🔀 Delegate LOOP:260 (call the terminal tool repeatedly as instructed by the test model)  23.1s
+  child result: status="completed", summary="LOOP DONE after 260 tool calls", api_calls=261, exit_reason="completed", truncated=false
+== elapsed 32s; requests to mock: 263
+== config delegation.max_iterations: null
+
+## upgrade: a 0.23.6 config with delegation.max_iterations: 250, first run on 1.0.0
+$ grep -A1 '^delegation' ~/.hermes/config.yaml
+delegation:
+  max_iterations: 250
+$ hermes chat -q hi >/dev/null; hermes config get delegation.max_iterations
+null

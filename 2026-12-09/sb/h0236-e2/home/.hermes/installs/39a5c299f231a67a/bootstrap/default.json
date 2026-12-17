@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "identity": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+  "bootstrappedAt": "2026-12-09T09:04:02+0800",
+  "results": {
+    "adopt_blessed_checkout": {
+      "ok": true,
+      "skipped": "not-a-blessed-root"
+    },
+    "migrate_config": {
+      "ok": true,
+      "skipped": "below-support-floor"
+    },
+    "state_db_guard": {
+      "ok": true,
+      "skipped": "no-state-db"
+    },
+    "drop_live_plugin_catalog": {
+      "ok": true
+    },
+    "expose_cli": {
+      "ok": true,
+      "skipped": "no-store-python"
+    },
+    "install_default_plugins": {
+      "ok": true,
+      "skipped": "lazy-installs-disabled"
+    }
+  }
+}

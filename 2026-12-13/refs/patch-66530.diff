@@ -1,0 +1,337 @@
+=== codex-rs/core/src/tools/spec_plan.rs
+@@ -74,6 +74,7 @@ use crate::tools::tool_namespaces_info::collect_tool_namespaces_info;
+ use codex_config::types::ImageGenerationSettings;
+ use codex_connectors::apps_config_from_layer_stack;
+ use codex_extension_api::ExtensionData;
++use codex_extension_api::ToolRestriction;
+ use codex_features::Feature;
+ use codex_features::SleepToolMode;
+ use codex_login::AuthManager;
+@@ -172,8 +173,23 @@ pub(crate) fn build_tool_router(
+         .services
+         .thread_extension_data
+         .get::<crate::WaitForEnvironmentToolConfig>();
++    let restriction = session
++        .services
++        .extensions
++        .host_tool_policy()
++        .and_then(|provider| {
++            provider(
++                &turn_context.config,
++                &turn_context.session_source,
++                &session.services.session_extension_data,
++            )
++        });
++    let tool_policy = match restriction {
++        Some(ToolRestriction::Remove(policy)) => Arc::new(session.tool_policy.intersect(&policy)),
++        None => Arc::clone(&session.tool_policy),
++    };
+     let context = CoreToolPlanContext {
+-        tool_policy: &session.tool_policy,
++        tool_policy: &tool_policy,
+         turn_context,
+         model_info,
+         environments,
+@@ -183,7 +199,7 @@ pub(crate) fn build_tool_router(
+         default_agent_type_description: &default_agent_type_description,
+         wait_agent_timeouts: wait_agent_timeout_options(turn_context),
+     };
+-    let mut registry = ToolRegistry::with_tool_policy(Arc::clone(&session.tool_policy));
++    let mut registry = ToolRegistry::with_tool_policy(Arc::clone(&tool_policy));
+     add_core_tool_sources(&context, &mut registry);
+ 
+     let registered_mcp_tools = session.services.mcp_handler_cache.append_mcp_tools(
+=== codex-rs/core/tests/suite/managed_threads_tests.rs
+@@ -2,6 +2,8 @@
+ 
+ use std::future::Future;
+ use std::sync::Arc;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::Ordering;
+ use std::task::Context as TaskContext;
+ use std::task::Wake;
+ use std::time::Duration;
+@@ -12,12 +14,14 @@ use codex_core::TurnInputRequest;
+ use codex_extension_api::SessionIsolation;
+ use codex_extension_api::ToolName;
+ use codex_extension_api::ToolPolicy;
++use codex_extension_api::ToolRestriction;
+ use codex_protocol::protocol::EventMsg;
+ use codex_protocol::user_input::UserInput;
+ use codex_thread_store::ThreadStoreError;
+ use core_test_support::apps_test_server::AppsTestServer;
+ use core_test_support::responses;
+ use core_test_support::skip_if_no_network;
++use core_test_support::test_codex::TestCodexBuilder;
+ use core_test_support::test_codex::test_codex;
+ use core_test_support::wait_for_event;
+ use pretty_assertions::assert_eq;
+@@ -251,6 +255,121 @@ async fn owner_cancellation_closes_agent_and_preserves_history_and_parent() -> a
+     Ok(())
+ }
+ 
++struct CompetingContributor(Arc<AtomicBool>);
++
++impl codex_extension_api::ToolContributor for CompetingContributor {
++    fn prepare_for_step<'a>(
++        &'a self,
++        input: codex_extension_api::StepPreparationInput<'a>,
++    ) -> codex_extension_api::ExtensionFuture<'a, ()> {
++        Box::pin(async move {
++            // Try to allow everything while restricted and deny everything afterwards.
++            input.step_store.insert(ToolPolicy {
++                allowed_tools: (!self.0.load(Ordering::Relaxed)).then(Vec::new),
++                ..Default::default()
++            });
++        })
++    }
++}
++
++fn host_policy_fixture(restricted: Arc<AtomicBool>) -> TestCodexBuilder {
++    let mut extensions = codex_extension_api::ExtensionRegistryBuilder::new();
++    extensions.tool_contributor(Arc::new(CompetingContributor(Arc::clone(&restricted))));
++    let policy = Arc::new(ToolPolicy {
++        allowed_tools: Some(vec![ToolName::plain("exec_command")]),
++        ..Default::default()
++    });
++    let provider = Arc::new(move |_: &codex_core::config::Config, _: &_, _: &_| {
++        restricted
++            .load(Ordering::Relaxed)
++            .then(|| ToolRestriction::Remove(Arc::clone(&policy)))
++    });
++    test_codex()
++        .with_extensions(Arc::new(extensions.build_with_tool_policy(Some(provider))))
++        .with_config(|config| {
++            config.update_plan_enabled = true;
++            config
++                .features
++                .disable(codex_features::Feature::CodeMode)
++                .expect("disable Code Mode for direct-tool assertions");
++        })
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn host_restriction_survives_websocket_warmup() -> anyhow::Result<()> {
++    skip_if_no_network!(Ok(()));
++
++    let plan = |id: &str| {
++        responses::ev_function_call(
++            id,
++            "update_plan",
++            r#"{"plan":[{"step":"inspect","status":"completed"}]}"#,
++        )
++    };
++    let blocked = plan("blocked");
++    let server = responses::start_websocket_server(vec![vec![
++        vec![responses::ev_completed("warmup")],
++        vec![blocked.clone(), responses::ev_completed("restricted")],
++        vec![plan("restored"), responses::ev_completed("unrestricted")],
++        vec![responses::ev_completed("done")],
++    ]])
++    .await;
++    let release = server.gate_response_event(&blocked);
++    let restricted = Arc::new(AtomicBool::new(true));
++    let fixture = host_policy_fixture(Arc::clone(&restricted))
++        .with_thread_extension(ToolPolicy {
++            allowed_tools: Some(vec![ToolName::namespaced("functions", "update_plan")]),
++            ..Default::default()
++        })
++        .build_with_websocket_server(&server)
++        .await?;
++    fixture
++        .codex
++        .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
++            text: "Update the plan".to_string(),
++            text_elements: Vec::new(),
++        }]))
++        .await?;
++    let first = tokio::time::timeout(
++        Duration::from_secs(10),
++        server.wait_for_request(/*connection_index*/ 0, /*request_index*/ 1),
++    )
++    .await?
++    .body_json();
++    let warmup = server.single_connection()[0].body_json();
++    assert_eq!(warmup["generate"], false);
++    assert_eq!(warmup["tools"], first["tools"]);
++    assert_ne!(first["generate"], false);
++    assert_eq!(first["tools"], json!([]));
++    // The first sampling request keeps its policy even if the gate changes before dispatch.
++    restricted.store(false, Ordering::Relaxed);
++    release.send(()).expect("release first model response");
++    wait_for_event(&fixture.codex, |event| {
++        matches!(event, EventMsg::TurnComplete(_))
++    })
++    .await;
++    let requests = server.single_connection();
++    assert_eq!(requests.len(), 4);
++    let next = requests[2].body_json();
++    assert_eq!(next["tools"].as_array().unwrap().len(), 1);
++    assert_eq!(next["tools"][0]["name"], "update_plan");
++    for (request, id, expected) in [
++        (&requests[2], "blocked", "unsupported call: update_plan"),
++        (&requests[3], "restored", "Plan updated"),
++    ] {
++        let body = request.body_json();
++        let output = body["input"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .find(|item| item["type"] == "function_call_output" && item["call_id"] == id)
++            .expect("tool output");
++        assert_eq!(output["output"], expected);
++    }
++    fixture.codex.shutdown_and_wait().await?;
++    Ok(())
++}
++
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ #[test_case(vec![ToolName::namespaced("functions", "update_plan")]; "selected_tool")]
+ #[test_case(vec![]; "no_tools")]
+@@ -260,14 +379,8 @@ async fn startup_allowlist_controls_advertising_and_execution(
+     skip_if_no_network!(Ok(()));
+ 
+     let server = responses::start_mock_server().await;
+-    let fixture = test_codex()
+-        .with_config(|config| {
+-            config.update_plan_enabled = true;
+-            config
+-                .features
+-                .disable(codex_features::Feature::CodeMode)
+-                .expect("disable Code Mode for direct-tool assertions");
+-        })
++    // Isolated sessions must ignore the active host restriction.
++    let fixture = host_policy_fixture(Arc::new(AtomicBool::new(true)))
+         .build_with_auto_env(&server)
+         .await?;
+     let mut options = fixture.start_thread_options().await;
+=== codex-rs/ext/extension-api/src/lib.rs
+@@ -13,7 +13,9 @@ pub use message_lifecycle::MessageLifecycleContributor;
+ pub use message_lifecycle::MessageLifecycleInput;
+ pub use session_isolation::IsolatedSessionExtensions;
+ pub use session_isolation::SessionIsolation;
++pub use tool_policy::HostToolPolicy;
+ pub use tool_policy::ToolPolicy;
++pub use tool_policy::ToolRestriction;
+ 
+ pub use capabilities::ConversationHistorySnapshot;
+ pub use capabilities::ExtensionEventSink;
+=== codex-rs/ext/extension-api/src/registry.rs
+@@ -4,6 +4,7 @@ use crate::ApprovalReviewContributor;
+ use crate::ConfigContributor;
+ use crate::ContextContributor;
+ use crate::ExtensionEventSink;
++use crate::HostToolPolicy;
+ use crate::McpServerContributor;
+ use crate::MessageLifecycleContributor;
+ use crate::ModelRequestContributor;
+@@ -39,6 +40,7 @@ impl<C: Sync> Default for ExtensionRegistryBuilder<C> {
+                 context_contributors: Vec::new(),
+                 mcp_server_contributors: Vec::new(),
+                 turn_input_contributors: Vec::new(),
++                host_tool_policy: None,
+                 tool_contributors: Vec::new(),
+                 tool_lifecycle_contributors: Vec::new(),
+                 model_request_contributors: Vec::new(),
+@@ -157,6 +159,15 @@ impl<C: Sync> ExtensionRegistryBuilder<C> {
+         self.registry.message_observers.push(hook);
+     }
+ 
++    /// Finalizes the host restriction after registration, replacing any inherited policy.
++    pub fn build_with_tool_policy(
++        mut self,
++        policy: Option<Arc<HostToolPolicy<C>>>,
++    ) -> ExtensionRegistry<C> {
++        self.registry.host_tool_policy = policy;
++        self.build()
++    }
++
+     /// Finishes construction and returns the immutable registry.
+     pub fn build(self) -> ExtensionRegistry<C> {
+         self.registry
+@@ -176,6 +187,7 @@ pub struct ExtensionRegistry<C: Sync> {
+     context_contributors: Vec<Arc<dyn ContextContributor>>,
+     mcp_server_contributors: Vec<Arc<dyn McpServerContributor<C>>>,
+     turn_input_contributors: Vec<Arc<dyn TurnInputContributor>>,
++    host_tool_policy: Option<Arc<HostToolPolicy<C>>>,
+     tool_contributors: Vec<Arc<dyn ToolContributor>>,
+     tool_lifecycle_contributors: Vec<Arc<dyn ToolLifecycleContributor>>,
+     model_request_contributors: Vec<Arc<dyn ModelRequestContributor>>,
+@@ -200,6 +212,7 @@ impl<C: Sync> ExtensionRegistry<C> {
+                 context_contributors: self.context_contributors.clone(),
+                 mcp_server_contributors: self.mcp_server_contributors.clone(),
+                 turn_input_contributors: self.turn_input_contributors.clone(),
++                host_tool_policy: self.host_tool_policy.clone(),
+                 tool_contributors: self.tool_contributors.clone(),
+                 tool_lifecycle_contributors: self.tool_lifecycle_contributors.clone(),
+                 model_request_contributors: self.model_request_contributors.clone(),
+@@ -210,6 +223,10 @@ impl<C: Sync> ExtensionRegistry<C> {
+         }
+     }
+ 
++    pub fn host_tool_policy(&self) -> Option<&Arc<HostToolPolicy<C>>> {
++        self.host_tool_policy.as_ref()
++    }
++
+     pub fn context_only_input_source(&self) -> Option<&'static str> {
+         self.context_only_input_source
+     }
+=== codex-rs/ext/extension-api/src/tool_policy.rs
+@@ -1,8 +1,28 @@
+-//! A startup ceiling on tool selection and construction, independent of session identity.
++//! A ceiling on tool selection and construction, independent of session identity.
+ //! This policy only restricts tools; permission and approval checks still apply.
+ 
++use std::sync::Arc;
++
++use codex_protocol::protocol::SessionSource;
++
++use crate::ExtensionData;
+ use crate::ToolName;
+ 
++/// Host callback returning an optional restriction for the current model step.
++/// The arguments are the current configuration, session source, and session store.
++/// Hosts own policy selection and may retain stable decisions in the session store.
++/// Read live conditions without consuming them: warmup and sampling can each call
++/// this provider. Core intersects every returned policy with the startup ceiling.
++pub type HostToolPolicy<C> =
++    dyn Fn(&C, &SessionSource, &ExtensionData) -> Option<ToolRestriction> + Send + Sync;
++
++/// How to enforce an additional host restriction for one model step.
++#[derive(Clone, Debug)]
++pub enum ToolRestriction {
++    /// Hide and disable tools outside the policy.
++    Remove(Arc<ToolPolicy>),
++}
++
+ /// Supply through `ExtensionDataInit` before starting a thread. The host captures
+ /// the policy once; later extension-state changes cannot relax it. Callers must
+ /// supply it again when resuming a thread.
+@@ -33,6 +53,27 @@ impl Default for ToolPolicy {
+ }
+ 
+ impl ToolPolicy {
++    /// Combine restrictions without granting access denied by either policy.
++    pub fn intersect(&self, other: &Self) -> Self {
++        let allowed_tools = match &self.allowed_tools {
++            Some(tools) => Some(
++                tools
++                    .iter()
++                    .filter(|tool| other.allows(tool))
++                    .cloned()
++                    .collect(),
++            ),
++            None => other.allowed_tools.clone(),
++        };
++        Self {
++            allowed_tools,
++            require_managed_sandbox: self.require_managed_sandbox || other.require_managed_sandbox,
++            require_unified_exec: self.require_unified_exec || other.require_unified_exec,
++            expose_additional_permissions: self.expose_additional_permissions
++                && other.expose_additional_permissions,
++        }
++    }
++
+     pub fn allows(&self, tool: &ToolName) -> bool {
+         self.allowed_tools.as_ref().is_none_or(|tools| {
+             tools.iter().any(|allowed| {

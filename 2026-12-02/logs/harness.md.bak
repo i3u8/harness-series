@@ -1,0 +1,136 @@
+# Agent Harness 动态 专题系列台账
+
+- 主题：coding agent harness 的版本、机制和默认值变化。主线 OpenCode（<https://github.com/sst/opencode>，PR 链接指向 anomalyco/opencode），同时盯 Claude Code、Codex CLI、Gemini CLI、Qwen Code、Cursor CLI、Aider、Goose、Amp、Kimi CLI 的 release、官方博客和机制改动。
+- 节奏：每周三、周日约 09:00（Asia/Shanghai）各一期；有实质变化才写三语实测报告，没变化只在本台账记一行「无变化」。
+- 规则：见 skill `redreamality-blog-rules` 第 7 节（系列文不走 Trends 门槛，但必须实测）。写法同时按 pstack 的 `technical-writing` 与 `unslop`。
+- 站内已有页面（cn / en / ja）：
+  - `opencode-breach-coding-agent-credential-security`：cn、en 有，**ja 无**（ja 文章链英文版）
+  - `ecc-agent-harness-optimization`：cn、en 有，ja 无
+  - `control-the-harness-control-the-cost`：cn、en 有，ja 无
+  - `claude-haiku-5-5-subagent-compaction-cost-model`：cn、en 有，ja 无
+  - `inside-claude-code-agent-harness`：cn、en、ja 都有
+  - `grow-the-harness-not-the-context`：cn、en 有
+  - `deepseek-harness-architecture-plugins-sandbox-vs-claude-code`、`gemini-cli-contributors-deep-analysis`（相关时再链）
+
+## 当前基线（2026-11-22 上海核对）
+
+| Harness | 本次核对版本 | 发布时间（UTC） | 来源 / 备注 |
+| --- | --- | --- | --- |
+| OpenCode | v2.3.2 | 2026-11-18 01:35 | GitHub release `sst/opencode`（→ anomalyco/opencode）；npm `@opencode/cli`。箱子全局已 `npm i -g @opencode/cli@2.3.2`（已在跑的全局服务进程仍是 2.3.1 启动的，未重启） |
+| Claude Code | v2.1.330 | 2026-11-20 22:32 | GitHub release `anthropics/claude-code`；装在 `/workspace/harness-series/2026-11-22/tools/others/` |
+| Codex CLI | rust-v0.171.0（另有 rust-v0.173.0-alpha.4，2026-11-21 00:35） | 2026-11-20 00:44 | GitHub release `openai/codex`；0.171.0 装在同上目录 |
+| Gemini CLI | v0.70.0（latest）/ v0.71.0-preview.0 | 2026-11-19 21:08 / 20:48 | GitHub release `google-gemini/gemini-cli`；另有每日 nightly |
+| Qwen Code | v0.28.3 | 2026-11-21 01:45 | GitHub release `QwenLM/qwen-code` |
+| Goose | v1.60.2 | 2026-11-20 06:18 | GitHub release `block/goose`（1.60.2 只加 Gemini 4 Neon 与 thinking level，1.60.1 改压缩提示词） |
+| Aider | v0.86.0 | 2025-08-09 17:42 | 仍未发版 |
+| Kimi CLI | 1.52.0 | 2026-09-22 10:02 | 仍未发版 |
+| Cursor CLI | 2026.11.19-f005e9d（写稿收尾时 install 脚本已更新为 2026.11.22-e9042b2） | 2026-11-19 / 11-22 | `https://cursor.com/install` 脚本里的版本串 |
+| Amp | 0.0.1795305655-gf675ab | — | npm `@sourcegraph/amp` 最新 |
+
+下次检查从这里比：OpenCode 看 v2.3.2 之后的 tag；Codex 看 0.171.0 之后的正式版；其他各家同样比 tag。
+
+## 上一版基线（2026-11-18 上海核对）
+
+| Harness | 本次核对版本 | 发布时间（UTC） | 来源 / 备注 |
+| --- | --- | --- | --- |
+| OpenCode | v2.3.1 | 2026-11-18 00:17 | GitHub release `sst/opencode`；npm `@opencode/cli`。旧包 `opencode-ai` 只发 1.x，latest 1.19.6 |
+| Claude Code | v2.1.327 | 2026-11-17 23:17 | GitHub release `anthropics/claude-code`；箱子全局仍是 2.1.278，2.1.327 装在 `/workspace/harness-series/2026-11-18/tools/` |
+| Codex CLI | rust-v0.169.1 | 2026-11-17 22:21 | GitHub release `openai/codex`；箱子全局 codex 是 0.155.1 |
+| Gemini CLI | v0.68.0（latest）/ v0.69.0-preview.0 | 2026-11-10 21:17 / 21:05 | GitHub release `google-gemini/gemini-cli` |
+| Qwen Code | v0.28.0（另有 v0.28.1-preview.0，2026-11-17 18:36） | 2026-11-17 11:17 | GitHub release `QwenLM/qwen-code` |
+| Goose | v1.60.0 | 2026-11-17 23:08 | GitHub release `block/goose` |
+| Aider | v0.86.0 | 2025-08-09 17:42 | 已一年多未发版 |
+| Kimi CLI | 1.52.0 | 2026-09-22 10:02 | 自 2026-09-22 未发版 |
+| Cursor CLI | 2026.11.17-f532c45 | 2026-11-17 | `https://cursor.com/install` 脚本里的版本串 |
+| Amp | 0.0.1794945632-gf6a800 | 2026-11-17 20:32 | npm `@sourcegraph/amp` 最新 |
+
+下次检查从这里比：OpenCode `gh api repos/sst/opencode/releases --jq '.[0:5][]|.tag_name+" "+.published_at'`，看 v2.3.1 之后的 tag；其他各家同样比 tag。
+
+## 检查记录
+
+### 2026-11-29（上海时间）· Claude Code 2.1.330 → 2.1.332 · 写了实测报告（主题：MCP skills beta、PreSkillShellCommand hook）
+
+- 轮换：前 3 期都是 OpenCode，本期换 Claude Code。同期其他候选：pi 1.7.0（OSC 7577 会话恢复、去掉安装遥测）、Qwen Code 0.29.0（主要是 Hosted Harness / Web Shell）、Goose 1.61.0/1.61.1（小功能+修复）、OpenCode 2.4.2（补丁，但 webfetch「Always allow」改为只放行该站、automation 失败不再暂停）、Codex 0.172.0（小功能）、Hermes 0.23.5（补丁）。pi 1.7.0 可作下期候选。
+- 本次核对版本：OpenCode v2.4.2；Claude Code v2.1.332；Codex rust-v0.172.0（预发布 0.174.0-alpha.9）；Gemini CLI v0.71.1 / v0.72.0-preview.0；Qwen Code v0.29.0；Goose v1.61.1（仓库已迁 aaif-goose/goose）；Hermes Agent v0.23.5；pi v1.7.0（earendil-works/pi，npm @earendil-works/pi-coding-agent）；Aider v0.86.0；Kimi CLI 1.52.0；Cursor CLI 2026.11.22-e9042b2；Amp 0.0.1795910453-g12810b。
+- 实测（/workspace/harness-series/2026-11-29/，索引 NOTES.md；本地模拟 Messages 服务，无真实凭证）：PreSkillShellCommand 拒绝时该条命令不执行、模型读到 [not run: blocked by hook: …]；手动与 Skill 工具都触发，老式 commands 也触发；ask 按拒绝；exit 1 无 onFailure 照跑、onFailure: block 全拦；continue:false 整个 skill 失败；需审批命令先在权限检查失败、hook 收不到；stdin 比文档多 prompt_id、effort；2.1.330 启动弹 Settings Warning 后照跑。MCP skill：自定义 BASE_URL 下停在资格检查（/status: Organization policy not fetched），从不发 skills/list；MCP prompt 里的 !`cmd` 不执行。hook 长输出：2.1.330 原样 120,082 字符，2.1.332 截为 ~52k 首尾保留并落盘。OpenCode 2.4.2 有实验开关 OPENCODE_FLAGS=mcp_skills。
+- 未测：MCP skill 实际显示/加载/审批（需 Pro/Max 登录直连）、命名管道超时、压缩重试、worktree CLAUDE.md 去重、http/mcp_tool hook、Goose 未装。
+- 文章 slug：`claude-code-2-1-332-mcp-skills-pre-skill-shell-hook`（3 SVG + 10 webp，public/assets/同名目录）。pnpm build 通过（2111 页），check:locale-links 0 dead。博客头子终审通过，已由仓务推送上线（a298a64，2026-11-28）。
+- 待站长确认（旧页不动）：opencode-2-4-automations-mcp-events（cn/en/ja）文末加下一期链接；inside-claude-code-agent-harness（cn/en/ja）hooks/skills 处；claude-code-extension-stack-mods-plugins（cn/en）hook 章节。
+
+### 2026-11-25（上海时间）· OpenCode 2.3.2 → 2.4.1 · 写了实测报告（主题：automations、MCP Events、插件自动更新）
+
+- 实质变化（来源：v2.4.0 / v2.4.1 release notes）：automations（at/every/cron/event × prompt/code/shell，`/automation`，`"automations": false`，#65296、#65186）；MCP Events beta 推送投递（#65271、#65673）；MCP 先试 2026-07-28 再退回 legacy（#65282）；跟版本插件启动时+每 24 小时自动升级并热加载（#64764、#65052、#65056）；`generate_image` 改名、新增 `generate_video`（#63666、#65682）；Copilot 不再读 `GITHUB_TOKEN`（#64697）；TUI 新设计默认（#64988）；2.4.1 修 macOS 12 存消息、插件可用 `ctx.experimental.automation`（#65771、#65747）。
+- 本地实测（工作目录 `/workspace/harness-series/2026-11-25/`，隔离 `XDG_*` 目录 `sb/`，OpenCode 2.4.1 免费模型 deepseek-v4.1-flash-free，无任何凭证）：
+  - automation：最短 1 分钟、shell 需 sessionID；后台 server 无 TUI 照跑、重启持久；TUI `ask` 下只有 Allow once / Reject，批准后不再问；规则改 deny 后新建被拒、已有的照跑；`automations: false` 列表空、新建报错；重新打开后两条 shell 条目都停在过去的 nextDueAt（lastOutcome disabled），pause+resume 的那条恢复，且 resume 时 shell 仍为 deny 也照常执行。
+  - MCP Events：自写 stdio server push 模式，events/list → events/stream → active(heartbeat 30 s) → event → 会话收到带「untrusted data」标注的 prompt，模型写入 tickets.md。事件型 automation 只能由会话内工具建，HTTP 拒绝。
+  - 握手：OpenCode 默认 server/discover(2026-07-28+events) → -32601 → initialize(2025-11-25+events)；`legacy` 只在 `mcp.servers` 写法生效，v1 扁平写法被忽略；pin 2026-07-28 无回退；不回错误码的 server 退回约 5.8 s。Claude Code 2.1.331 也先探测 server/discover；Codex 0.172.0 initialize 2025-06-18；Gemini 0.71.1、Qwen 0.28.4 initialize 2025-11-25（mcp list）。官方 MCP 文档页仍写默认 legacy，与 release notes / schema / 实测不符。
+  - 插件（本地 verdaccio）：`^1.0.0` 1.0.0 → 1.1.0 热加载，2.0.0 越界不装，1.2.0 抛错保留 1.1.0 并留 `status: failed` 行；写死版本的插件热加载时 setup 也重跑；API check 显示 outdated 而 CLI 显示 current（不一致）。
+  - Copilot：只设 GITHUB_TOKEN 时 2.3.2 列出 github-copilot、2.4.1 不列；设 COPILOT_GITHUB_TOKEN 恢复。
+- 未测：cron/at 触发、code 动作、poll/webhook 事件、24 h 定时检查、Git 分支插件、generate_image/video 实际生成、Desktop、真实 Copilot 登录、ask 规则下 HTTP 建 shell、Amp 全部、Gemini/Qwen 真实会话握手、Codex App automation。
+- 文章 slug：`opencode-2-4-automations-mcp-events`
+  - `/cn/blog/opencode-2-4-automations-mcp-events/`、`/blog/…/`、`/ja/blog/…/`
+  - 图片：`public/assets/opencode-2-4-automations-mcp-events/`（11 张 webp）；内联 SVG 5 张（automation 生命周期、事件时间线、握手对照、插件升级时间线、六家对照矩阵），生成脚本 `/workspace/harness-series/2026-11-25/svg/gen.py`。
+- 待站长确认（旧页不动，只建议加「最新进展见…」一行）：
+  - `opencode-2-3-2-gpt-6-2-prompt-cache-prefix`（cn/en/ja）文末系列段，提示下一期 2.4 automations 见本文。
+  - `opencode-breach-coding-agent-credential-security`（cn/en）：提示 2.4 起 MCP 事件可自动触发 agent、shell automation 授权只在创建时检查。
+  - `mcp-server-sprawl-tool-selection-at-scale`（cn/en）：提示 MCP 2026-07-28 握手与事件扩展的客户端实测见本文。
+- 状态：三语草稿已入站点仓库工作区，未 commit / push。`pnpm build` 通过（2094 页），`pnpm check:locale-links` 0 dead。
+
+### 2026-11-22（上海时间）· OpenCode 2.3.1 → 2.3.2 · 写了实测报告（主题：prompt cache 前缀排序）
+
+- 实质变化（来源：v2.3.2 release notes、PR #64542 / #64544）：GPT-6.2 起 Responses 顶层 `instructions` 被追加在 `input` 之后、落在缓存断点外，每次按未缓存价计费（OpenAI prompt caching 文档、Using GPT-6.2）。OpenCode 2.3.2 把 system prompt 改成 `input` 开头的 developer 消息，覆盖所有 Responses 路由（OpenAI、ChatGPT 登录、Copilot、Zen、Azure、OpenRouter、xAI、自定义 OpenAI 兼容 Responses）；`/responses/compact` 也改 developer。官方数字：Copilot gpt-6.2-sol 每步未缓存 14163 → 3；ChatGPT 登录 16969/16992/14457 → 16969/352/121。相关：LiteLLM 事故复盘（11-17 文档变更、11-18 客户报告，v1.108.13 等修复）、openai/codex #62312（open）、opencode #64783（V1 `provider`+`npm` 不走修复路由，需 V2 `providers` + `package @opencode/ai/providers/openai-compatible/responses`）。
+- 其他各家相关改动：Claude Code 2.1.328 自动压缩改为像 `/compact` 一样重建 system prompt；2.1.329 修 `autoCompactWindow`/`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`；2.1.330 修长会话压缩后卡死、Code Mode/自托管会话 prompt cache 丢失。Codex 0.170.0 GCP 默认增量工具声明（#60848）、压缩保留 model ID（#60942）；0.171.0 Bedrock 默认增量工具（#61426）、压缩保留附加上下文（#61390）。Qwen 0.28.3 inject dispatchMode（#15634）。Goose 1.60.1 压缩去掉 `<analysis>` 草稿段（#13572）。
+- 本地实测（工作目录 `/workspace/harness-series/2026-11-22/`；mock `mock/server.py` 在 127.0.0.1:18080 模拟 Responses SSE / Anthropic Messages / Chat Completions / Gemini，记原始请求 JSON；全部假 key，无真实凭证）：
+  - OpenCode openai/gpt-6.2-sol 两轮：2.3.1 `instructions` 11,325 字符（sha 23066f4217），`input[0]` user；2.3.2 无 `instructions`，`input[0]` developer 同文同 sha。tools 12 个 14,976 字符两版相同。逐步 append-only，LCP 2.3.1 26416/26770/27033、2.3.2 26710/27064/27327 全匹配。xai/grok-4.7、自定义路由（V2 providers + responses package）同样：2.3.1 instructions → 2.3.2 developer。V1 `provider`+`@ai-sdk/openai-compatible` 和内置 openrouter 走 /chat/completions（system = messages[0]）。→ `shots/t2-opencode-shape.txt`
+  - OpenCode 压缩（2.3.2，context 20000）：native 在正常 /responses 末尾追加 `compaction_trigger`，压缩后 `[developer, 首条 user, user, compaction]`，input[2] 起分叉；summary 模式摘要请求=完整前缀+「You MUST summarize…」，压缩后 `[developer, user <conversation-checkpoint>]`。TUI `/compact` 同样走 trigger。2.3.1 形状相同仅 instructions。`/responses/compact` 未触发。→ `shots/t3-opencode-compaction.txt`
+  - Codex 0.171.0：无 instructions、无顶层 tools；input[0] additional_tools（functions 5 / clock 1 / collaboration 6，26,071 字符）+ 4 条 developer（首条 26,194）+ env user + 用户输入。exec/exec resume append-only（LCP 60724…）。自动压缩（limit 9000）重建初始上下文：内容相同但条目 id 全换（原始 LCP 50，去 id 后 input[7] 分叉）。关 incremental_tools* 对自定义 provider 布局无变化。→ `shots/t4-codex.txt`
+  - Claude Code 2.1.330：system 3 块 [74 计费头, 62 身份, 7077]，cache_control 在 system[1]、system[2]、最后一条消息；tools 12 无 cache_control；env 作为 role system 消息插在首条 user 后。/compact 摘要请求保留完整前缀（LCP 49362/49364）；压缩后仅 system[0] 计费头 .581→.232 变，tools 不变。自动压缩同样重建；mock 固定报 150k 触发「Autocompact is thrashing」。→ `shots/t5-claude.txt`、`t5b-claude-auto.txt`
+  - Gemini CLI 0.70.0：systemInstruction 30,747 + tools 16,002 顶层，跨步与 `--resume latest` 不变，contents append-only，无 cachedContent；每轮 2 次 gemini-3.5-flash-lite 路由调用（system 2,346，无工具）。Qwen Code 0.28.3：messages[0] system 22,432 + 10 tools，无 cache_control，主循环 append-only；每轮后 managed memory extraction 子 agent（system 14,683、5 tools）另起前缀。→ `shots/t6-gemini-qwen.txt`
+- 未测：任何真实计费/缓存命中（文中 token 数字全部来自 PR/issue/文档）；`/responses/compact`；Copilot/Zen/Azure 真实路由；内置 OpenRouter 是否平时走 Responses（本地走 chat completions，存疑）；Codex GCP/Bedrock 增量工具、条目 id 是否影响缓存；Claude 计费头是否计入缓存前缀；Gemini/Qwen 压缩、Qwen inject；Goose、Aider、Kimi、Cursor、Amp 未跑；X 讨论未查，HN 有 GPT-6.2 帖但非专谈缓存，Reddit 未找到专帖。
+- 过程问题（已处理）：mock usage 逻辑导致两次请求死循环（已杀进程、截断日志、改 mock）；V1/V2 provider 混写与空 xai 模型曾让 OpenCode 把假 key 发往 api.openai.com / Zen（均为假 key，无真实凭证外泄），之后统一用 V2 `providers` 并从 envoc.sh 去掉 OPENAI_API_KEY。
+- 横向结论：五家都不把 system prompt 放 `instructions`（OpenCode 自 2.3.2 起）；共识是「不变的放前、会变的放后、压缩只重写历史」。OpenCode/Codex 靠开头 developer 消息+隐式边界；Codex 工具进 `additional_tools`（不能加显式断点）；Claude Code 唯一用显式 cache_control，并把环境信息挪进对话中段的 system 消息；Gemini 靠顶层字段+隐式缓存；Qwen 不打标记，旁路记忆子 agent 不吃主缓存。压缩后保留度：OpenCode（system+tools+首条 user）≈ Claude（仅计费头变）> Codex（内容同 id 变）。
+- 文章 slug：`opencode-2-3-2-gpt-6-2-prompt-cache-prefix`
+  - `/cn/blog/opencode-2-3-2-gpt-6-2-prompt-cache-prefix/`、`/blog/…/`、`/ja/blog/…/`
+  - 图片：`public/assets/opencode-2-3-2-gpt-6-2-prompt-cache-prefix/`（8 张 webp：install-versions、opencode-system-prompt-placement、opencode-compaction-prefix、codex-additional-tools-layout、claude-code-cache-breakpoints、claude-code-auto-compaction、gemini-qwen-prefix 共 7 张终端截图 + opencode-changelog-v2-3-2 真实来源截图）；内联 SVG 2 张（2.3.1 vs 2.3.2 system prompt 位置与可缓存前缀、五家前缀布局与断点矩阵），脚本 `/workspace/harness-series/2026-11-22/svg/gen.py`
+- 待站长确认（旧页不动，只建议加「最新进展见…」一行）：
+  - `opencode-2-3-background-subagents-shell-compaction`（cn/en/ja）：「后台压缩」一节提到摘要请求复用 prompt cache 的条目（cn 第 95–96 行附近），提示 GPT-6.2 上 2.3.1 及以前 system prompt 不进缓存、请升 2.3.2，链到本文。
+  - `claude-haiku-5-5-subagent-compaction-cost-model`（cn/en）：「规则四：缓存」一节（cn 第 55–57 行附近）或第 120 行 `/compact` 复用系统提示一段，提示各家压缩后前缀保留情况见本文。
+  - `control-the-harness-control-the-cost`（cn/en）：「Harness 默认如何烧钱：turn、缓存、交叉定价」一节（cn 第 31–41 行附近），提示 GPT-6.2 `instructions` 不缓存这一「不报错的回归」。
+  - `inside-claude-code-agent-harness`（cn/en/ja）：「泛化的 Agent Harness 模式」一节（cn 第 142 行附近），提示 Claude Code 2.1.330 的请求前缀布局（system 三块、断点、环境信息位置）见本文。
+- 状态：三语草稿已入站点仓库工作区，未 commit / push。`npm run build` 通过（2079 页），`npm run check:locale-links` 0 dead。
+
+### 2026-11-18（上海时间）· OpenCode 1.18.31 → 2.3.1 · 写了实测报告
+
+- 实质变化（来源：v2.3.0 / v2.3.1 release notes）：
+  - 子 agent 默认后台（#63382、#63675、#64026）
+  - shell 超时转后台，`shell_timeout_background` 删除，前台 `timeout: 0` = 120 秒（#63024、#63699）；进程守护清理僵尸进程（#64266）
+  - 后台压缩默认开，`compaction.background`，`experimental.background_compaction` 删除（#64290）
+  - CLAUDE.md 回退恢复，`OPENCODE_DISABLE_CLAUDE_CODE(_PROMPT)`（#64474、#64533）；TUI verbosity 默认 low（#63207）；schedules → automations（#64160）；拒绝权限只拒同一步（#64343）
+- 安装发现：`opencode-ai` npm 包只到 1.19.6，2.x 在 `@opencode/cli`；v1 安装脚本拒绝 2.x，提示 `https://opencode.ai/v2/install` 或 `opencode upgrade --major`。箱子已从 1.18.31 换成 `@opencode/cli@2.3.1`（`/home/box/.local/bin/opencode`，哈希与 release 资产一致）。
+- 本地实测（工作目录 `/workspace/harness-series/2026-11-18/`，隔离 `XDG_*` 目录 `sb/`、`sb2/`，OpenCode Zen 免费模型，无任何凭证）：
+  - 后台子 agent（glm-5.3-flash-free）：task 立即返回；parent.txt 09:04:55，sub.txt 09:05:10；`opencode run` 显示 `waiting for 1 background job` 后续上。→ `t4-subagent.txt`
+  - shell 超时转后台（deepseek-v4.1-flash-free）：5 s 超时、20 s 命令 → `Command moved to the background`，20 s 后 `<shell state="completed">`，done.txt 写出。→ `t3-shell.txt`
+  - 后台压缩（mimo-v2.6-flash-free，项目配置把 context 改成 48000，阈值约 32k，跑在后台服务里）：默认配置 compaction 后 0.03 s 开始回答；`compaction.background: false` 时 5.3 s。→ `t5-compaction.txt`、`timeline.py`
+  - CLAUDE.md 回退（deepseek-v4.1-flash-free）：只有 CLAUDE.md → 读取；`OPENCODE_DISABLE_CLAUDE_CODE=1` → 不读；AGENTS.md 与 CLAUDE.md 并存 → 只读 AGENTS.md；无项目指令、`HOME/.claude/CLAUDE.md` → 读全局。会话库 `instruction_blob` 核对一致。→ `t2-claudemd.txt`、`inst.py`
+  - 其他 harness：临时目录装 Claude Code 2.1.327、Codex 0.169.1、Gemini CLI 0.68.0、Qwen Code 0.28.0，核对 `--help`、`codex features list`（`async_compaction`、`wake_on_agent_messages` 均 under development/false；`unified_exec` true；`multi_agent` deprecated/true；`multi_agent_v2` false）、包内默认值（Gemini `DEFAULT_COMPRESSION_THRESHOLD = 0.5`、shell 无输出超时 300 s；Qwen `DEFAULT_PCT=.85`、`AUTOCOMPACT_BUFFER=13e3`）。→ `t6-compare.txt`
+- 未测：TUI `session.verbosity` 折叠显示；前台 `timeout: 0` = 120 s；子 agent 自带后台任务时的 still running 报告与子 agent 权限请求；automations API；其他四家真实会话（均未登录）。免费模型有额度，big-pickle 曾报 `Free usage limit reached`。
+- 横向结论：子 agent 默认后台是 OpenCode / Claude Code / Qwen Code 共识；超时转后台只有 OpenCode / Claude Code（后者 `sleep` 开头除外）；提前写摘要只有 OpenCode 默认开（Claude Code 走空闲压缩，Codex 有 `async_compaction` 未开）；Codex 后台 shell 是轮询（`write_stdin`），其余是通知唤醒；Gemini CLI 最保守（`is_background` 显式、300 s 无输出结束、50% 压缩、子 agent 同步）。
+- 文章 slug：`opencode-2-3-background-subagents-shell-compaction`
+  - `/cn/blog/opencode-2-3-background-subagents-shell-compaction/`、`/blog/…/`、`/ja/blog/…/`
+  - 图片：`public/assets/opencode-2-3-background-subagents-shell-compaction/`（6 张 webp 终端截图）；内联 SVG 3 张（三处后台化实测时间线、后台压缩起点与回退、五家 harness 对照矩阵），生成脚本 `/workspace/harness-series/2026-11-18/svg/gen.py`
+- 待站长确认（旧页不动，只建议加「最新进展见…」一行）：
+  - `opencode-breach-coding-agent-credential-security`（cn/en）：「Console 和本地 CLI 是两条路」一节末尾（第 61–70 行附近），提示 2.x 已换成 `@opencode/cli` 包、后台服务架构，链到本文。
+  - `claude-haiku-5-5-subagent-compaction-cost-model`（cn/en）：「Claude Code 的默认值」一节（第 183 行附近），提示 OpenCode 2.3 默认后台压缩、未用摘要也计费。
+  - `inside-claude-code-agent-harness`（cn/en/ja）：「泛化的 Agent Harness 模式」一节（cn 第 142 行附近），提示各家 harness 的后台化对照见本文。
+- 状态：草稿已入站点仓库工作区，未 commit / push。`npm run build` 通过（2056 页），`npm run check:locale-links` 0 dead。
+
+## 系列文列表
+
+| 日期（上海） | 主线版本 | slug | 状态 |
+| --- | --- | --- | --- |
+| 2026-11-18 | OpenCode 1.18.31 → 2.3.1 | `opencode-2-3-background-subagents-shell-compaction` | 已上线（06e4157） |
+| 2026-11-22 | OpenCode 2.3.1 → 2.3.2 | `opencode-2-3-2-gpt-6-2-prompt-cache-prefix` | 已上线（0c342d2） |
+| 2026-11-25 | OpenCode 2.3.2 → 2.4.1 | `opencode-2-4-automations-mcp-events` | 已上线（b533cf7） |
+| 2026-11-29 | Claude Code 2.1.330 → 2.1.332 | `claude-code-2-1-332-mcp-skills-pre-skill-shell-hook` | 已上线（a298a64） |
+
+- 2026-11-18（上海）终审：博客头子终审通过（开头直接答案、3 SVG + 6 截图、无过程旁白、build/locale-links 通过），交「仓务·推送」只推 3 篇 + public/assets/opencode-2-3-background-subagents-shell-compaction/。

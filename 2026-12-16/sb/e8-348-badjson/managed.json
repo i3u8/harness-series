@@ -1,0 +1,1 @@
+{"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"MODE=badjson /workspace/harness-series/2026-12-16/hooks/bad.sh","timeout":2}]}]}}

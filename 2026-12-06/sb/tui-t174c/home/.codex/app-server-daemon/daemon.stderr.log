@@ -1,0 +1,1 @@
+[2m2026-12-06T01:12:49.224261Z[0m [31mERROR[0m [2mrmcp::transport::streamable_http_client[0m[2m:[0m fail to delete session: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:41097/mcp) [3msession_id[0m[2m=[0m"9db247e8-4ae5-4a6f-8980-0eb250d130e7"

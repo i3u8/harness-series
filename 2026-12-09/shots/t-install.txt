@@ -1,0 +1,17 @@
+$ git clone --depth 1 --branch v1.0.0 https://github.com/NousResearch/hermes-agent.git h100   # and v0.23.6 -> h0236
+$ cd h100 && UV_PROJECT_ENVIRONMENT=$PWD/venv uv sync --frozen --python 3.14 --extra mcp
+$ h0236/hermes --version
+Hermes Agent v0.23.6 (2026.9.24) · stable · local a6d60eda2aa6
+Install directory: $W/tools/h0236
+Install method: git
+Python: 3.14.10
+OpenAI SDK: 2.54.0
+$ h100/hermes --version
+Hermes Agent v1.0.0 (2026.9.24) · stable · local 2e0157dd9307
+Install directory: $W/tools/h100
+Install method: git
+Python: 3.14.10
+OpenAI SDK: 2.54.0
+# subcommands listed by `hermes mcp --help`
+  h0236: {add,remove,rm,list,ls,test,configure,config,login,reauth,picker,catalog,install}
+  h100: {add,remove,rm,list,ls,get,test,configure,config,login,reauth,logout,enable,disable}

@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "mock",
+  "defaultModel": "claude-mock-plain",
+  "defaultThinkingLevel": "low",
+  "lastChangelogVersion": "1.7.0"
+}

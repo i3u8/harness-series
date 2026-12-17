@@ -1,0 +1,20 @@
+{
+ "path": "/v1/responses",
+ "time": 1795309190.018619,
+ "headers": {
+  "Host": "127.0.0.1:18080",
+  "Connection": "Upgrade",
+  "Upgrade": "websocket",
+  "Sec-WebSocket-Version": "13",
+  "Sec-WebSocket-Extensions": "permessage-deflate; client_max_window_bits",
+  "Sec-WebSocket-Key": "PRRrRMmCpPavXot/ddSDvA==",
+  "User-Agent": "opencode/latest/2.3.1/cli",
+  "openai-beta": "responses_websockets=2026-02-06",
+  "x-opencode-client": "cli",
+  "x-opencode-project": "c751b3d196f2a996329561e24e912c3966d2f588",
+  "x-opencode-session": "ses_dff3bcda7ffe59Tgl1B0mCChRf",
+  "x-opencode-session-id": "ses_dff3bcda7ffe59Tgl1B0mCChRf",
+  "x-session-affinity": "ses_dff3bcda7ffe59Tgl1B0mCChRf",
+  "x-session-id": "ses_dff3bcda7ffe59Tgl1B0mCChRf"
+ }
+}

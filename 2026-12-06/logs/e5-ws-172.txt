@@ -1,0 +1,21 @@
+$ codex exec -s read-only "RUN:touch ro-172-0.txt"
+approval: never
+sandbox: read-only
+Tool output was:
+Process exited with code 1
+$ codex exec resume --last "RUN:touch ro-172-1.txt"
+approval: never
+sandbox: read-only
+Tool output was:
+Process exited with code 1
+$ codex exec resume --last "RUN:touch ro-172-2.txt"
+approval: never
+sandbox: read-only
+Tool output was:
+Process exited with code 1
+$ codex exec resume --last "RUN:touch ro-172-3.txt"
+approval: never
+sandbox: read-only
+Tool output was:
+Process exited with code 1
+files created: 

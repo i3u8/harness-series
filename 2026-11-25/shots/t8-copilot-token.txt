@@ -1,0 +1,8 @@
+# 两个服务都只设置了 GITHUB_TOKEN=gho_fake_for_test
+$ curl -su opencode:$OCPW -H "$H" localhost:4702/api/provider | jq -c '[.data[] | {id, activation}]'   # 2.3.2
+[{"id":"opencode","activation":"enabled"},{"id":"github-copilot","activation":"auto"}]
+$ curl -su opencode:$OCPW -H "$H" localhost:4703/api/provider | jq -c '[.data[] | {id, activation}]'   # 2.4.1
+[{"id":"opencode","activation":"enabled"}]
+# 2.4.1 改设 COPILOT_GITHUB_TOKEN 后重启
+$ curl -su opencode:$OCPW -H "$H" localhost:4703/api/provider | jq -c '[.data[] | {id, activation}]'
+[{"id":"opencode","activation":"enabled"},{"id":"github-copilot","activation":"auto"}]

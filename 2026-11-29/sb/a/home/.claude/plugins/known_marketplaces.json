@@ -1,0 +1,10 @@
+{
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    "installLocation": "/workspace/harness-series/2026-11-29/sb/a/home/.claude/plugins/marketplaces/claude-plugins-official",
+    "lastUpdated": "2026-11-29T01:00:17.243Z"
+  }
+}

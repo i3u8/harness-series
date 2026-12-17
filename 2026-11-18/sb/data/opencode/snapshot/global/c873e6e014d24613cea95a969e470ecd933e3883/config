@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /workspace/harness-series/2026-11-18/subt
+
+[include]
+	path = opencode.gitconfig

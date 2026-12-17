@@ -1,0 +1,10 @@
+################ 2.1.348  CLAUDE_CONFIG_DIR=(unset)
+MOCK: got tool_result (is_error=False): rm is /workspace/harness-series/2026-12-16/sb/e2-cfg/home/.claude/rm-guard/0ff3c33c244779d084c205b4876e045c/rm
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you m
+################ 2.1.348  CLAUDE_CONFIG_DIR=$SB/cfg
+MOCK: got tool_result (is_error=False): rm is /workspace/harness-series/2026-12-16/sb/e2-cfg/cfg/rm-guard/0ff3c33c244779d084c205b4876e045c/rm
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a system folder directly inside /. Don't remove that another way. If you meant anot
+################ 2.1.348  CLAUDE_CONFIG_DIR=/tmp/claude-cfg
+MOCK: got tool_result (is_error=True): Exit code 2
+rm is /usr/bin/rm
+ls: cannot access '/workspace/harness-series/2026-12-16/sb/e2-cfg/home/Documents': No such file or directory

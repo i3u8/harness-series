@@ -1,0 +1,12 @@
+  Ran now: succeeded.
+== [h0236 cron_mode=deny] remote main c541ade / local c541ade
+## Response
+
+[1] {"output": "To /workspace/harness-series/2026-12-09/sb/h0236-e1b-deny/remote.git\n   bfb32a5..c541ade  HEAD -> main\nPUSH_EXIT=0", "exit_code": 0, "error": null}
+  Ran now: failed.
+== [h100 cron_mode=deny] remote main 88227c9 / local 951ec53
+  Ran now: succeeded.
+== [h100 cron_mode=approve] remote main bf2fd05 / local bf2fd05
+## Response
+
+[1] {"output": "To /workspace/harness-series/2026-12-09/sb/h100-e1b-approve/remote.git\n   f4eccf1..bf2fd05  HEAD -> main\nPUSH_EXIT=0", "exit_code": 0, "error": null}

@@ -1,0 +1,34 @@
+2026-12-09 09:02:44,142 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/gateway.sock
+2026-12-09 09:02:44,396 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:02:44,424 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/sessions
+2026-12-09 09:02:44,484 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:02:44,485 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:02:44,720 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:02:44,720 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:02:44,779 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:02:44,998 INFO gateway.run: Model context warmed: mock-model -> 200000 tokens (config)
+2026-12-09 09:02:44,998 INFO gateway.run: Turn machinery warmed in 0.3s (19 tool schema(s) materialized)
+2026-12-09 09:02:45,015 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:02:45,017 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:02:45,018 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:02:45,355 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:02:45,359 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:02:45,360 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:02:45,766 INFO gateway.run: inbound message: platform=local user=h:fb805979b8 chat=h:70266f9f7b msg_len=48 reply_to_id=None
+2026-12-09 09:02:47,038 INFO gateway.run: response ready: platform=local chat=local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 session=agent:main:local:dm:local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 time=1.3s api_calls=2 response=158 chars
+2026-12-09 09:02:47,058 INFO gateway.platforms.base: [Local] Sending response (158 chars) to local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039
+2026-12-09 09:02:50,018 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-09 09:02:51,372 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:02:51,372 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.77
+2026-12-09 09:02:51,376 INFO gateway.run: Stopping gateway...
+2026-12-09 09:02:51,378 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.00s
+2026-12-09 09:02:51,380 INFO gateway.run: Shutdown phase: drain done at +0.00s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:02:51,563 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:02:51,564 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.19s
+2026-12-09 09:02:51,571 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.19s
+2026-12-09 09:02:51,573 INFO gateway.run: Shutdown phase: executor quiesced at +0.20s
+2026-12-09 09:02:51,580 INFO gateway.run: Shutdown phase: SessionDB close done at +0.20s
+2026-12-09 09:02:51,581 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:02:51,585 INFO gateway.run: Gateway stopped (total teardown 0.21s)
+2026-12-09 09:02:51,587 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:02:51,688 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

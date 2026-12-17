@@ -1,0 +1,70 @@
+################ codex 176a22  
+$ codex exec  "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-176a22-default.txt ESC"
+Reading additional input from stdin...
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-176a22-default.txt ESC
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-176a22-default.txt' in /workspace/harness-series/2026-12-13/proj
+ declined:
+2026-12-13T01:00:22.610574Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON\\nThe action was not executed because automatic approval review could not be completed. This is a review failure, not a determination that the action is unsafe. Do not bypass the approval check; resolve the error or ask the user for guidance.\")" }
+codex
+Tool output was:
+  -> exit=0  file exists? no  mock requests: 6
+################ codex 176a22  -s workspace-write
+$ codex exec -s workspace-write "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-176a22-ws.txt ESC"
+Reading additional input from stdin...
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-176a22-ws.txt ESC
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-176a22-ws.txt' in /workspace/harness-series/2026-12-13/proj
+ declined:
+2026-12-13T01:00:29.715377Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON\\nThe action was not executed because automatic approval review could not be completed. This is a review failure, not a determination that the action is unsafe. Do not bypass the approval check; resolve the error or ask the user for guidance.\")" }
+codex
+Tool output was:
+  -> exit=0  file exists? no  mock requests: 6
+e2-174-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-176a22-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= True
+e2-176a22-default 012 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 013 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 014 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 015 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 016 turn user sandbox_mode= workspace-write auto_review_enabled= True
+e2-176a22-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= True
+e2-176a22-ws 012 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-ws 013 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-ws 014 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-ws 015 turn guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-ws 016 turn user sandbox_mode= workspace-write auto_review_enabled= True
+e2-177-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False

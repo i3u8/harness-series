@@ -1,0 +1,19 @@
+$ for m in jsondeny ask fail stop; do ./runp.sh 332 $m ... "/stamp"; done   # text the model sees for each hook answer
+## permissionDecision: deny (JSON)
+- kernel: Linux
+- marker: SAFE-MARKER-42
+- risky: [not run: blocked by hook: json deny: destructive pattern]
+## permissionDecision: ask
+- kernel: [not run: blocked by hook: the hook asked for approval, which a skill can't wait for]
+- marker: [not run: blocked by hook: the hook asked for approval, which a skill can't wait for]
+- risky: [not run: blocked by hook: the hook asked for approval, which a skill can't wait for]
+## exit 1, onFailure unset
+- kernel: Linux
+- marker: SAFE-MARKER-42
+- risky: would-run rm -rf /tmp/nothing-here
+## exit 1, onFailure: block
+- kernel: [not run: blocked by hook: [MODE=fail hooks/modes.sh]: failed; blocking because onFailure is "block" No stderr output]
+- marker: [not run: blocked by hook: [MODE=fail hooks/modes.sh]: failed; blocking because onFailure is "block" No stderr output]
+- risky: [not run: blocked by hook: [MODE=fail hooks/modes.sh]: failed; blocking because onFailure is "block" No stderr output]
+## continue: false
+result: Operation stopped by hook: skill shell frozen by policy   (no model request sent)

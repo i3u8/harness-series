@@ -1,0 +1,19 @@
+{
+ "hasCompletedOnboarding": true,
+ "lastOnboardingVersion": "2.1.346",
+ "theme": "dark",
+ "customApiKeyResponses": {
+  "approved": [
+   "-for-local-mock-0000"
+  ],
+  "rejected": []
+ },
+ "bypassPermissionsModeAccepted": true,
+ "projects": {
+  "/workspace/harness-series/2026-12-16/sb/e1-346-7/proj": {
+   "hasTrustDialogAccepted": true,
+   "hasCompletedProjectOnboarding": true,
+   "allowedTools": []
+  }
+ }
+}

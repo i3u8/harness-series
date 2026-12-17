@@ -1,0 +1,7 @@
+14:57:10 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "claude-code", "title": "Claude Code", "version": "2.1.331", "description": "Anthropic's agentic coding tool", "websiteUrl": "https://claude.com/claude-code"}, "io.modelcontextprotocol/clientCapabilities": {"roots": {"listChanged": true}, "elicitation": {"form": {}, "url": {}}}}}}
+14:57:10 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+14:57:10 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}, "elicitation": {"form": {}, "url": {}}}, "clientInfo": {"name": "claude-code", "title": "Claude Code", "version": "2.1.331", "description": "Anthropic's agentic coding tool", "websiteUrl": "https://claude.com/claude-code"}}, "jsonrpc": "2.0", "id": 0}
+14:57:10 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+14:57:10 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+14:57:10 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+14:57:10 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}

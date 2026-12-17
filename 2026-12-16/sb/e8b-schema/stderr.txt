@@ -1,0 +1,1 @@
+Warning: Your organization's UserPromptSubmit hook (command hook) failed, so the session continued without it. To see why, add --debug-file <path> to the next run.

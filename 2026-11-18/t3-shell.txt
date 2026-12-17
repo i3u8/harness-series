@@ -1,0 +1,39 @@
+$ cd shellt && opencode run --standalone --auto -m opencode/deepseek-v4.1-flash-free 'Use the shell tool exactly once to run this command with a timeout of 5000 milliseconds: `date +%T; sleep 20; date +%T; echo SLEEP-DONE > done.txt`. Do not change the command or the timeout. After the tool returns, tell me exactly what the tool result said. If you get a later report that the command finished, quote it too.'
+
+> build · deepseek-v4.1-flash-free
+I'll run that exact command once with the 5000 ms timeout.
+$ date +%T; sleep 20; date +%T; echo SLEEP-DONE > done.txt
+Command moved to the background (shell ID: sh_1ec2eb86c001bPFtxXnNjV5DCE).
+PID: 2137350
+Output is streaming to: /workspace/harness-series/2026-11-18/sb/data/opencode/shell/global/sh_1ec2eb86c001bPFtxXnNjV5DCE.out
+
+The command did not finish within its timeout of 5 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+waiting for 1 background job
+> build · deepseek-v4.1-flash-free
+The tool returned exactly this:
+
+```
+Command moved to the background (shell ID: sh_1ec2eb86c001bPFtxXnNjV5DCE).
+PID: 2137350
+Output is streaming to: /workspace/harness-series/2026-11-18/sb/data/opencode/shell/global/sh_1ec2eb86c001bPFtxXnNjV5DCE.out
+
+The command did not finish within its timeout of 5 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+```
+
+A later completion report then arrived for the same shell ID, which said:
+
+```
+<shell id="sh_1ec2eb86c001bPFtxXnNjV5DCE" state="completed" command="date +%T; sleep 20; date +%T; echo SLEEP-DONE > done.txt">
+09:04:07
+09:04:27
+
+</shell>
+```
+
+So the command did finish, printing `09:04:07` and `09:04:27` — 20 seconds apart — with the completion report not showing any extra output beyond those two timestamps.
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+
+$ cat shellt/done.txt
+SLEEP-DONE

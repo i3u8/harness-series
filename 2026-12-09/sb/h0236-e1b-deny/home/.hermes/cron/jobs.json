@@ -1,0 +1,52 @@
+{
+  "jobs": [
+    {
+      "id": "98da86053f07",
+      "name": "vcs2",
+      "prompt": "RUN:timeout 20 git push origin HEAD:main 2>&1; echo PUSH_EXIT=$?",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 60,
+        "display": "every 60m"
+      },
+      "schedule_display": "every 60m",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-09T09:03:03.127146+08:00",
+      "next_run_at": "2026-12-09T10:03:03.130032+08:00",
+      "last_run_at": "2026-12-09T09:03:11.004191+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": "/workspace/harness-series/2026-12-09/sb/h0236-e1b-deny/proj",
+      "fire_claim": null,
+      "canonical_completions": [
+        "1a0e7bab50084c469bf29b02c7eba51c"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-09T09:03:11.004591+08:00"
+}

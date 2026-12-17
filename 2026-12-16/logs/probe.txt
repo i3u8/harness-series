@@ -1,0 +1,17 @@
+## 2.1.346
+MOCK: got tool_result (is_error=False): rm is /usr/bin/rm
+rm is /bin/rm
+PATH=/workspace/harness-series/2026-12-16/tools/cc346/node_modules/.bin:/usr/local/bin:/usr/bin:/bin
+
+## 2.1.347
+MOCK: got tool_result (is_error=False): rm is /workspace/harness-series/2026-12-16/sb/probe-347/home/.claude/rm-guard/70be0b6b1397fa4a471f56324af1ded0/rm
+rm is /usr/bin/rm
+rm is /bin/rm
+PATH=/workspace/harness-series/2026-12-16/sb/probe-347/home/.claude/rm-guard/70be0b6b1397fa4a471f56324af1ded0:/workspace/harness-series/2026-12-16/tools/c
+
+## 2.1.348
+MOCK: got tool_result (is_error=False): rm is /workspace/harness-series/2026-12-16/sb/probe-348/home/.claude/rm-guard/e2d7c0c8d1976df062dfdbdc5363de7b/rm
+rm is /usr/bin/rm
+rm is /bin/rm
+PATH=/workspace/harness-series/2026-12-16/sb/probe-348/home/.claude/rm-guard/e2d7c0c8d1976df062dfdbdc5363de7b:/workspace/harness-series/2026-12-16/tools/c
+

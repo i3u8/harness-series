@@ -1,0 +1,3 @@
+OSC 7577 [mac ok] pid=2863537  time=1796173963  argv=["pi", "--agent-dir", "/workspace/harness-series/2026-12-02/sb/osc-170-flags/agent", "--session", "01a2344f-79d9-76b4-b350-47d7a568d1b1", "--tools", "read,bash", "--no-extensions", "--skill", "./skills/demo", "--system-prompt", "You are terse."]  cwd=/workspace/harness-series/2026-12-02/proj
+OSC 7577 [mac ok] pid=2863537  time=1796173977  clear=1
+--- exit hint: pi --agent-dir /workspace/harness-series/2026-12-02/sb/osc-170-flags/agent --session 01a2344f-79d9-76b4-b350-47d7a568d1b1

@@ -1,0 +1,24 @@
+{
+ "path": "/v1/responses",
+ "time": 1796519186.5198495,
+ "headers": {
+  "x-codex-exclude-stream-fields": "delta.sequence_number,reasoning.added.encrypted_content",
+  "x-codex-exclude": "tools,usage.attribution",
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-codex-window-id": "01a248e3-4fde-7181-9f75-d739502cd794:0",
+  "x-codex-turn-metadata": "{\"installation_id\":\"f86b6d89-6abd-49cf-96a5-ca0db96f5391\",\"session_id\":\"01a248e3-4fd4-7ae2-8474-1e5b02fc514c\",\"thread_id\":\"01a248e3-4fde-7181-9f75-d739502cd794\",\"agent_name\":\"/root\",\"turn_id\":\"01a248e3-5036-7212-a326-987eec88ee9a\",\"window_id\":\"01a248e3-4fde-7181-9f75-d739502cd794:0\",\"window_number\":0,\"context_window_id\":\"01a248e3-4fde-7181-9f75-d72aa75cbcfd\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"parent_thread_id\":\"01a248e3-4fd4-7ae2-8474-1e5b02fc514c\",\"parent_turn_id\":\"01a248e3-4fe3-7db3-8b78-38051a2c5a54\",\"root_turn_id\":\"01a248e3-4fe3-7db3-8b78-38051a2c5a54\",\"subagent_kind\":\"guardian\",\"thread_source\":\"guardian_review\",\"turn_trigger\":\"guardian_review\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"read-only\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":false,\"node_repl_disabled\":false,\"turn_started_at_unix_ms\":1796519186487,\"analytics_enabled\":false,\"model\":\"gpt-5.5\",\"reasoning_effort\":\"low\"}",
+  "x-codex-parent-thread-id": "01a248e3-4fd4-7ae2-8474-1e5b02fc514c",
+  "x-openai-subagent": "guardian",
+  "x-client-request-id": "01a248e3-4fde-7181-9f75-d739502cd794",
+  "session-id": "01a248e3-4fd4-7ae2-8474-1e5b02fc514c",
+  "thread-id": "01a248e3-4fde-7181-9f75-d739502cd794",
+  "accept": "text/event-stream",
+  "content-type": "application/json",
+  "authorization": "<redacted>",
+  "originator": "codex_exec",
+  "user-agent": "codex_exec/0.174.0 (Debian 13.0.0; x86_64) dumb (codex_exec; 0.174.0)",
+  "accept-encoding": "zstd,gzip",
+  "host": "127.0.0.1:18090",
+  "content-length": "27629"
+ }
+}

@@ -1,0 +1,1 @@
+{"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"/workspace/harness-series/2026-12-16/hooks/does-not-exist.sh","timeout":2}]}]}}

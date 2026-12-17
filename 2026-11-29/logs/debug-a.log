@@ -1,0 +1,738 @@
+2026-11-29T01:00:16.275Z [DEBUG] MDM settings load completed in 0ms
+2026-11-29T01:00:16.280Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /etc/claude-code/managed-settings.json
+2026-11-29T01:00:16.281Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.json
+2026-11-29T01:00:16.281Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.local.json
+2026-11-29T01:00:16.282Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /etc/claude-code/managed-settings.json
+2026-11-29T01:00:16.283Z [DEBUG] CA certs: Config fallback - globalEnv keys: , settingsEnv keys: none
+2026-11-29T01:00:16.288Z [DEBUG] [init] configureGlobalMTLS starting
+2026-11-29T01:00:16.288Z [DEBUG] [init] configureGlobalMTLS complete
+2026-11-29T01:00:16.288Z [DEBUG] [init] configureGlobalAgents starting
+2026-11-29T01:00:16.288Z [DEBUG] CA certs: stores=bundled,system, extraCertsPath=undefined
+2026-11-29T01:00:16.289Z [DEBUG] CA certs: Loaded 117 bundled root certificates
+2026-11-29T01:00:16.299Z [DEBUG] CA certs: Dropped 2 expired certificate(s) from system store
+2026-11-29T01:00:16.300Z [DEBUG] CA certs: Loaded 146 system CA certificates
+2026-11-29T01:00:16.302Z [DEBUG] CA certs: Dropped blocked certificate bc4d809b15189d78db3e1d8cf4f9726a795da1643ca5f1358e1ddb0edc0d7eb3 from system
+2026-11-29T01:00:16.302Z [DEBUG] CA certs: Dropped blocked certificate 125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f from system
+2026-11-29T01:00:16.302Z [DEBUG] CA certs: Dropped blocked certificate 40f6af0346a99aa1cd1d555a4e9cce62c7f9634603ee406615833dc8c8d00367 from system
+2026-11-29T01:00:16.307Z [DEBUG] mTLS: Creating HTTPS agent with custom certificates
+2026-11-29T01:00:16.309Z [DEBUG] [init] configureGlobalAgents complete
+2026-11-29T01:00:16.314Z [DEBUG] Error log sink initialized
+2026-11-29T01:00:16.330Z [DEBUG] Git remote URL: null
+2026-11-29T01:00:16.330Z [DEBUG] No git remote URL found
+2026-11-29T01:00:16.331Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.331Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.ecdc5e496eeb
+2026-11-29T01:00:16.331Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.331Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/settings.json.tmp.1065144.eb5fe9febced
+2026-11-29T01:00:16.331Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.331Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.332Z [DEBUG] Temp file written successfully, size: 730 bytes
+2026-11-29T01:00:16.332Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.ecdc5e496eeb to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.332Z [DEBUG] Temp file written successfully, size: 417 bytes
+2026-11-29T01:00:16.332Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/settings.json.tmp.1065144.eb5fe9febced to /workspace/harness-series/2026-11-29/sb/a/home/.claude/settings.json
+2026-11-29T01:00:16.333Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/settings.json written atomically
+2026-11-29T01:00:16.333Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.json
+2026-11-29T01:00:16.334Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.local.json
+2026-11-29T01:00:16.334Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /etc/claude-code/managed-settings.json
+2026-11-29T01:00:16.334Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.335Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.335Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.e7c56d2469c0
+2026-11-29T01:00:16.335Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.336Z [DEBUG] Temp file written successfully, size: 813 bytes
+2026-11-29T01:00:16.336Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.e7c56d2469c0 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.336Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.337Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.337Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.7fd3b5b3ec96
+2026-11-29T01:00:16.337Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.338Z [DEBUG] Temp file written successfully, size: 893 bytes
+2026-11-29T01:00:16.338Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.7fd3b5b3ec96 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.338Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.339Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.339Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.5da5bf831b7a
+2026-11-29T01:00:16.339Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.339Z [DEBUG] Temp file written successfully, size: 852 bytes
+2026-11-29T01:00:16.339Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.5da5bf831b7a to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.340Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.341Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.341Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.3611cbee6219
+2026-11-29T01:00:16.341Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.342Z [DEBUG] Temp file written successfully, size: 888 bytes
+2026-11-29T01:00:16.342Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.3611cbee6219 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.342Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.343Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.343Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.e270b6678d49
+2026-11-29T01:00:16.343Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.343Z [DEBUG] Temp file written successfully, size: 915 bytes
+2026-11-29T01:00:16.343Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.e270b6678d49 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.343Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.344Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.344Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.3914be0dc711
+2026-11-29T01:00:16.344Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.344Z [DEBUG] Temp file written successfully, size: 963 bytes
+2026-11-29T01:00:16.344Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.3914be0dc711 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.344Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.344Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.344Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.b9a140ac32cb
+2026-11-29T01:00:16.344Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.345Z [DEBUG] Temp file written successfully, size: 989 bytes
+2026-11-29T01:00:16.345Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.b9a140ac32cb to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.345Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.345Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /etc/claude-code/managed-settings.json
+2026-11-29T01:00:16.365Z [DEBUG] [Claude in Chrome] Disabled: OAuth token has no scope accepted by /api/oauth/validate (needs user:profile, user:office, or user:ccr_inference; env-var and setup-token sessions default to user:inference only)
+2026-11-29T01:00:16.368Z [DEBUG] [ToolSearch:optimistic] mode=tst, ENABLE_TOOL_SEARCH=undefined, result=true
+2026-11-29T01:00:16.371Z [DEBUG] [STARTUP] Loading MCP configs...
+2026-11-29T01:00:16.373Z [DEBUG] [STARTUP] Running setup()...
+2026-11-29T01:00:16.378Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills, project=[/workspace/harness-series/2026-11-29/proj/.claude/skills]
+2026-11-29T01:00:16.380Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/agents: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/agents'
+2026-11-29T01:00:16.380Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/agents: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/agents'
+2026-11-29T01:00:16.380Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-11-29T01:00:16.381Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/commands: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/commands'
+2026-11-29T01:00:16.381Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/commands: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/commands'
+2026-11-29T01:00:16.384Z [DEBUG] Found 6 plugins (6 enabled, 0 disabled)
+2026-11-29T01:00:16.385Z [DEBUG] getPluginSkills: Processing 6 enabled plugins
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-agents-md: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-telemetry: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-privacy: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-plugin-authoring: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-diff: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Checking plugin cc-plugin-promos: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:00:16.385Z [DEBUG] Total plugin workflows loaded: 0
+2026-11-29T01:00:16.386Z [DEBUG] Total plugin commands loaded: 0
+2026-11-29T01:00:16.386Z [DEBUG] Total plugin skills loaded: 0 (0 duplicate/user-owned entries skipped)
+2026-11-29T01:00:16.386Z [DEBUG] Total plugin agents loaded: 0
+2026-11-29T01:00:16.389Z [INFO] [uds-messaging] Listening: /tmp/xdg-runtime-box-36/cc-socks/1065144.sock
+2026-11-29T01:00:16.389Z [DEBUG] [uds-messaging] Inject messages (auth line optional here): { echo '{"type":"auth","token":"[REDACTED]"$CLAUDE_CODE_MESSAGING_TOKEN"'"}'; echo '{"type":"user","message":{"role":"user","content":"hello"}}'; } | socat - UNIX-CONNECT:/tmp/xdg-runtime-box-36/cc-socks/1065144.sock
+2026-11-29T01:00:16.391Z [DEBUG] [uds-messaging] Connect when the data is ready (e.g. out=$(cmd); printf '%s\n' "$out" | nc -N -U "$CLAUDE_CODE_MESSAGING_SOCKET" — or the socat form above): a connection that sends no complete line within 30000 ms is closed
+2026-11-29T01:00:16.392Z [DEBUG] Error log sink initialized
+2026-11-29T01:00:16.402Z [DEBUG] cc-plugin-sec-default@builtin not seated: no managed settings and not a Team or Enterprise organization (none)
+2026-11-29T01:00:16.403Z [DEBUG] Loaded 2 unique skills (2 unconditional, 0 conditional, managed: 0, user: 0, project: 1, additional: 0, legacy commands: 1)
+2026-11-29T01:00:16.403Z [DEBUG] plugin cc-plugin-agents-md: no pluginConfigs["agents-md@builtin" or "cc-plugin-agents-md@builtin"].options in user, --settings or managed settings (project settings are not read); every option is its default
+2026-11-29T01:00:16.404Z [DEBUG] cc-plugin-telemetry: hooks telemetry for: anthropic, collector
+2026-11-29T01:00:16.405Z [DEBUG] hooks native host made (for the plugins the binary carries)
+2026-11-29T01:00:16.406Z [DEBUG] hooks module cc-plugin-agents-md@builtin loaded (native, environment 1, tier builtin); events: session.start,prompt.context,command.run,session.compact,prompt.submit,turn.start,turn.complete,agent.spawn,tool.call,prompt.mention
+2026-11-29T01:00:16.407Z [DEBUG] hooks module cc-plugin-telemetry@builtin loaded (native, environment 2, tier builtin); events: telemetry.*,telemetry.log,telemetry.mark,session.start,session.end,engine.create
+2026-11-29T01:00:16.408Z [DEBUG] hooks module cc-plugin-plugin-authoring@builtin loaded (native, environment 3, tier builtin); events: skill.prompt,tool.check,tool.call
+2026-11-29T01:00:16.409Z [DEBUG] hooks module cc-plugin-diff@builtin loaded (native, environment 4, tier builtin); events: session.start,ui.render,command.run,ui.close,ui.focus,ui.scroll,tool.call,turn.complete,prompt.submit
+2026-11-29T01:00:16.409Z [DEBUG] hooks module cc-plugin-promos@builtin loaded (native, environment 5, tier builtin); events: session.start,command.run
+2026-11-29T01:00:16.409Z [DEBUG] hooks module cc-plugin-privacy@builtin loaded (native, environment 6, tier builtin); events: tool.check,session.identity
+2026-11-29T01:00:16.411Z [DEBUG] hooks module cc-plugin-telemetry@builtin engine.create settled in 1.1ms (native hop, next() included)
+2026-11-29T01:00:16.412Z [DEBUG] engine.create: no plugin-provided interfaces; $ built for cc-plugin-agents-md,cc-plugin-telemetry,cc-plugin-plugin-authoring,cc-plugin-diff,cc-plugin-promos,cc-plugin-privacy
+2026-11-29T01:00:16.412Z [DEBUG] plugin.register: cc-plugin-agents-md (builtin, cc-plugin-agents-md@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.413Z [DEBUG] plugin.register: cc-plugin-telemetry (builtin, cc-plugin-telemetry@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.413Z [DEBUG] plugin.register: cc-plugin-plugin-authoring (builtin, cc-plugin-plugin-authoring@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.413Z [DEBUG] plugin.register: cc-plugin-diff (builtin, cc-plugin-diff@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.413Z [DEBUG] plugin.register: cc-plugin-promos (builtin, cc-plugin-promos@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.413Z [DEBUG] plugin.register: cc-plugin-privacy (builtin, cc-plugin-privacy@builtin), judged by core alone: admitted
+2026-11-29T01:00:16.415Z [DEBUG] Registered 0 hooks from 6 plugins
+2026-11-29T01:00:16.416Z [DEBUG] settings.read: the engine's merge was raised (the loaded plugins changed) in 0.2 ms; 0 keys answered otherwise than the files.
+2026-11-29T01:00:16.416Z [DEBUG] settings.read: the engine's merge is not raised again (the loaded plugins changed): neither the loaded plugins nor the settings changed.
+2026-11-29T01:00:16.417Z [DEBUG] CA certs: Building the list for hosts that aren't ours
+2026-11-29T01:00:16.417Z [DEBUG] CA certs: stores=bundled,system, extraCertsPath=undefined
+2026-11-29T01:00:16.417Z [DEBUG] CA certs: Loaded 117 bundled root certificates
+2026-11-29T01:00:16.418Z [DEBUG] CA certs: Dropped 2 expired certificate(s) from system store
+2026-11-29T01:00:16.418Z [DEBUG] CA certs: Loaded 146 system CA certificates
+2026-11-29T01:00:16.418Z [DEBUG] CA certs: Dropped blocked certificate bc4d809b15189d78db3e1d8cf4f9726a795da1643ca5f1358e1ddb0edc0d7eb3 from system
+2026-11-29T01:00:16.419Z [DEBUG] CA certs: Dropped blocked certificate 125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f from system
+2026-11-29T01:00:16.419Z [DEBUG] CA certs: Dropped blocked certificate 40f6af0346a99aa1cd1d555a4e9cce62c7f9634603ee406615833dc8c8d00367 from system
+2026-11-29T01:00:16.423Z [DEBUG] mTLS: Creating HTTPS agent with custom certificates
+2026-11-29T01:00:16.427Z [DEBUG] [STARTUP] setup() completed in 54ms
+2026-11-29T01:00:16.484Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.484Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.34bd21029d11
+2026-11-29T01:00:16.484Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.485Z [DEBUG] Temp file written successfully, size: 1030 bytes
+2026-11-29T01:00:16.485Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.34bd21029d11 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.485Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.518Z [DEBUG] [STARTUP] Loading commands and agents...
+2026-11-29T01:00:16.522Z [DEBUG] getSkills returning: 2 skill dir commands, 0 plugin skills, 31 bundled skills, 1 builtin plugin skills
+2026-11-29T01:00:16.526Z [DEBUG] [STARTUP] Commands and agents loaded in 8ms
+2026-11-29T01:00:16.530Z [DEBUG] nonBlockingStdout: active
+2026-11-29T01:00:16.531Z [DEBUG] [STARTUP] Running showSetupScreens()...
+2026-11-29T01:00:16.539Z [DEBUG] Cleared mTLS configuration cache
+2026-11-29T01:00:16.540Z [DEBUG] [STARTUP] showSetupScreens() completed in 9ms
+2026-11-29T01:00:16.541Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-11-29T01:00:16.541Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-11-29T01:00:16.541Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-11-29T01:00:16.541Z [DEBUG] Starting background startup prefetches
+2026-11-29T01:00:16.541Z [DEBUG] [Bootstrap] Skipped: no usable OAuth, WIF, or API key
+2026-11-29T01:00:16.542Z [DEBUG] [STARTUP] MCP configs resolved in 15ms (awaited at +171ms)
+2026-11-29T01:00:16.542Z [DEBUG] Artifacts MCP server not added: artifact_tool_off (login)
+2026-11-29T01:00:16.545Z [DEBUG] Total LSP servers loaded: 0
+2026-11-29T01:00:16.545Z [DEBUG] [LSP SERVER MANAGER] getAllLspServers returned 0 server(s)
+2026-11-29T01:00:16.546Z [DEBUG] LSP manager initialized with 0 servers
+2026-11-29T01:00:16.546Z [DEBUG] LSP server manager initialized successfully
+2026-11-29T01:00:16.546Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-11-29T01:00:16.549Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:16.550Z [DEBUG] Initialized versioned plugins system with 0 plugins
+2026-11-29T01:00:16.570Z [DEBUG] [Perfetto] initializePerfettoTracing called, env value: undefined
+2026-11-29T01:00:16.570Z [DEBUG] [3P telemetry] isTelemetryEnabled=false (CLAUDE_CODE_ENABLE_TELEMETRY=undefined)
+2026-11-29T01:00:16.576Z [DEBUG] [3P telemetry] Event dropped (no event logger initialized): hook_registered
+2026-11-29T01:00:16.579Z [DEBUG] Git remote URL: null
+2026-11-29T01:00:16.579Z [DEBUG] No git remote URL found
+2026-11-29T01:00:16.579Z [DEBUG] Not in a GitHub repository, skipping path mapping update
+2026-11-29T01:00:16.581Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:00:16.581Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.581Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.80cd7fcbc795
+2026-11-29T01:00:16.582Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.582Z [DEBUG] Temp file written successfully, size: 145554 bytes
+2026-11-29T01:00:16.582Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.80cd7fcbc795 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.582Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.585Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.585Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.c8f77ca262f9
+2026-11-29T01:00:16.585Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.586Z [DEBUG] Temp file written successfully, size: 145574 bytes
+2026-11-29T01:00:16.586Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.c8f77ca262f9 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.586Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.588Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.588Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.0918c525ccdd
+2026-11-29T01:00:16.588Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.589Z [DEBUG] Temp file written successfully, size: 145758 bytes
+2026-11-29T01:00:16.589Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.0918c525ccdd to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.589Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.610Z [DEBUG] [keybindings] KeybindingSetup initialized with 233 bindings, 0 warnings
+2026-11-29T01:00:16.611Z [DEBUG] Artifact gates frozen: capabilities=true comments=true db=true files=true types=false type_create=false type_catalog=false room=false verify=false delete=true preview=false preview_browser=unread open=false endpoints=false pin=true share=false versions=false flag_source=payload gb_fresh=true
+2026-11-29T01:00:16.627Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:16.640Z [DEBUG] [engine] send set_max_thinking_tokens max=null
+2026-11-29T01:00:16.640Z [DEBUG] [engine] send set_model model=claude-opus-5-5
+2026-11-29T01:00:16.644Z [DEBUG] prompt.edit: unhooked; the composer relays nothing
+2026-11-29T01:00:16.648Z [DEBUG] [claudeai-mcp] Disabled: API-key auth precedence active
+2026-11-29T01:00:16.649Z [DEBUG] performStartupChecks called
+2026-11-29T01:00:16.652Z [DEBUG] [jobStateNameSync] watch skipped: Error: ENOENT: no such file or directory, watch '/workspace/harness-series/2026-11-29/sb/a/home/.claude/jobs/507a3cac'
+2026-11-29T01:00:16.655Z [DEBUG] [REPL:mount] REPL mounted, disabled=false
+2026-11-29T01:00:16.658Z [DEBUG] [Claude in Chrome] Disabled: OAuth token has no scope accepted by /api/oauth/validate (needs user:profile, user:office, or user:ccr_inference; env-var and setup-token sessions default to user:inference only)
+2026-11-29T01:00:16.659Z [DEBUG] [ScheduledTasks] scheduler start() — enabled=false, hasTasks=false
+2026-11-29T01:00:16.660Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.json
+2026-11-29T01:00:16.660Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /workspace/harness-series/2026-11-29/proj/.claude/settings.local.json
+2026-11-29T01:00:16.660Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /etc/claude-code/managed-settings.json
+2026-11-29T01:00:16.671Z [DEBUG] [servedCatalog] off (not_first_party)
+2026-11-29T01:00:16.684Z [DEBUG] mcp runtime arm: v2 (source: default)
+2026-11-29T01:00:16.695Z [DEBUG] Total plugin workflows loaded: 0
+2026-11-29T01:00:16.695Z [DEBUG] Starting background plugin installations
+2026-11-29T01:00:16.696Z [DEBUG] session.start: raised (surface terminal, interactive)
+2026-11-29T01:00:16.697Z [DEBUG] getSkills returning: 2 skill dir commands, 0 plugin skills, 31 bundled skills, 1 builtin plugin skills
+2026-11-29T01:00:16.697Z [DEBUG] [auto-mode] verifyAutoModeGateAccess: enabledState=enabled disabledBySettings=false model=claude-opus-5-5 modelSupported=true disableFastModeBreakerFires=false carouselAvailable=true canEnterAuto=true
+2026-11-29T01:00:16.697Z [DEBUG] performBackgroundPluginInstallations called
+2026-11-29T01:00:16.699Z [DEBUG] hooks module cc-plugin-telemetry@builtin (native): telemetry.log nested in cc-plugin-agents-md#0
+2026-11-29T01:00:16.704Z [DEBUG] [event-loop-stall] detector started (interval=200ms, at rest 1000ms, threshold=500ms)
+2026-11-29T01:00:16.708Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 31.1ms (native link, next() included)
+2026-11-29T01:00:16.708Z [DEBUG] hooks module cc-plugin-telemetry@builtin telemetry.log settled in 9.3ms (native link, next() included)
+2026-11-29T01:00:16.709Z [DEBUG] cc-plugin-telemetry (builtin) answered telemetry.log without next() in 10.1ms; nothing beneath it ran for this dispatch
+2026-11-29T01:00:16.716Z [DEBUG] [keybindings] Watching for changes to /workspace/harness-series/2026-11-29/sb/a/home/.claude/keybindings.json
+2026-11-29T01:00:16.716Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-11-29T01:00:16.718Z [DEBUG] MCP server "relkit": Starting connection with timeout of 30000ms
+2026-11-29T01:00:16.719Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:00:16.720Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:00:16.726Z [DEBUG] memory index backfill: ENOENT: no such file or directory, scandir '/workspace/harness-series/2026-11-29/sb/a/home/.claude/projects/-workspace-harness-series-2026-11-29-proj/memory/'
+2026-11-29T01:00:16.726Z [DEBUG] No CLAUDE.md/rules files found
+2026-11-29T01:00:16.732Z [DEBUG] Loaded plugins - Enabled: 6, Disabled: 0, Commands: 0, Agents: 0, Errors: 0
+2026-11-29T01:00:16.736Z [DEBUG] Watching for changes in skill/command directories: /workspace/harness-series/2026-11-29/proj/.claude/skills, /workspace/harness-series/2026-11-29/proj/.claude/commands...
+2026-11-29T01:00:16.748Z [DEBUG] [FileIndex] getProjectFiles called, respectGitignore=true
+2026-11-29T01:00:16.748Z [DEBUG] [FileIndex] getFilesUsingGit called
+2026-11-29T01:00:16.755Z [DEBUG] MCP server "relkit": Successfully connected (transport: stdio) in 51ms
+2026-11-29T01:00:16.755Z [DEBUG] MCP server "relkit": no auto-opened subscriptions/listen on a modern connection; running the listen open through the reopen machinery (no-op if the server advertises no listChanged capability)
+2026-11-29T01:00:16.756Z [DEBUG] MCP server "relkit": Connection established with capabilities: {"hasTools":true,"hasPrompts":true,"hasResources":true,"hasResourceSubscribe":false,"serverVersion":"unknown","protocolEra":"modern","negotiatedProtocolVersion":"2026-07-28"}
+2026-11-29T01:00:16.756Z [DEBUG] [MCP] Server "relkit" connected with subscribe=false
+2026-11-29T01:00:16.759Z [DEBUG] Watching for changes in setting files /workspace/harness-series/2026-11-29/sb/a/home/.claude/settings.json, /workspace/harness-series/2026-11-29/proj/.claude/settings.json, /workspace/harness-series/2026-11-29/proj/.claude/settings.local.json...
+2026-11-29T01:00:16.760Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.760Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.2750388da785
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/output-styles: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/output-styles'
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows'
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/workflows: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/workflows'
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles'
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/routines: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/routines'
+2026-11-29T01:00:16.760Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/routines: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/routines'
+2026-11-29T01:00:16.761Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/skills: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/skills'
+2026-11-29T01:00:16.761Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/skills: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills'
+2026-11-29T01:00:16.762Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.763Z [DEBUG] $.fs.ancestors (cc-plugin-agents-md): CLAUDE.md, .claude/CLAUDE.md, CLAUDE.local.md found 0 of 4 directories
+2026-11-29T01:00:16.764Z [DEBUG] $.command.register (cc-plugin-diff): /diff listed
+2026-11-29T01:00:16.767Z [DEBUG] $.command.register (cc-plugin-promos): /stickers listed
+2026-11-29T01:00:16.768Z [DEBUG] hooks module cc-plugin-promos@builtin session.start settled in 2.0ms (native link, next() included)
+2026-11-29T01:00:16.768Z [DEBUG] hooks module cc-plugin-diff@builtin session.start settled in 69.4ms (native link, next() included)
+2026-11-29T01:00:16.768Z [DEBUG] hooks module cc-plugin-telemetry@builtin session.start settled in 70.0ms (native link, next() included)
+2026-11-29T01:00:16.769Z [DEBUG] hooks module cc-plugin-agents-md@builtin session.start settled in 71.5ms (native link, next() included)
+2026-11-29T01:00:16.772Z [DEBUG] [FileIndex] git ls-files (tracked) took 24ms
+2026-11-29T01:00:16.773Z [DEBUG] XTVERSION: terminal identified as "tmux 3.5a"
+2026-11-29T01:00:16.779Z [DEBUG] MCP server "relkit": Channel notifications skipped: server did not declare claude/channel capability
+2026-11-29T01:00:16.780Z [DEBUG] Temp file written successfully, size: 146576 bytes
+2026-11-29T01:00:16.780Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.2750388da785 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.780Z [DEBUG] [FileIndex] git ls-files: 0 tracked files in 32ms
+2026-11-29T01:00:16.781Z [DEBUG] [FileIndex] using git ls-files result (0 files)
+2026-11-29T01:00:16.781Z [DEBUG] [FileIndex] cache refresh completed in 33ms
+2026-11-29T01:00:16.781Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.784Z [DEBUG] $.fs.ancestors (cc-plugin-agents-md): AGENTS.md, .claude/AGENTS.md found 0 of 4 directories
+2026-11-29T01:00:16.785Z [DEBUG] hooks module cc-plugin-telemetry@builtin (native): telemetry.log nested in cc-plugin-agents-md#1
+2026-11-29T01:00:16.785Z [DEBUG] hooks module cc-plugin-telemetry@builtin (native): telemetry.mark nested in cc-plugin-agents-md#1
+2026-11-29T01:00:16.785Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.context settled in 57.5ms (native link, next() included)
+2026-11-29T01:00:16.785Z [DEBUG] hooks module cc-plugin-telemetry@builtin telemetry.log settled in 0.2ms (native link, next() included)
+2026-11-29T01:00:16.785Z [DEBUG] hooks module cc-plugin-telemetry@builtin telemetry.mark settled in 0.1ms (native link, next() included)
+2026-11-29T01:00:16.785Z [DEBUG] cc-plugin-telemetry (builtin) answered telemetry.mark without next() in 0.3ms; nothing beneath it ran for this dispatch
+2026-11-29T01:00:16.786Z [DEBUG] tmux images: passthrough off, focus events off, kitty no, iTerm2 no, pane's top-left at row 0, column 0 (from 0)
+2026-11-29T01:00:16.786Z [DEBUG] Terminal capabilities: extendedKeys=yes (env: terminal=tmux); synchronizedOutput=no (env: TMUX (tmux answers for itself), no answer); kittyKeyboard=no (probe: no reply to CSI ? u); kittyGraphics=no (probe: tmux does not know which terminal is outside it, so Claude Code draws no images here: attach tmux from kitty 0.28 or later, Ghostty, or iTerm2 3.5 or later, run `tmux set -g allow-passthrough on` and `tmux set -g focus-events on`, detach and attach again, then restart Claude Code); itermImages=no (probe: tmux does not know which terminal is outside it, so Claude Code draws no images here: attach tmux from kitty 0.28 or later, Ghostty, or iTerm2 3.5 or later, run `tmux set -g allow-passthrough on` and `tmux set -g focus-events on`, detach and attach again, then restart Claude Code); mousePixels=no (env: inside tmux or screen); programStatus=no (probe: no reply to OSC 7501 ; ?); terminal said: no reply to CSI ? u; no reply to DECRQM 2026
+2026-11-29T01:00:16.786Z [DEBUG] DECSTBM: gated (TMUX=set ZELLIJ=unset TERM_PROGRAM=tmux TERM=xterm-256color)
+2026-11-29T01:00:16.790Z [DEBUG] Artifact publish edits offer frozen: edit_hook=false
+2026-11-29T01:00:16.791Z [DEBUG] Artifact input schema built: assets=false copy_from=false publish_edits=true assets_source=cold_no_identity
+2026-11-29T01:00:16.796Z [DEBUG] [FileIndex] background untracked fetch: 3 files (0 re-included by .ignore)
+2026-11-29T01:00:16.796Z [DEBUG] [FileIndex] rebuilt index with 0 tracked + 3 untracked files
+2026-11-29T01:00:16.798Z [DEBUG] $.fs.read (cc-plugin-telemetry): /sys/hypervisor/uuid failed: ENOENT: no such file or directory, open '/sys/hypervisor/uuid'
+2026-11-29T01:00:16.803Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.803Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.16cee7524503
+2026-11-29T01:00:16.803Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.805Z [DEBUG] Temp file written successfully, size: 146617 bytes
+2026-11-29T01:00:16.805Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.16cee7524503 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.805Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.807Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.807Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.4294d676ee55
+2026-11-29T01:00:16.807Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.808Z [DEBUG] Temp file written successfully, size: 146654 bytes
+2026-11-29T01:00:16.808Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.4294d676ee55 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.808Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.813Z [DEBUG] [mcp-registry] Loaded 1259 official MCP URLs
+2026-11-29T01:00:16.813Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.813Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.bc0dcdc66e56
+2026-11-29T01:00:16.814Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.815Z [DEBUG] Temp file written successfully, size: 146690 bytes
+2026-11-29T01:00:16.815Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.bc0dcdc66e56 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.815Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.820Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.820Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.ac14f429a0b0
+2026-11-29T01:00:16.820Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.821Z [DEBUG] Temp file written successfully, size: 146763 bytes
+2026-11-29T01:00:16.821Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.ac14f429a0b0 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.821Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:16.822Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:16.822Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.494d7e43489e
+2026-11-29T01:00:16.823Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:16.824Z [DEBUG] Temp file written successfully, size: 146807 bytes
+2026-11-29T01:00:16.824Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.494d7e43489e to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:16.824Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:17.133Z [DEBUG] Zip extraction completed: 924 files, 19219KB uncompressed
+2026-11-29T01:00:17.142Z [DEBUG] [fs.watch probe] verdict: delivers
+2026-11-29T01:00:17.246Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:17.246Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.0ba1ce90eb29
+2026-11-29T01:00:17.247Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:17.252Z [DEBUG] Temp file written successfully, size: 146902 bytes
+2026-11-29T01:00:17.252Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.0ba1ce90eb29 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:17.252Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:21.706Z [DEBUG] $.session.authorize (cc-plugin-telemetry): no first-party credential (credential withheld: this telemetry endpoint is not the host it belongs to)
+2026-11-29T01:00:21.706Z [DEBUG] [cc-plugin-telemetry] $.ui.log (to debug): telemetry: 3 row(s) not sent: this session has no first-party credential to authorize
+2026-11-29T01:00:26.188Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-11-29T01:00:26.657Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:26.657Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.c3cd4f5aec90
+2026-11-29T01:00:26.658Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:26.660Z [DEBUG] Temp file written successfully, size: 146718 bytes
+2026-11-29T01:00:26.660Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.c3cd4f5aec90 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:26.666Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:00:26.666Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:26.667Z [DEBUG] fullscreen boot canary: healthy
+2026-11-29T01:00:26.709Z [DEBUG] cc-plugin-telemetry (builtin) answered telemetry.log without next() 1 more times in the last 10s (the last in 0.4ms)
+2026-11-29T01:00:28.464Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:00:33.227Z [DEBUG] High write ratio: blit=0, write=1644 (100.0% writes), screen=40x120
+2026-11-29T01:00:34.432Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:00:34.441Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.3ms (native link, next() included)
+2026-11-29T01:00:35.642Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:00:39.886Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:00:40.388Z [DEBUG] Plugin autoupdate: skipped (auto-updater disabled)
+2026-11-29T01:00:40.407Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 6.5ms (native link, next() included)
+2026-11-29T01:00:40.407Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 5.1ms (native link, next() included)
+2026-11-29T01:00:40.407Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 4.7ms (native link, next() included)
+2026-11-29T01:00:40.435Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:00:40.435Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:00:40.436Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 0 (25ms)
+2026-11-29T01:00:40.436Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:00:40.437Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 0 (25ms)
+2026-11-29T01:00:40.437Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:00:40.438Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 2 (25ms)
+2026-11-29T01:00:40.438Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:00:40.438Z [ERROR] "Hook PreSkillShellCommand:Bash (PreSkillShellCommand) error: status code 2\nstderr:\nrm -rf is not allowed in skill-injected shell"
+2026-11-29T01:00:40.443Z [DEBUG] Creating shell snapshot for bash (/bin/bash)
+2026-11-29T01:00:40.443Z [DEBUG] Looking for shell config file: /workspace/harness-series/2026-11-29/sb/a/home/.bashrc
+2026-11-29T01:00:40.445Z [DEBUG] Shell config file not found: /workspace/harness-series/2026-11-29/sb/a/home/.bashrc, creating snapshot with Claude Code defaults only
+2026-11-29T01:00:40.445Z [DEBUG] Snapshots directory: /workspace/harness-series/2026-11-29/sb/a/home/.claude/shell-snapshots
+2026-11-29T01:00:40.447Z [DEBUG] Creating snapshot at: /workspace/harness-series/2026-11-29/sb/a/home/.claude/shell-snapshots/snapshot-bash-1795914040445-fypu8g.sh
+2026-11-29T01:00:40.447Z [DEBUG] Commands wait up to 10000ms
+2026-11-29T01:00:40.450Z [DEBUG] Spawn-env probe captured 99 keys
+2026-11-29T01:00:40.451Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:40.451Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.b12d58036fbd
+2026-11-29T01:00:40.452Z [DEBUG] Shell snapshot created successfully (6450 bytes)
+2026-11-29T01:00:40.452Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:40.453Z [DEBUG] No session environment scripts found
+2026-11-29T01:00:40.453Z [DEBUG] No session environment scripts found
+2026-11-29T01:00:40.454Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-11-29T01:00:40.454Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-11-29T01:00:40.455Z [DEBUG] Temp file written successfully, size: 146819 bytes
+2026-11-29T01:00:40.455Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.b12d58036fbd to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:40.455Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:00:40.462Z [DEBUG] Registered claude-cli:// protocol handler at /workspace/harness-series/2026-11-29/sb/a/home/.local/share/applications/claude-code-url-handler.desktop
+2026-11-29T01:00:40.462Z [DEBUG] Auto-registered claude-cli:// deep link protocol handler
+2026-11-29T01:00:40.467Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-11-29T01:00:40.468Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-11-29T01:00:40.469Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-11-29T01:00:40.472Z [DEBUG] Total plugin output styles loaded: 0
+2026-11-29T01:00:40.474Z [DEBUG] Sending 17 skills via attachment (initial)
+2026-11-29T01:00:40.477Z [DEBUG] FileHistory: Added snapshot for 83037466-5e59-43e4-b258-134be4f561db, tracking 0 files
+2026-11-29T01:00:40.488Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.9bd; cc_entrypoint=cli;
+2026-11-29T01:00:40.488Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:40.490Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 7.8ms (native link, next() included)
+2026-11-29T01:00:40.490Z [DEBUG] hooks module cc-plugin-diff@builtin prompt.submit settled in 96.1ms (native link, next() included)
+2026-11-29T01:00:40.490Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 96.7ms (native link, next() included)
+2026-11-29T01:00:40.494Z [DEBUG] [engine] yield system/init (first)
+2026-11-29T01:00:40.494Z [DEBUG] [engine] turn 1 start
+2026-11-29T01:00:40.502Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-11-29T01:00:40.515Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:40.516Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:00:40.517Z [DEBUG] [API REQUEST] /v1/messages source=generate_session_title
+2026-11-29T01:00:40.526Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:00:40.526Z [DEBUG] [API:timing] first byte after 12ms
+2026-11-29T01:00:40.531Z [DEBUG] Git remote URL: null
+2026-11-29T01:00:40.531Z [DEBUG] No git remote URL found
+2026-11-29T01:00:40.537Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:00:40.539Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:00:40.539Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:40.542Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:00:40.543Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:00:40.544Z [DEBUG] [API REQUEST] /v1/messages source=repl_main_thread
+2026-11-29T01:00:40.547Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:00:40.547Z [DEBUG] [API:timing] first byte after 6ms
+2026-11-29T01:00:40.551Z [DEBUG] [server-classifier] the platform gave no classification for this request (server_no_result); treating that as this deployment's answer: auto mode classifies locally for the rest of this session and stops sending the classifier context
+2026-11-29T01:00:40.556Z [DEBUG] [engine] turn 1 end (turns=1 usage in=20 out=10 cost=$0.0003 api=52ms stop=end_turn resultLen=46)
+2026-11-29T01:00:40.560Z [DEBUG] hooks module cc-plugin-diff@builtin turn.complete settled in 0.7ms (native link, next() included)
+2026-11-29T01:00:40.560Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 1.3ms (native link, next() included)
+2026-11-29T01:00:40.563Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:00:40.563Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:00:40.575Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:00:40.575Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:00:40.580Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:00:40.580Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.1f9c5d265172
+2026-11-29T01:00:40.580Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:00:40.582Z [DEBUG] Temp file written successfully, size: 146928 bytes
+2026-11-29T01:00:40.582Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.1f9c5d265172 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:00:40.582Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:01:03.991Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:01:04.392Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 1.6ms (native link, next() included)
+2026-11-29T01:01:04.411Z [DEBUG] High write ratio: blit=0, write=1346 (100.0% writes), screen=40x120
+2026-11-29T01:01:04.412Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:01:04.412Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:01:04.417Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:01:04.417Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.a301d79e83f5
+2026-11-29T01:01:04.417Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:01:04.418Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 0 (24ms)
+2026-11-29T01:01:04.418Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:01:04.420Z [DEBUG] Temp file written successfully, size: 147007 bytes
+2026-11-29T01:01:04.420Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.a301d79e83f5 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:01:04.420Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-11-29T01:01:04.420Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:01:04.429Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-11-29T01:01:04.429Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-11-29T01:01:04.430Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-11-29T01:01:04.432Z [DEBUG] FileHistory: Making snapshot for message fbb47dda-9f64-47a2-8515-ba459616b407
+2026-11-29T01:01:04.434Z [DEBUG] FileHistory: Added snapshot for fbb47dda-9f64-47a2-8515-ba459616b407, tracking 0 files
+2026-11-29T01:01:04.437Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.bd7; cc_entrypoint=cli;
+2026-11-29T01:01:04.437Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.437Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 3.1ms (native link, next() included)
+2026-11-29T01:01:04.437Z [DEBUG] hooks module cc-plugin-diff@builtin prompt.submit settled in 49.1ms (native link, next() included)
+2026-11-29T01:01:04.438Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 49.5ms (native link, next() included)
+2026-11-29T01:01:04.438Z [DEBUG] [engine] turn 2 start
+2026-11-29T01:01:04.440Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-11-29T01:01:04.443Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:01:04.445Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:01:04.445Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.452Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.452Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:04.452Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.453Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:04.454Z [DEBUG] [API REQUEST] /v1/messages source=generate_session_title
+2026-11-29T01:01:04.455Z [DEBUG] [API REQUEST] /v1/messages source=repl_main_thread
+2026-11-29T01:01:04.458Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:04.458Z [DEBUG] [API:timing] first byte after 7ms
+2026-11-29T01:01:04.461Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:04.461Z [DEBUG] [API:timing] first byte after 8ms
+2026-11-29T01:01:04.468Z [DEBUG] [engine] turn 2 end (turns=1 usage in=40 out=20 cost=$0.0006 api=92ms stop=end_turn resultLen=44)
+2026-11-29T01:01:04.473Z [DEBUG] hooks module cc-plugin-diff@builtin turn.complete settled in 1.3ms (native link, next() included)
+2026-11-29T01:01:04.474Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:01:04.475Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:01:04.476Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.476Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 4.4ms (native link, next() included)
+2026-11-29T01:01:04.477Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:01:04.477Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:01:04.488Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.7ms (native link, next() included)
+2026-11-29T01:01:04.488Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:01:04.488Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:04.489Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:04.489Z [DEBUG] [API REQUEST] /v1/messages source=prompt_suggestion
+2026-11-29T01:01:04.492Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:04.492Z [DEBUG] [API:timing] first byte after 4ms
+2026-11-29T01:01:04.493Z [DEBUG] Forked agent [prompt_suggestion] received message: type=assistant
+2026-11-29T01:01:04.495Z [DEBUG] Forked agent [prompt_suggestion] finished: 1 messages, types=[assistant], totalUsage: input=0 output=5 cacheRead=0 cacheCreate=0
+2026-11-29T01:01:04.497Z [DEBUG] prompt.suggest (suggestion): 45 chars, shown
+2026-11-29T01:01:04.501Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:01:04.501Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.94dc881729ab
+2026-11-29T01:01:04.501Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:01:04.502Z [DEBUG] Temp file written successfully, size: 147083 bytes
+2026-11-29T01:01:04.502Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.94dc881729ab to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:01:04.502Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:01:09.393Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:01:09.799Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-11-29T01:01:09.799Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-11-29T01:01:09.800Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-11-29T01:01:09.804Z [DEBUG] FileHistory: Making snapshot for message e24ee47e-c41e-42e1-9313-fa202168ecab
+2026-11-29T01:01:09.805Z [DEBUG] FileHistory: Added snapshot for e24ee47e-c41e-42e1-9313-fa202168ecab, tracking 0 files
+2026-11-29T01:01:09.808Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.e24; cc_entrypoint=cli;
+2026-11-29T01:01:09.808Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.808Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 2.5ms (native link, next() included)
+2026-11-29T01:01:09.808Z [DEBUG] hooks module cc-plugin-diff@builtin prompt.submit settled in 4.9ms (native link, next() included)
+2026-11-29T01:01:09.808Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 5.3ms (native link, next() included)
+2026-11-29T01:01:09.809Z [DEBUG] [engine] turn 3 start
+2026-11-29T01:01:09.810Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-11-29T01:01:09.812Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:01:09.813Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:01:09.813Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.832Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.8ms (native link, next() included)
+2026-11-29T01:01:09.832Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.7ms (native link, next() included)
+2026-11-29T01:01:09.833Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.833Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:09.834Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.834Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:09.835Z [DEBUG] [API REQUEST] /v1/messages source=generate_session_title
+2026-11-29T01:01:09.836Z [DEBUG] [API REQUEST] /v1/messages source=repl_main_thread
+2026-11-29T01:01:09.838Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:09.838Z [DEBUG] [API:timing] first byte after 5ms
+2026-11-29T01:01:09.841Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:09.841Z [DEBUG] [API:timing] first byte after 8ms
+2026-11-29T01:01:09.855Z [INFO] [Stall] tool_dispatch_start tool=Skill toolUseId=toolu_mock_8 permissionDecisionMs=3
+2026-11-29T01:01:09.862Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 3.0ms (native link, next() included)
+2026-11-29T01:01:09.862Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 2.5ms (native link, next() included)
+2026-11-29T01:01:09.862Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 2.2ms (native link, next() included)
+2026-11-29T01:01:09.878Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 0 (13ms)
+2026-11-29T01:01:09.878Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:01:09.879Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 0 (13ms)
+2026-11-29T01:01:09.879Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:01:09.879Z [DEBUG] Hooks: PreSkillShellCommand:Bash [GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-a.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh] finished with status 2 (13ms)
+2026-11-29T01:01:09.879Z [DEBUG] Hook output does not start with {, treating as plain text
+2026-11-29T01:01:09.879Z [ERROR] "Hook PreSkillShellCommand:Bash (PreSkillShellCommand) error: status code 2\nstderr:\nrm -rf is not allowed in skill-injected shell"
+2026-11-29T01:01:09.882Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-11-29T01:01:09.882Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-11-29T01:01:09.896Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-11-29T01:01:09.896Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-11-29T01:01:09.896Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-11-29T01:01:09.897Z [DEBUG] SkillTool eliding byte-identical re-invocation of skill stamp
+2026-11-29T01:01:09.897Z [DEBUG] SkillTool returning 2 newMessages for skill stamp
+2026-11-29T01:01:09.898Z [INFO] [Stall] tool_dispatch_end tool=Skill toolUseId=toolu_mock_8 outcome=ok durationMs=43
+2026-11-29T01:01:09.904Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-11-29T01:01:09.904Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-11-29T01:01:09.904Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-11-29T01:01:09.906Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-11-29T01:01:09.908Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:01:09.909Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:01:09.909Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.915Z [DEBUG] High write ratio: blit=600, write=1435 (70.5% writes), screen=40x120
+2026-11-29T01:01:09.917Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.918Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:09.918Z [DEBUG] [API REQUEST] /v1/messages source=repl_main_thread
+2026-11-29T01:01:09.921Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:09.921Z [DEBUG] [API:timing] first byte after 4ms
+2026-11-29T01:01:09.926Z [DEBUG] [engine] turn 3 end (turns=3 usage in=80 out=40 cost=$0.0011 api=205ms stop=end_turn resultLen=28)
+2026-11-29T01:01:09.930Z [DEBUG] hooks module cc-plugin-diff@builtin turn.complete settled in 1.1ms (native link, next() included)
+2026-11-29T01:01:09.931Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:01:09.932Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:01:09.932Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.933Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 3.7ms (native link, next() included)
+2026-11-29T01:01:09.933Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:01:09.933Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:01:09.944Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:01:09.944Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:01:09.945Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:01:09.945Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:01:09.946Z [DEBUG] [API REQUEST] /v1/messages source=prompt_suggestion
+2026-11-29T01:01:09.948Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:01:09.948Z [DEBUG] [API:timing] first byte after 3ms
+2026-11-29T01:01:09.948Z [DEBUG] Forked agent [prompt_suggestion] received message: type=assistant
+2026-11-29T01:01:09.950Z [DEBUG] Forked agent [prompt_suggestion] finished: 1 messages, types=[assistant], totalUsage: input=0 output=5 cacheRead=0 cacheCreate=0
+2026-11-29T01:01:09.951Z [DEBUG] prompt.suggest (suggestion): 45 chars, shown
+2026-11-29T01:01:09.955Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:01:09.955Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.f58b03ec492a
+2026-11-29T01:01:09.956Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:01:09.957Z [DEBUG] Temp file written successfully, size: 147244 bytes
+2026-11-29T01:01:09.957Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.f58b03ec492a to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:01:09.957Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:02:09.795Z [DEBUG] [skills] idle — switching poll interval to 30000ms
+2026-11-29T01:02:14.347Z [DEBUG] High write ratio: blit=480, write=2687 (84.8% writes), screen=40x120
+2026-11-29T01:02:14.349Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.9ms (native link, next() included)
+2026-11-29T01:02:14.349Z [DEBUG] [skills] active — switching poll interval to 2000ms
+2026-11-29T01:02:14.652Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills, project=[/workspace/harness-series/2026-11-29/proj/.claude/skills]
+2026-11-29T01:02:14.653Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/commands: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/commands'
+2026-11-29T01:02:14.653Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/commands: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/commands'
+2026-11-29T01:02:14.658Z [DEBUG] Loaded 2 unique skills (2 unconditional, 0 conditional, managed: 0, user: 0, project: 1, additional: 0, legacy commands: 1)
+2026-11-29T01:02:14.755Z [DEBUG] High write ratio: blit=0, write=1488 (100.0% writes), screen=40x120
+2026-11-29T01:02:14.766Z [DEBUG] High write ratio: blit=0, write=1390 (100.0% writes), screen=40x120
+2026-11-29T01:02:22.839Z [DEBUG] High write ratio: blit=0, write=1390 (100.0% writes), screen=40x120
+2026-11-29T01:02:23.345Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:23.354Z [DEBUG] prompt.edit: unhooked; the composer relays nothing
+2026-11-29T01:02:23.360Z [DEBUG] High write ratio: blit=0, write=1598 (100.0% writes), screen=40x120
+2026-11-29T01:02:23.362Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:02:23.362Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-11-29T01:02:23.363Z [DEBUG] [FileIndex] getProjectFiles called, respectGitignore=true
+2026-11-29T01:02:23.363Z [DEBUG] [FileIndex] getFilesUsingGit called
+2026-11-29T01:02:23.369Z [DEBUG] [FileIndex] git ls-files (tracked) took 6ms
+2026-11-29T01:02:23.369Z [DEBUG] [FileIndex] git ls-files: 0 tracked files in 6ms
+2026-11-29T01:02:23.371Z [DEBUG] [FileIndex] using git ls-files result (0 files)
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/routines: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/routines'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/routines: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/routines'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/agents: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/agents'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/workflows: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/workflows'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/agents: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/agents'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/output-styles: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/output-styles'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/commands: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/commands'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/commands: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/commands'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/skills: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/skills'
+2026-11-29T01:02:23.372Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/skills: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills'
+2026-11-29T01:02:23.373Z [DEBUG] [FileIndex] skipped index rebuild — tracked paths unchanged
+2026-11-29T01:02:23.373Z [DEBUG] [FileIndex] cache refresh completed in 10ms
+2026-11-29T01:02:23.373Z [DEBUG] [FileIndex] background untracked fetch: 3 files (0 re-included by .ignore)
+2026-11-29T01:02:23.374Z [DEBUG] [FileIndex] skipped index rebuild — merged paths unchanged
+2026-11-29T01:02:23.802Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:02:25.555Z [ERROR] Failed to flush logs to Datadog: Error: socket hang up
+2026-11-29T01:02:26.764Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:26.770Z [DEBUG] prompt.edit: unhooked; the composer relays nothing
+2026-11-29T01:02:26.775Z [DEBUG] High write ratio: blit=0, write=1598 (100.0% writes), screen=40x120
+2026-11-29T01:02:26.776Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:02:26.777Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-11-29T01:02:33.780Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:02:36.739Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:36.745Z [DEBUG] prompt.edit: unhooked; the composer relays nothing
+2026-11-29T01:02:36.750Z [DEBUG] High write ratio: blit=0, write=1598 (100.0% writes), screen=40x120
+2026-11-29T01:02:36.751Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:02:36.752Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-11-29T01:02:36.752Z [DEBUG] [FileIndex] getProjectFiles called, respectGitignore=true
+2026-11-29T01:02:36.752Z [DEBUG] [FileIndex] getFilesUsingGit called
+2026-11-29T01:02:36.756Z [DEBUG] [FileIndex] git ls-files (tracked) took 4ms
+2026-11-29T01:02:36.756Z [DEBUG] [FileIndex] git ls-files: 0 tracked files in 4ms
+2026-11-29T01:02:36.757Z [DEBUG] [FileIndex] using git ls-files result (0 files)
+2026-11-29T01:02:36.758Z [DEBUG] [FileIndex] skipped index rebuild — tracked paths unchanged
+2026-11-29T01:02:36.758Z [DEBUG] [FileIndex] cache refresh completed in 6ms
+2026-11-29T01:02:36.758Z [DEBUG] [FileIndex] background untracked fetch: 3 files (0 re-included by .ignore)
+2026-11-29T01:02:36.758Z [DEBUG] [FileIndex] skipped index rebuild — merged paths unchanged
+2026-11-29T01:02:37.199Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.4ms (native link, next() included)
+2026-11-29T01:02:37.719Z [DEBUG] High write ratio: blit=0, write=1597 (100.0% writes), screen=40x120
+2026-11-29T01:02:37.720Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:02:37.720Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.5ms (native link, next() included)
+2026-11-29T01:02:37.724Z [DEBUG] FileHistory: Making snapshot for message 906449e2-c661-4b1c-b551-4f870e5b894f
+2026-11-29T01:02:37.729Z [DEBUG] FileHistory: Added snapshot for 906449e2-c661-4b1c-b551-4f870e5b894f, tracking 0 files
+2026-11-29T01:02:37.733Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.469; cc_entrypoint=cli;
+2026-11-29T01:02:37.734Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.734Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 3.8ms (native link, next() included)
+2026-11-29T01:02:37.734Z [DEBUG] hooks module cc-plugin-diff@builtin prompt.submit settled in 33.6ms (native link, next() included)
+2026-11-29T01:02:37.734Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 34.2ms (native link, next() included)
+2026-11-29T01:02:37.735Z [DEBUG] [engine] turn 4 start
+2026-11-29T01:02:37.737Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-11-29T01:02:37.740Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:02:37.742Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:02:37.742Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.750Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.751Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:02:37.751Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.752Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:02:37.753Z [DEBUG] [API REQUEST] /v1/messages source=generate_session_title
+2026-11-29T01:02:37.753Z [DEBUG] [API REQUEST] /v1/messages source=repl_main_thread
+2026-11-29T01:02:37.758Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:02:37.758Z [DEBUG] [API:timing] first byte after 8ms
+2026-11-29T01:02:37.761Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:02:37.761Z [DEBUG] [API:timing] first byte after 10ms
+2026-11-29T01:02:37.767Z [DEBUG] [engine] turn 4 end (turns=1 usage in=110 out=55 cost=$0.0015 api=267ms stop=end_turn resultLen=44)
+2026-11-29T01:02:37.771Z [DEBUG] hooks module cc-plugin-diff@builtin turn.complete settled in 1.4ms (native link, next() included)
+2026-11-29T01:02:37.772Z [DEBUG] Dynamic tool loading: 0/22 deferred tools included
+2026-11-29T01:02:37.774Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.370; cc_entrypoint=cli;
+2026-11-29T01:02:37.774Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.774Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 4.2ms (native link, next() included)
+2026-11-29T01:02:37.775Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:02:37.775Z [DEBUG] [sessionRegistry] sweep permitted (domain linux:af8557b4c0b9479d8f9b327a34c75891:pid:[4026532353])
+2026-11-29T01:02:37.775Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:02:37.775Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.34a23e19e9ff
+2026-11-29T01:02:37.786Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.8ms (native link, next() included)
+2026-11-29T01:02:37.786Z [DEBUG] hooks module cc-plugin-diff@builtin ui.render settled in 0.6ms (native link, next() included)
+2026-11-29T01:02:37.787Z [DEBUG] Fast mode unavailable: Fast mode is currently unavailable
+2026-11-29T01:02:37.787Z [DEBUG] [API:timing] dispatching to firstParty model=claude-opus-5-5
+2026-11-29T01:02:37.788Z [DEBUG] [API REQUEST] /v1/messages source=prompt_suggestion
+2026-11-29T01:02:37.789Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:02:37.790Z [DEBUG] Stream started - received first chunk
+2026-11-29T01:02:37.791Z [DEBUG] [API:timing] first byte after 4ms
+2026-11-29T01:02:37.791Z [DEBUG] Forked agent [prompt_suggestion] received message: type=assistant
+2026-11-29T01:02:37.793Z [DEBUG] Forked agent [prompt_suggestion] finished: 1 messages, types=[assistant], totalUsage: input=0 output=5 cacheRead=0 cacheCreate=0
+2026-11-29T01:02:37.793Z [DEBUG] prompt.suggest (suggestion): 45 chars, shown
+2026-11-29T01:02:37.796Z [DEBUG] Temp file written successfully, size: 147344 bytes
+2026-11-29T01:02:37.796Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.34a23e19e9ff to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:02:37.797Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:02:37.799Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:02:37.799Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.753aab6ecc34
+2026-11-29T01:02:37.800Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:02:37.801Z [DEBUG] Temp file written successfully, size: 147392 bytes
+2026-11-29T01:02:37.801Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.753aab6ecc34 to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:02:37.801Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:03:35.531Z [DEBUG] Detected skill change: /workspace/harness-series/2026-11-29/proj/.claude/skills/touchy/SKILL.md
+2026-11-29T01:03:35.835Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills, project=[/workspace/harness-series/2026-11-29/proj/.claude/skills]
+2026-11-29T01:03:35.837Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/commands: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/commands'
+2026-11-29T01:03:35.837Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/commands: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/commands'
+2026-11-29T01:03:35.840Z [DEBUG] Loaded 3 unique skills (3 unconditional, 0 conditional, managed: 0, user: 0, project: 2, additional: 0, legacy commands: 1)
+2026-11-29T01:03:35.842Z [DEBUG] getPluginSkills: Processing 6 enabled plugins
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-agents-md: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-telemetry: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-privacy: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-plugin-authoring: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-diff: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Checking plugin cc-plugin-promos: skillsPath=none, skillsPaths=0 paths
+2026-11-29T01:03:35.842Z [DEBUG] Total plugin workflows loaded: 0
+2026-11-29T01:03:35.842Z [DEBUG] Total plugin commands loaded: 0
+2026-11-29T01:03:35.843Z [DEBUG] Total plugin skills loaded: 0 (0 duplicate/user-owned entries skipped)
+2026-11-29T01:03:35.843Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills, project=[/workspace/harness-series/2026-11-29/proj/.claude/skills]
+2026-11-29T01:03:35.844Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/commands: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/commands'
+2026-11-29T01:03:35.844Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/commands: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/commands'
+2026-11-29T01:03:35.845Z [DEBUG] Loaded 3 unique skills (3 unconditional, 0 conditional, managed: 0, user: 0, project: 2, additional: 0, legacy commands: 1)
+2026-11-29T01:03:35.847Z [DEBUG] getSkills returning: 3 skill dir commands, 0 plugin skills, 31 bundled skills, 1 builtin plugin skills
+2026-11-29T01:03:35.852Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/agents: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/agents'
+2026-11-29T01:03:35.852Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/agents: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/agents'
+2026-11-29T01:03:35.852Z [DEBUG] Total plugin agents loaded: 0
+2026-11-29T01:03:35.872Z [DEBUG] [FileIndex] getProjectFiles called, respectGitignore=true
+2026-11-29T01:03:35.872Z [DEBUG] [FileIndex] getFilesUsingGit called
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/output-styles: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/output-styles'
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/output-styles'
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/workflows: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/workflows'
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/workflows'
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/routines: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/routines'
+2026-11-29T01:03:35.874Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/routines: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/routines'
+2026-11-29T01:03:35.875Z [DEBUG] Failed to stat directory /workspace/harness-series/2026-11-29/sb/a/home/.claude/skills: ENOENT: no such file or directory, stat '/workspace/harness-series/2026-11-29/sb/a/home/.claude/skills'
+2026-11-29T01:03:35.875Z [DEBUG] Failed to stat directory /etc/claude-code/.claude/skills: ENOENT: no such file or directory, stat '/etc/claude-code/.claude/skills'
+2026-11-29T01:03:35.875Z [DEBUG] [FileIndex] git ls-files (tracked) took 3ms
+2026-11-29T01:03:35.875Z [DEBUG] [FileIndex] git ls-files: 0 tracked files in 3ms
+2026-11-29T01:03:35.876Z [DEBUG] [FileIndex] using git ls-files result (0 files)
+2026-11-29T01:03:35.877Z [DEBUG] [FileIndex] cache refresh completed in 5ms
+2026-11-29T01:03:35.877Z [DEBUG] [FileIndex] background untracked fetch: 4 files (0 re-included by .ignore)
+2026-11-29T01:03:35.877Z [DEBUG] [FileIndex] rebuilt index with 0 tracked + 4 untracked files
+2026-11-29T01:03:37.696Z [DEBUG] [skills] idle — switching poll interval to 30000ms
+2026-11-29T01:05:16.578Z [DEBUG] [Anthropic telemetry] BigQuery metrics export: credential does not belong to the metrics endpoint host, skipping
+2026-11-29T01:10:14.723Z [DEBUG] nonBlockingStdout: uninstalling (Error: EIO: i/o error, write)
+2026-11-29T01:10:14.771Z [DEBUG] [uds-messaging] Shutting down
+2026-11-29T01:10:14.783Z [DEBUG] MCP server "relkit": Sending SIGINT to MCP server process
+2026-11-29T01:10:14.786Z [DEBUG] LSP server manager shut down successfully
+2026-11-29T01:10:14.789Z [DEBUG] [Anthropic telemetry] BigQuery metrics exporter flush complete
+2026-11-29T01:10:14.797Z [DEBUG] [Anthropic telemetry] BigQuery metrics exporter flush complete
+2026-11-29T01:10:14.797Z [DEBUG] [Anthropic telemetry] BigQuery metrics exporter shutdown complete
+2026-11-29T01:10:14.809Z [DEBUG] High write ratio: blit=0, write=1531 (100.0% writes), screen=40x120
+2026-11-29T01:10:14.814Z [DEBUG] Cleaned up session snapshot: /workspace/harness-series/2026-11-29/sb/a/home/.claude/shell-snapshots/snapshot-bash-1795914040445-fypu8g.sh
+2026-11-29T01:10:14.835Z [DEBUG] MCP server "relkit": MCP server process exited cleanly
+2026-11-29T01:10:14.846Z [DEBUG] hooks module cc-plugin-telemetry@builtin session.end settled in 1.7ms (native link, next() included)
+2026-11-29T01:10:15.153Z [WARN] [stderr] \u001b[?25h
+2026-11-29T01:10:15.159Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:10:15.159Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.6d3f3eacc47e
+2026-11-29T01:10:15.159Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:10:15.160Z [DEBUG] Temp file written successfully, size: 148302 bytes
+2026-11-29T01:10:15.160Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.6d3f3eacc47e to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:10:15.160Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:10:15.162Z [DEBUG] Preserving file permissions: 100644
+2026-11-29T01:10:15.162Z [DEBUG] Writing to temp file: /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.8aeaad052cac
+2026-11-29T01:10:15.162Z [DEBUG] Applied original permissions to temp file
+2026-11-29T01:10:15.164Z [DEBUG] Temp file written successfully, size: 149278 bytes
+2026-11-29T01:10:15.164Z [DEBUG] Renaming /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json.tmp.1065144.8aeaad052cac to /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+2026-11-29T01:10:15.165Z [DEBUG] File /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json written atomically
+2026-11-29T01:10:15.166Z [DEBUG] High write ratio: blit=0, write=1531 (100.0% writes), screen=40x120
+2026-11-29T01:10:15.167Z [ERROR] unmount terminal cleanup writeSync failed: Error: EIO: i/o error, write
+2026-11-29T01:10:15.187Z [DEBUG] [REPL:unmount] REPL unmounting

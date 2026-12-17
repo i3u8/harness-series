@@ -1,0 +1,138 @@
+######## h0236
+$ hermes mcp install deepwiki
+  Installing MCP 'deepwiki'
+  Ask questions about any public GitHub repo (Devin's DeepWiki).
+  Source: https://docs.devin.ai/work-with-devin/deepwiki-mcp
+  Probing 'deepwiki' for available tools...
+  Probe failed: 403 Forbidden
+  Couldn't probe server; installed with no tool filter (all tools enabled when reachable). Run `hermes mcp configure deepwiki` after first connect to prune.
+  ✓ Installed 'deepwiki' (enabled). Start a new Hermes session to load its tools.
+  No account or credentials needed — tools are available as soon as the
+  session restarts.
+[exit 0]
+$ hermes mcp add demo --command /workspace/harness-series/2026-12-09/tools/h0236/venv/bin/python --args /workspace/harness-series/2026-12-09/mock/mcp_server.py --connect-timeout 30
+  Connecting to 'demo'...
+  ✓ Connected! Found 2 tool(s) from 'demo':
+    echo                                     Echo text back.
+    add                                      Add two integers.
+  Enable all 2 tools? [Y/n/select]: 
+  ✓ Saved 'demo' to ~/.hermes/config.yaml (2/2 tools enabled)
+  Start a new session to use these tools, or run /reload mcp to load them into open sessions.
+[exit 0]
+$ hermes mcp add demo -- /workspace/harness-series/2026-12-09/tools/h0236/venv/bin/python /workspace/harness-series/2026-12-09/mock/mcp_server.py
+usage: hermes [-h] [--version] [-z PROMPT] [--usage-file PATH]
+              [--cpu-profile PATH] [-m MODEL] [--provider PROVIDER]
+              [--reasoning LEVEL] [-t TOOLSETS] [--resume SESSION]
+              [--no-restore-cwd] [--in DIR] [--continue [SESSION_NAME]]
+              [--worktree] [--accept-hooks] [--skills SKILLS] [--yolo]
+              [--pass-session-id] [--checkpoints] [--ignore-user-config]
+              [--ignore-rules] [--safe-mode] [--tui] [--native] [--cli]
+              [--dev]
+              <command> ...
+hermes: error: unrecognized arguments: /workspace/harness-series/2026-12-09/tools/h0236/venv/bin/python /workspace/harness-series/2026-12-09/mock/mcp_server.py
+[exit 2]
+$ hermes mcp list
+  MCP Servers:
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  deepwiki         https://mcp.deepwiki.com/mcp   all          ✓ enabled
+  demo             /workspace/harness-series...   all          ✓ enabled
+[exit 0]
+$ hermes mcp disable demo
+hermes mcp: 'disable' is not a `hermes mcp` command.
+Run `hermes mcp --help` to see all commands.
+[exit 2]
+$ hermes mcp list
+  MCP Servers:
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  deepwiki         https://mcp.deepwiki.com/mcp   all          ✓ enabled
+  demo             /workspace/harness-series...   all          ✓ enabled
+[exit 0]
+$ hermes mcp enable demo
+hermes mcp: 'enable' is not a `hermes mcp` command.
+Run `hermes mcp --help` to see all commands.
+[exit 2]
+$ hermes mcp list --json
+usage: hermes [-h] [--version] [-z PROMPT] [--usage-file PATH]
+              [--cpu-profile PATH] [-m MODEL] [--provider PROVIDER]
+              [--reasoning LEVEL] [-t TOOLSETS] [--resume SESSION]
+              [--no-restore-cwd] [--in DIR] [--continue [SESSION_NAME]]
+              [--worktree] [--accept-hooks] [--skills SKILLS] [--yolo]
+              [--pass-session-id] [--checkpoints] [--ignore-user-config]
+              [--ignore-rules] [--safe-mode] [--tui] [--native] [--cli]
+              [--dev]
+              <command> ...
+hermes: error: unrecognized arguments: --json
+[exit 2]
+--- config.yaml mcp_servers:
+mcp_servers:
+  deepwiki:
+    url: https://mcp.deepwiki.com/mcp
+    enabled: true
+  demo:
+    command: /workspace/harness-series/2026-12-09/tools/h0236/venv/bin/python
+    args:
+      - /workspace/harness-series/2026-12-09/mock/mcp_server.py
+      - --connect-timeout
+      - '30'
+    enabled: true
+######## h100
+$ hermes mcp install deepwiki
+hermes mcp: 'install' is not a `hermes mcp` command.
+Run `hermes mcp --help` to see all commands.
+[exit 2]
+$ hermes mcp add demo --command /workspace/harness-series/2026-12-09/tools/h100/venv/bin/python --args /workspace/harness-series/2026-12-09/mock/mcp_server.py --connect-timeout 30
+  Connecting to 'demo'...
+  ✓ Connected! Found 2 tool(s) from 'demo':
+    echo                                     Echo text back.
+    add                                      Add two integers.
+  Enable all 2 tools? [Y/n/select]: 
+  ✓ Saved 'demo' to ~/.hermes/config.yaml (2/2 tools enabled)
+  Open sessions reconcile MCP server changes automatically.
+[exit 0]
+$ hermes mcp add demo -- /workspace/harness-series/2026-12-09/tools/h100/venv/bin/python /workspace/harness-series/2026-12-09/mock/mcp_server.py
+  Server 'demo' already exists. Overwrite? [y/N]: 
+  Connecting to 'demo'...
+  ✓ Connected! Found 2 tool(s) from 'demo':
+    echo                                     Echo text back.
+    add                                      Add two integers.
+  Enable all 2 tools? [Y/n/select]: 
+  ✓ Saved 'demo' to ~/.hermes/config.yaml (2/2 tools enabled)
+  Open sessions reconcile MCP server changes automatically.
+[exit 0]
+$ hermes mcp list
+  MCP Servers:
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  demo             /workspace/harness-series...   all          ✓ enabled
+[exit 0]
+$ hermes mcp disable demo
+  ✓ Disabled 'demo'
+[exit 0]
+$ hermes mcp list
+  MCP Servers:
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  demo             /workspace/harness-series...   all          ✗ disabled
+[exit 0]
+$ hermes mcp enable demo
+  ✓ Enabled 'demo'
+[exit 0]
+$ hermes mcp list --json
+[
+  {
+    "name": "demo",
+    "transport": "stdio",
+    "target": "/workspace/harness-series/2026-12-09/tools/h100/venv/bin/python",
+    "enabled": true
+  }
+]
+[exit 0]
+--- config.yaml mcp_servers:
+mcp_servers:
+  demo:
+    command: /workspace/harness-series/2026-12-09/tools/h100/venv/bin/python
+    args:
+      - /workspace/harness-series/2026-12-09/mock/mcp_server.py
+    enabled: true

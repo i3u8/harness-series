@@ -1,0 +1,12 @@
+$ jq -c '{automations}' opencode.json
+{"automations":false}
+$ curl -su opencode:$OCPW -H "$H" localhost:4700/api/experimental/automation
+{"data":[]}
+$ curl -su opencode:$OCPW -H "$H" -H content-type:application/json localhost:4700/api/experimental/automation -d '{"sessionID":"ses_dee873565ffeKnqkxRE8RU3Z05","name":"x","trigger":{"type":"every","every":"1 minute"},"action":{"type":"prompt","prompt":"hi"}}'
+{"_tag":"ForbiddenError","message":"Automations are disabled. Set automations to true in config to enable them."}
+$ jq -c '{automations}' opencode.json   # 删掉 false 后重启
+{"automations":null}
+$ date +%T; curl -su opencode:$OCPW -H "$H" localhost:4700/api/experimental/automation | jq -r '.data[] | select(.action.type=="shell") | [.name, .status, .lastOutcome, (.nextDueAt/1000|localtime|strftime("next %H:%M:%S"))] | @tsv'
+15:18:40
+beat	active	fired	next 15:18:56
+heartbeat	active	disabled	next 15:08:13

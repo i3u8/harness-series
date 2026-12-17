@@ -1,0 +1,22 @@
+[0m
+> build · deepseek-v4.1-flash-free
+I'll create the automation, then list automations.
+[0m⚙ [0mexecute {"code":"const created = await tools.automation.create({\n  name: \"Ticket created → append to tickets.md\",\n  trigger: { type: \"event\", server: \"evm\", event: \"ticket.created\" },\n  action: {\n    type: \"prompt\",\n    prompt: \"A ticket was filed. Append the ticket id and title to tickets.md in the project root.\",\n    to: { session: \"current\" },\n  },\n});\nreturn created;"} 
+> build · deepseek-v4.1-flash-free
+The `to` field needs a real session ID. Let me find it.
+[0m⚙ [0mexecute {"code":"const r = await search({ query: \"session list current session info\" });\nreturn r.items;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const created = await tools.automation.create({\n  name: \"Ticket created → append to tickets.md\",\n  trigger: { type: \"event\", server: \"evm\", event: \"ticket.created\" },\n  action: {\n    type: \"prompt\",\n    prompt: \"A ticket was filed. Append the ticket id and title to tickets.md in the project root.\",\n  },\n});\nreturn created;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"return await tools.automation.list();"} 
+> build · deepseek-v4.1-flash-free
+Done. One automation created and listed.
+
+**Created:** `aut_211791b02001NdGXPzDgTl9VCj` — "Ticket created → append to tickets.md"
+- **Trigger:** event `ticket.created` from MCP server `evm` (no args)
+- **Action:** sends this session (`ses_dee87...`) the prompt *"A ticket was filed. Append the ticket id and title to tickets.md in the project root."*
+- **Status:** active, 0 runs
+
+The automation list confirms it's the only automation registered for this project.
+
+Note: the prompt tells the session to append the ticket id and title, but the event payload isn't interpolated into the prompt — when it fires, the session will need the ticket data from the event context. If `evm` delivers payload data, let me know and I can switch the action to a code action that injects the id/title directly.

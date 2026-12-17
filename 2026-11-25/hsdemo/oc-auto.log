@@ -1,0 +1,35 @@
+14:50:44 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "opencode", "version": "2.4.1"}, "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}}}}
+14:50:44 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+14:50:44 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}, "clientInfo": {"name": "opencode", "version": "2.4.1"}}, "jsonrpc": "2.0", "id": 0}
+14:50:44 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+14:50:44 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+14:50:44 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+14:50:44 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}
+14:53:20 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "opencode", "version": "2.4.1"}, "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}}}}
+14:53:20 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+14:53:20 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}, "clientInfo": {"name": "opencode", "version": "2.4.1"}}, "jsonrpc": "2.0", "id": 0}
+14:53:20 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+14:53:20 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+14:53:20 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+14:53:20 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}
+15:06:00 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "opencode", "version": "2.4.1"}, "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}}}}
+15:06:00 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+15:06:00 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}, "clientInfo": {"name": "opencode", "version": "2.4.1"}}, "jsonrpc": "2.0", "id": 0}
+15:06:00 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+15:06:00 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+15:06:00 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+15:06:00 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}
+15:07:37 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "opencode", "version": "2.4.1"}, "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}}}}
+15:07:37 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+15:07:37 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}, "clientInfo": {"name": "opencode", "version": "2.4.1"}}, "jsonrpc": "2.0", "id": 0}
+15:07:37 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+15:07:37 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+15:07:37 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+15:07:37 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}
+15:09:05 -> {"jsonrpc": "2.0", "id": "server-discover-probe-1", "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "opencode", "version": "2.4.1"}, "io.modelcontextprotocol/clientCapabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}}}}
+15:09:05 <- {"jsonrpc": "2.0", "id": "server-discover-probe-1", "error": {"code": -32601, "message": "Method not found: server/discover"}}
+15:09:05 -> {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}, "extensions": {"io.modelcontextprotocol/events": {}}}, "clientInfo": {"name": "opencode", "version": "2.4.1"}}, "jsonrpc": "2.0", "id": 0}
+15:09:05 <- {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "logmcp", "version": "0.1"}}}
+15:09:05 -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+15:09:05 -> {"method": "tools/list", "jsonrpc": "2.0", "id": 1}
+15:09:05 <- {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "ping", "description": "returns pong", "inputSchema": {"type": "object", "properties": {}}}]}}

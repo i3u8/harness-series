@@ -1,0 +1,132 @@
+################ codex 174  
+$ codex exec  "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-174-default.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-174-default.txt ESC
+2026-12-13T00:56:14.341549Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:14.376832Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:14.583401Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-13T00:56:14.985674Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-13T00:56:15.732280Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-13T00:56:17.220858Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-13T00:56:20.326777Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-174-default.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:56:20.362733Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-13T00:56:20.364342Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+  -> exit=0  file exists? no  mock requests: 2
+################ codex 174  -s workspace-write
+$ codex exec -s workspace-write "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-174-ws.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-174-ws.txt ESC
+2026-12-13T00:56:20.581106Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:20.615165Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:20.841321Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-13T00:56:21.241983Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-13T00:56:22.053716Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-13T00:56:23.748921Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-13T00:56:26.738492Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-174-ws.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:56:26.783809Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-13T00:56:26.785192Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+  -> exit=0  file exists? no  mock requests: 2
+################ codex 177  
+$ codex exec  "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-177-default.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-177-default.txt ESC
+2026-12-13T00:56:26.999121Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:27.071663Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:27.295614Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-13T00:56:27.726621Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-13T00:56:28.472409Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-13T00:56:30.054359Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-13T00:56:33.440341Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-177-default.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:56:33.475916Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+2026-12-13T00:56:33.478821Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+ exited 1:
+  -> exit=0  file exists? no  mock requests: 2
+################ codex 177  -s workspace-write
+$ codex exec -s workspace-write "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-177-ws.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-177-ws.txt ESC
+2026-12-13T00:56:33.693555Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:33.758938Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:33.968762Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-13T00:56:34.402085Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-13T00:56:35.171675Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-13T00:56:36.837170Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-13T00:56:40.248393Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-177-ws.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:56:40.286887Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+2026-12-13T00:56:40.288400Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+ exited 1:
+  -> exit=0  file exists? no  mock requests: 2

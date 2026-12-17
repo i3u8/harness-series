@@ -1,0 +1,113 @@
+=== packages/ai/src/protocols/openai-responses.ts
+@@ -316,8 +316,13 @@ const fromRequest = Effect.fn("OpenAIResponses.fromRequest")(function* (request:
+     lowerToolChanges: toolChangeLowering(layout.head.length > 0, custom),
+   })
+   return {
+-    ...conversation,
+-    input: [...layout.head, ...conversation.input],
++    model: conversation.model,
++    // GPT-6.2 never caches top-level `instructions`, so the system prompt leads `input` as a developer message.
++    input: [
++      ...layout.head,
++      ...(conversation.instructions === undefined ? [] : [developer(conversation.instructions)]),
++      ...conversation.input,
++    ],
+     ...generation,
+     ...Cache.openAIRequestTTL(requestTTL(request)),
+     ...(generation.reasoning || reasoning.reasoningMode || reasoning.reasoningContext
+=== packages/ai/src/protocols/utils/responses-compaction.ts
+@@ -91,6 +91,9 @@ export const make = (
+     // top-level `tools`: after compacting a history whose tools were only in `additional_tools`, small models lost
+     // track of them more often.
+     const folded = foldToolUpdates(stripEffortUpdates(request))
++    // The system prompt stays in `instructions` here: `/compact` echoes a leading developer message back in its
++    // output window, and with `instructions` OpenAI still reads the prefix cached by requests that lead `input`
++    // with it.
+     const native = yield* OpenResponses.lowerConversation(folded, adapter)
+     const generation = OpenResponses.lowerGeneration(request)
+     const tools = folded.tools.length === 0 ? undefined : yield* lowerTools(folded)
+=== packages/ai/src/protocols/open-responses.ts
+@@ -653,7 +653,7 @@ const lowerToolResultOutput = Effect.fnUntraced(function* (
+ 
+ const DEFAULT_EFFORT = "medium"
+ 
+-const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, adapter: ProviderAdapter) {
++export const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, adapter: ProviderAdapter) {
+   const input: OpenResponsesInputItem[] = []
+   const providerMetadataKey = metadataKey(request.model)
+   const custom = OpenAIFreeform.tools(request)
+@@ -824,12 +824,15 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, adapter:
+   return input
+ })
+ 
++// The system prompt leads `input` as a developer message: GPT-6.2 models never cache top-level `instructions`.
+ export const lowerConversation = Effect.fnUntraced(function* (request: LLMRequest, adapter: ProviderAdapter) {
+-  const instructions = ProviderShared.joinText(request.system)
++  const system = ProviderShared.joinText(request.system)
+   return {
+     model: request.model.id,
+-    input: yield* lowerMessages(request, adapter),
+-    ...(instructions ? { instructions } : {}),
++    input: [
++      ...(system ? [{ type: "message" as const, role: "developer" as const, content: system }] : []),
++      ...(yield* lowerMessages(request, adapter)),
++    ],
+   }
+ })
+ 
+=== packages/ai/src/protocols/openai-responses.ts
+@@ -317,12 +317,7 @@ const fromRequest = Effect.fn("OpenAIResponses.fromRequest")(function* (request:
+   })
+   return {
+     model: conversation.model,
+-    // GPT-6.2 never caches top-level `instructions`, so the system prompt leads `input` as a developer message.
+-    input: [
+-      ...layout.head,
+-      ...(conversation.instructions === undefined ? [] : [developer(conversation.instructions)]),
+-      ...conversation.input,
+-    ],
++    input: [...layout.head, ...conversation.input],
+     ...generation,
+     ...Cache.openAIRequestTTL(requestTTL(request)),
+     ...(generation.reasoning || reasoning.reasoningMode || reasoning.reasoningContext
+=== packages/ai/src/protocols/utils/responses-compaction.ts
+@@ -76,6 +76,8 @@ const Response = Schema.Struct({
+         role: Schema.Literal("assistant"),
+         content: Schema.Array(Text).check(Schema.isMinLength(1)),
+       }),
++      // The system prompt sent as a developer message, echoed back; the next request leads with its own.
++      Schema.Struct({ ...MessageFields, role: Schema.Literal("developer"), content: Schema.Unknown }),
+     ]),
+   ),
+   usage: Schema.optional(Schema.StructWithRest(OpenResponses.OpenResponsesUsage, [JsonObject])),
+@@ -91,9 +93,8 @@ export const make = (
+     // top-level `tools`: after compacting a history whose tools were only in `additional_tools`, small models lost
+     // track of them more often.
+     const folded = foldToolUpdates(stripEffortUpdates(request))
+-    // The system prompt stays in `instructions` here: `/compact` echoes a leading developer message back in its
+-    // output window, and with `instructions` OpenAI still reads the prefix cached by requests that lead `input`
+-    // with it.
++    // The system prompt leads `input` as a developer message, as every step's request does, so `/compact` reads the
++    // prefix those requests cached.
+     const native = yield* OpenResponses.lowerConversation(folded, adapter)
+     const generation = OpenResponses.lowerGeneration(request)
+     const tools = folded.tools.length === 0 ? undefined : yield* lowerTools(folded)
+@@ -156,12 +157,16 @@ export const make = (
+     if (!result.output.some((item) => item.type === "compaction"))
+       return yield* invalid("Compaction response did not contain a checkpoint")
+     return new CompactionResponse({
+-      replacement: result.output.map((item) => toMessage(item, request.model)),
++      replacement: result.output
++        .filter((item): item is Output => item.type !== "message" || item.role !== "developer")
++        .map((item) => toMessage(item, request.model)),
+       usage: OpenResponses.mapUsage(result.usage, OpenResponses.metadataKey(request.model)),
+     })
+   })
+ 
+-function toMessage(item: (typeof Response.Type.output)[number], model: LLMRequest["model"]): Message {
++type Output = Exclude<(typeof Response.Type.output)[number], { readonly role: "developer" }>
++
++function toMessage(item: Output, model: LLMRequest["model"]): Message {
+   if (item.type === "compaction")
+     return Message.assistant(
+       CompactionPart.make({ provider: model.provider, id: item.id ?? undefined, encrypted: item.encrypted_content }),

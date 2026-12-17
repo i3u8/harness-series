@@ -1,0 +1,29 @@
+# built-in openai provider; config.toml sets neither approval_policy nor approvals_reviewer.
+# The model asks for require_escalated to create a file outside the workspace.
+
+## 0.174.0
+$ codex exec "RUN:touch $W/outside/e2-174-default.txt ESC"
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+Rejected: approval request failed
+model requests: 2   file created: no
+
+## 0.175.0
+$ codex exec "RUN:touch $W/outside/e2-175-default.txt ESC"
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+Rejected: approval request failed
+model requests: 2   file created: no
+
+## 0.176.0-alpha.22
+$ codex exec "RUN:touch $W/outside/e2-176a22-default.txt ESC"
+approval: on-request
+Rejected: Automatic approval review failed: guardian assessment was not valid JSON
+model requests: 6   file created: no
+
+## 0.177.4
+$ codex exec "RUN:touch $W/outside/e2-177-default.txt ESC"
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+Rejected: approval request failed
+model requests: 2   file created: no

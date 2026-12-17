@@ -1,0 +1,18 @@
+Query: DELEGATE:260
+[subagent-0] ⚠️ Iteration budget exhausted (250/250) — asking model to summarise
+⚠️  Reached maximum iterations (250). Requesting summary...
+🔀 Delegate LOOP:260 (call the terminal tool repeatedly as instructed by the test model)  18.6s
+
+────────────────────────────────────────
+☤ Hermes
+PARENT GOT: {"results": [{"task_index": 0, "status": "completed", "summary": "I reached the iteration limit and couldn't generate a summary.", "api_calls": 250, "duration_seconds": 18.45, "model": "mock-model", "exit_reason": "max_iterations", "truncated": true, "tokens": {"input": 250000, "output": 5000}, "tool_trace": [{"tool": "terminal", "args_bytes": 26, "input_summary": {"argument_keys": ["command"], "targets": {}}, "result_bytes": 51, "status": "ok"}, {"tool": "terminal", "args_bytes": 26, "input_summary": {"argument_keys": ["command"], "targets": {}}, "result_bytes": 51, "status": "ok"}, {"tool": 
+────────────────────────────────────────
+
+Resume this session with:
+  hermes --resume local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8
+
+Session:        local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8
+Duration:       25s
+Messages:       4 (1 user, 2 tool calls)
+== elapsed 27s; requests to mock: 254
+== config delegation.max_iterations: 250

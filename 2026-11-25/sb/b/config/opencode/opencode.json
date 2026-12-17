@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "logm": {
+        "type": "local",
+        "command": [
+          "/workspace/harness-series/2026-11-25/mcp/logmcp.py"
+        ],
+        "environment": {
+          "MCPLOG": "/workspace/harness-series/2026-11-25/mcp/modern.log"
+        }
+      },
+      "evm": {
+        "type": "local",
+        "command": [
+          "/workspace/harness-series/2026-11-25/mcp/evmcp.py"
+        ]
+      },
+      "legacym": {
+        "type": "local",
+        "command": [
+          "/workspace/harness-series/2026-11-25/mcp/logmcp.py"
+        ],
+        "protocol": "legacy",
+        "environment": {
+          "MCPLOG": "/workspace/harness-series/2026-11-25/mcp/legacy.log"
+        }
+      },
+      "pinm": {
+        "type": "local",
+        "command": [
+          "/workspace/harness-series/2026-11-25/mcp/logmcp.py"
+        ],
+        "protocol": "2026-07-28",
+        "environment": {
+          "MCPLOG": "/workspace/harness-series/2026-11-25/mcp/pin.log"
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ]
+}

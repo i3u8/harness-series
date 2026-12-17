@@ -1,0 +1,9 @@
+mcp_servers:
+  demo:
+    command: /workspace/harness-series/2026-12-09/tools/h100/venv/bin/python
+    args:
+      - /workspace/harness-series/2026-12-09/mock/mcp_server.py
+    enabled: true
+    tools:
+      include:
+        - echo

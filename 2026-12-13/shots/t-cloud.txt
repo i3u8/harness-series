@@ -1,0 +1,33 @@
+## codex 174
+$ codex cloud exec --env prod fix-the-bug
+Not signed in. Please run 'codex login' to sign in with ChatGPT, then re-run 'codex cloud'.
+  -> exit=1
+$ codex cloud list
+Not signed in. Please run 'codex login' to sign in with ChatGPT, then re-run 'codex cloud'.
+  -> exit=1
+$ codex apply task_e_123
+Error: ChatGPT auth not available
+  -> exit=1
+$ codex a task_e_123
+Error: ChatGPT auth not available
+  -> exit=1
+$ codex exec --cloud "say hi"
+error: unexpected argument '--cloud' found
+  -> exit=2
+## codex 177
+$ codex cloud exec --env prod fix-the-bug
+error: unrecognized subcommand 'cloud'
+  -> exit=2
+$ codex cloud list
+error: unrecognized subcommand 'cloud'
+  -> exit=2
+$ codex apply task_e_123
+error: unrecognized subcommand 'apply'
+  -> exit=2
+$ codex a task_e_123
+error: unrecognized subcommand 'a'
+  -> exit=2
+$ codex exec --cloud "say hi"
+Reading additional input from stdin...
+Error: Sign in with ChatGPT and reopen Codex to use Cloud.
+  -> exit=1

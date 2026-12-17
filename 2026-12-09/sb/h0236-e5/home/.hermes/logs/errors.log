@@ -1,0 +1,2 @@
+2026-12-09 09:12:43,920 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:12:53,331 WARNING tools.mcp.client: MCP server 'deepwiki' failed initial connection after 3 attempts, parking until a reconnect is requested (state: connecting → parked): ProxyError: 403 Forbidden

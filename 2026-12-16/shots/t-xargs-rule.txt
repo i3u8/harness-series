@@ -1,0 +1,27 @@
+# settings.json: allow Bash(rm *), Bash(ls *); default permission mode; claude -p
+
+
+346  $ rm a.tmp
+  tool_result (is_error=False): (Bash completed with no output)
+  left: b.tmp
+
+346  $ ls *.tmp | xargs rm
+  tool_result (is_error=False): (Bash completed with no output)
+  left:
+
+347  $ rm a.tmp
+  tool_result (is_error=False): (Bash completed with no output)
+  left: b.tmp
+
+347  $ ls *.tmp | xargs rm
+  tool_result (is_error=True): This Bash command contains multiple operations. The following part requires approval: …
+  left: a.tmp b.tmp
+
+348  $ rm a.tmp
+  tool_result (is_error=False): (Bash completed with no output)
+  left: b.tmp
+
+348  $ ls *.tmp | xargs rm
+  tool_result (is_error=True): This Bash command contains multiple operations. The following part requires approval: …
+  Permission rules already allow rm, but not through xargs. Run rm itself instead, with each file's path written out …
+  left: a.tmp b.tmp

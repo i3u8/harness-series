@@ -1,0 +1,88 @@
+2026-12-09 09:06:16,277 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:06:17,016 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error Tunnel connection failed: 403 Forbidden>
+2026-12-09 09:06:20,766 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:06:22,703 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Gemini streaming request failed: 403 Forbidden
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 403 Forbidden
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/plugins/model-providers/google/client.py", line 124, in _interactions_stream
+    with self._http.stream("POST", url, json=body, headers=headers, timeout=timeout) as response:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/uvpy/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 868, in stream
+    response = self.send(
+        request=request,
+    ...<2 lines>...
+        stream=True,
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/harness-series/2026-12-09/tools/uvpy/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 403 Forbidden
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3656, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 2417, in _with_stream_emitters
+    response = run()
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3657, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3634, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3011, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/relay_llm.py", line 489, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/workspace/harness-series/2026-12-09/tools/h0236/plugins/model-providers/google/client.py", line 142, in _interactions_stream
+    raise GeminiAPIError(f"Gemini streaming request failed: {dropped}", code="gemini_stream_error") from dropped
+plugins.model_providers.google.native_adapter.GeminiAPIError: Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:22,756 WARNING [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.conversation_loop: API call failed (attempt 1/3, not retryable) error_type=GeminiAPIError thread=hermes-gateway_1:140113398961856 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash summary=Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:22,848 ERROR [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.conversation_loop: Non-retryable client error: Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:23,478 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.59

@@ -1,0 +1,32 @@
+$ jq -c '{instructions_chars: (.instructions // "" | length), input0: (.input[0] | {type, role, chars: (.content|tostring|length)}), tools: (.tools|length)}' mock/logs/oc231-b/003-v1_responses.json
+{"instructions_chars":11325,"input0":{"type":"message","role":"user","chars":72},"tools":12}
+$ jq -c '{instructions_chars: (.instructions // "" | length), input0: (.input[0] | {type, role, chars: (.content|tostring|length)}), tools: (.tools|length)}' mock/logs/oc232-b/003-v1_responses.json
+{"instructions_chars":0,"input0":{"type":"message","role":"developer","chars":11325},"tools":12}
+$ python3 analyze2.py mock/logs/oc231-b 'OpenCode 2.3.1, openai/gpt-6.2-sol, two turns'
+# OpenCode 2.3.1, openai/gpt-6.2-sol, two turns
+system prompt: 11325 chars sha 23066f4217 | tools: 14976 chars sha d22969459c
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 instructions        tools                     23066f4217      1  user                  
+004 instructions        tools                     23066f4217      3  function_call_output  append-only  LCP 26416/26416
+006 instructions        tools                     23066f4217      5  user                  append-only  LCP 26770/26770
+007 instructions        tools                     23066f4217      7  function_call_output  append-only  LCP 27033/27033
+$ python3 analyze2.py mock/logs/oc232-b 'OpenCode 2.3.2, openai/gpt-6.2-sol, two turns'
+# OpenCode 2.3.2, openai/gpt-6.2-sol, two turns
+system prompt: 11325 chars sha 23066f4217 | tools: 14976 chars sha d22969459c
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 input[0] developer  tools                     23066f4217      2  user                  
+004 input[0] developer  tools                     23066f4217      4  function_call_output  append-only  LCP 26710/26710
+006 input[0] developer  tools                     23066f4217      6  user                  append-only  LCP 27064/27064
+007 input[0] developer  tools                     23066f4217      8  function_call_output  append-only  LCP 27327/27327
+$ python3 analyze2.py mock/logs/oc231-xai 'OpenCode 2.3.1, xai/grok-4.7'
+# OpenCode 2.3.1, xai/grok-4.7
+system prompt: 9962 chars sha 773b16056f | tools: 15321 chars sha b54130e232
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 instructions        tools                     773b16056f      1  user                  
+004 instructions        tools                     773b16056f      3  function_call_output  append-only  LCP 25398/25398
+$ python3 analyze2.py mock/logs/oc232-xai 'OpenCode 2.3.2, xai/grok-4.7'
+# OpenCode 2.3.2, xai/grok-4.7
+system prompt: 9962 chars sha 773b16056f | tools: 15321 chars sha b54130e232
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 input[0] developer  tools                     773b16056f      2  user                  
+004 input[0] developer  tools                     773b16056f      4  function_call_output  append-only  LCP 25670/25670

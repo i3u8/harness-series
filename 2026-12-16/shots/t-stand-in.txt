@@ -1,0 +1,28 @@
+# same Bash call on each version: type -a rm; echo $PATH
+
+## 2.1.346
+tool_result (is_error=False): rm is /usr/bin/rm
+rm is /bin/rm
+PATH=<tools>/cc346/node_modules/.bin:/usr/local/bin:/usr/bin:/bin
+
+## 2.1.347
+tool_result (is_error=False): rm is ~/.claude/rm-guard/70be0b6b1397fa4a471f56324af1ded0/rm
+rm is /usr/bin/rm
+rm is /bin/rm
+PATH=~/.claude/rm-guard/70be0b6b1397fa4a471f56324af1ded0:<tools>/c
+
+## 2.1.348
+tool_result (is_error=False): rm is ~/.claude/rm-guard/e2d7c0c8d1976df062dfdbdc5363de7b/rm
+rm is /usr/bin/rm
+rm is /bin/rm
+PATH=~/.claude/rm-guard/e2d7c0c8d1976df062dfdbdc5363de7b:<tools>/c
+
+
+$ head -7 ~/.claude/rm-guard/<hash>/rm      # 2.1.348
+#!/bin/sh
+# Stand-in for rm, first on PATH for Claude's shell commands (src/utils/shell/rmGuard.ts).
+# Apart from shell builtins, the only program it runs is the next rm on PATH. It records fixed codes only, never a pa…
+set +euxv  # bash run as sh turns these on from an exported SHELLOPTS: -e would let a failed write stop rm, and -x an…
+set +f  # An exported noglob would hide a folder's entries.
+unset -f cd command echo kill printf shopt test  # bash run as sh takes exported functions.
+{ command unset -f '[' || command alias '[=command ['; } 2>/dev/null  # An older bash run as sh can't unset [, so the…

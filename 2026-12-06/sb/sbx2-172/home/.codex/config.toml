@@ -1,0 +1,15 @@
+[permissions.alias]
+[permissions.alias.filesystem]
+"/" = "read"
+"/workspace/harness-series/2026-12-06/sbx/w2/nested/deep/aliases/outer" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/inner" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/data/private" = "deny"
+"/workspace/harness-series/2026-12-06/sbx/w2/inner/nested/readonly" = "read"
+"/.git" = "write"
+"/.aws" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/nested/deep/aliases/outer/.aws" = "write"
+"/.codex" = "write"
+"/.agents" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/nested/deep/aliases/outer/.git" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/nested/deep/aliases/outer/.codex" = "write"
+"/workspace/harness-series/2026-12-06/sbx/w2/nested/deep/aliases/outer/.agents" = "write"

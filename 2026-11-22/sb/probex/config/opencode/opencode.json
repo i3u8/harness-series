@@ -1,0 +1,1 @@
+{ "providers": { "xai": { "settings": { "baseURL": "http://127.0.0.1:18080/t/probe/v1", "apiKey": "xai-fake" } } } }

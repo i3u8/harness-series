@@ -1,0 +1,40 @@
+● Not run in /stamp: echo would-run rm -rf /tmp/nothing-here (blocked by hook: rm -rf is not allowed in
+  skill-injected shell)
+
+● MOCK-REPLY: ok (11497 chars in last user turn)
+
+✻ Cogitated for 0s · done 9:00 AM
+
+❯ /where
+
+● MOCK-REPLY: ok (139 chars in last user turn)
+
+✻ Baked for 0s · done 9:01 AM
+
+❯ please run it CALLSKILL:stamp
+
+● Skill(stamp)
+  ⎿  Loaded skill
+
+● Not run in /stamp: echo would-run rm -rf /tmp/nothing-here (blocked by hook: rm -rf is not allowed in
+  skill-injected shell)
+
+● MOCK: got tool_result, done.
+
+✻ Cogitated for 0s · done 9:01 AM
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  relkit
+  MCP server
+
+  Status:           ✔ connected
+  Command:          python3 /workspace/harness-series/2026-11-29/mock/mcpskills.py
+  Protocol:         2026-07-28
+  Config location:  /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+  Capabilities:     1 tool · 1 prompt
+
+  ❯ View tools
+    Reconnect
+    Disable in this project
+    Back
+
+  ↑/↓ to navigate · Enter to select · Esc to go back

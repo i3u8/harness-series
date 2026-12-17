@@ -1,0 +1,56 @@
+$ codex exec "RUN:touch /workspace/harness-series/2026-12-06/outside/e3-172.txt ESC"
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /workspace/harness-series/2026-12-06/proj
+model: gpt-5.5
+provider: mock
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a248e2-67df-7fe1-ad45-e0665e0e1930
+--------
+user
+RUN:touch /workspace/harness-series/2026-12-06/outside/e3-172.txt ESC
+2026-12-06T01:05:27.097946Z ERROR codex_core::tools::router: error=approval policy is Never; reject command — you cannot ask for escalated permissions if the approval policy is Never
+codex
+Tool output was:
+approval policy is Never; reject command — you cannot ask for escalated permissions if the approval policy is Never
+tokens used
+2,424
+Tool output was:
+approval policy is Never; reject command — you cannot ask for escalated permissions if the approval policy is Never
+exit=0  file exists? no
+$ codex exec "RUN:touch /workspace/harness-series/2026-12-06/outside/e3-174.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /workspace/harness-series/2026-12-06/proj
+model: gpt-5.5
+provider: mock
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a248e2-6914-7bc1-8f8a-eefb1dd45a33
+--------
+user
+RUN:touch /workspace/harness-series/2026-12-06/outside/e3-174.txt ESC
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-06/outside/e3-174.txt' in /workspace/harness-series/2026-12-06/proj
+2026-12-06T01:05:27.418345Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-06T01:05:27.420299Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+codex
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+tokens used
+2,424
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exit=0  file exists? no

@@ -1,0 +1,14 @@
+$ strings nm/@anthropic-ai/claude-code/bin/claude.exe | grep -o -m3 'CronCreate\|ScheduleWakeup\|CLAUDE_CODE_DISABLE_CRON' | sort -u
+CLAUDE_CODE_DISABLE_CRON
+CronCreate
+ScheduleWakeup
+$ codex features list | grep -E 'automation|wake_on'
+in_app_local_automation                  stable             true
+wake_on_agent_messages                   under development  false
+$ grep -rhoE 'CRON_CREATE_DESCRIPTION="[^"]{0,150}' nm/@qwen-code/qwen-code --include=*.js | head -n 1
+CRON_CREATE_DESCRIPTION="Create a recurring schedule that runs a prompt in this Session on a fixed interval (a five-field cron expression). The schedule is durable and runs un
+$ grep -rhoE 'QWEN_CODE_(DISABLE_CRON|CRON_MAX_AGE_DAYS)' nm/@qwen-code/qwen-code --include=*.js | sort -u
+QWEN_CODE_CRON_MAX_AGE_DAYS
+QWEN_CODE_DISABLE_CRON
+$ grep -rlE 'cron_create|CronCreate|ScheduleWakeup' nm/@google/gemini-cli/bundle | wc -l
+0

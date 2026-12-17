@@ -1,0 +1,12 @@
+$ cd tools/p161 && npx pi --version 2>/dev/null && npm_config_update_notifier=false npm ls @earendil-works/pi-coding-agent | tail -2
+1.6.1
+└── @earendil-works/pi-coding-agent@1.6.1
+
+$ cd tools/p170 && npx pi --version 2>/dev/null && npm_config_update_notifier=false npm ls @earendil-works/pi-coding-agent | tail -2
+1.7.0
+└── @earendil-works/pi-coding-agent@1.7.0
+
+$ cd tools/p161 && npx pi --help 2>/dev/null | grep -c -- --agent-dir; cd ../p170 && npx pi --help 2>/dev/null | grep -- '--agent-dir'
+0
+  --agent-dir <dir>              Config directory for settings, auth, and resources (overrides PI_CODING_AGENT_DIR)
+  PI_CODING_AGENT_DIR              - Config directory (default: ~/.pi/agent, overridden by --agent-dir)

@@ -1,0 +1,26 @@
+# fresh agent dir each run, interactive pi in tmux, all HTTPS answered by a local proxy (nothing leaves the box)
+$ python3 -c "import json
+for l in open('logs/mitm.jsonl'):
+    o=json.loads(l); print(f\"{o['case']:<17} {o['host']:<11} {o['request'].rsplit(' ',1)[0]}\")" | grep ^tel
+tel-161-default   pi.dev      GET /api/report-install?version=1.6.1
+tel-161-default   github.com  GET /sharkdp/fd/releases/latest
+tel-161-default   pi.dev      GET /api/latest-version
+tel-161-off       github.com  GET /sharkdp/fd/releases/latest
+tel-161-off       pi.dev      GET /api/latest-version
+tel-161-env0      github.com  GET /sharkdp/fd/releases/latest
+tel-161-env0      pi.dev      GET /api/latest-version
+tel-170-default   github.com  GET /sharkdp/fd/releases/latest
+tel-170-default   pi.dev      GET /api/latest-version
+tel-170-on        github.com  GET /sharkdp/fd/releases/latest
+tel-170-on        pi.dev      GET /api/latest-version
+tel-170-env1      github.com  GET /sharkdp/fd/releases/latest
+tel-170-env1      pi.dev      GET /api/latest-version
+tel-161-update    pi.dev      GET /api/report-install?version=1.6.1
+tel-161-update    github.com  GET /sharkdp/fd/releases/latest
+tel-161-update    pi.dev      GET /api/latest-version
+tel-170-update    github.com  GET /sharkdp/fd/releases/latest
+tel-170-update    pi.dev      GET /api/latest-version
+# tel-161-offline (PI_OFFLINE=1): no requests at all
+$ grep -c . logs/mitm.jsonl; grep -c 'tel-161-offline' logs/mitm.jsonl
+34
+0

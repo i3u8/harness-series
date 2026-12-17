@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 1509414,
+    "create_time": 1796778241.09,
+    "purpose": "cli",
+    "install": "39a5c299f231",
+    "spawner_pid": null,
+    "spawner_create": null,
+    "registered_at": 1796778242.698685,
+    "argv": "/workspace/harness-series/2026-12-09/tools/h0236/hermes chat -q DELEGATE:260",
+    "host": "",
+    "port": null,
+    "profile": "",
+    "hermes_home": "/workspace/harness-series/2026-12-09/sb/h0236-e2/home/.hermes",
+    "isolated": false,
+    "boot_start": 69777.09,
+    "spawner_boot": null,
+    "boot_id": "2f167d81-e641-44c4-97e3-568510ec429f"
+  }
+]

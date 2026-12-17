@@ -1,0 +1,28 @@
+# /etc/claude-code/managed-settings.json: a UserPromptSubmit hook that misbehaves; claude -p 'say hi'
+
+## 2.1.346  hook exits 1
+  exit 0
+## 2.1.346  hook runs past its 2 s timeout
+  exit 0
+## 2.1.346  hook prints unparseable JSON
+  exit 0
+## 2.1.346  hook command not found
+  exit 0
+## 2.1.348  hook exits 1
+  exit 0
+## 2.1.348  hook runs past its 2 s timeout
+  stderr: Warning: Your organization's UserPromptSubmit hook (command hook) failed, so the session continued without …
+  exit 0
+## 2.1.348  hook prints unparseable JSON
+  exit 0
+## 2.1.348  hook command not found
+  stderr: Warning: Your organization's UserPromptSubmit hook (does-not-exist.sh) failed, so the session continued wit…
+  exit 0
+
+# more 2.1.348 cases (managed hook):
+## exit 1 + stderr "policy server unreachable"  -> no warning (exit 1 is a non-blocking error by design)
+## stdout '{"decision":' (cut off)               -> no warning (debug: "starts with { but is not a JSON object, treating as plain text")
+## stdout '{"continue": "maybe", "decision": 42}'-> Warning: Your organization's UserPromptSubmit hook (command hook) failed, ...
+## hookEventName "PreToolUse" in its output     -> Warning (debug: "Hook returned incorrect event name")
+## same timeout hook in ~/.claude/settings.json -> no warning (only managed hooks are reported)
+## 2.1.346, schema-invalid managed hook          -> no warning

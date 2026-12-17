@@ -1,0 +1,8 @@
+codex-rs/tui/src/app/new_session.rs +31
+codex-rs/tui/src/app/startup.rs +18
+codex-rs/tui/src/app/tests/startup_defaults_tests.rs +18
+codex-rs/tui/src/app/working_directory.rs +5
+codex-rs/tui/src/app_server_session.rs +32
+codex-rs/tui/src/app_server_session/reasoning_defaults_tests.rs +147
+codex-rs/tui/src/chatwidget/input_submission.rs +1
+codex-rs/tui/src/chatwidget/tests/composer_submission.rs +9

@@ -1,0 +1,15 @@
+model = "gpt-5.5"
+model_provider = "mock"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[feedback]
+enabled = false
+[model_providers.mock]
+name = "mock"
+base_url = "http://127.0.0.1:18090/t/e1-custom-172/v1"
+env_key = "MOCK_KEY"
+wire_api = "responses"
+
+[projects."/workspace/harness-series/2026-12-06/proj"]
+trust_level = "trusted"

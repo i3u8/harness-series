@@ -1,0 +1,21 @@
+{
+ "path": "/v1/responses",
+ "time": 1795309163.678095,
+ "headers": {
+  "Content-Type": "application/json",
+  "User-Agent": "opencode/latest/2.3.2/cli",
+  "b3": "5d8b5b07b6adb2c5e5c8324f9bed15b8-b8b6db7e7496bf08-1-feb21ecefea1ec61",
+  "traceparent": "00-5d8b5b07b6adb2c5e5c8324f9bed15b8-b8b6db7e7496bf08-01",
+  "x-opencode-client": "cli",
+  "x-opencode-project": "c751b3d196f2a996329561e24e912c3966d2f588",
+  "x-opencode-session": "ses_dff3c307affeeVJ6paCXgEkBHR",
+  "x-opencode-session-id": "ses_dff3c307affeeVJ6paCXgEkBHR",
+  "x-session-affinity": "ses_dff3c307affeeVJ6paCXgEkBHR",
+  "x-session-id": "ses_dff3c307affeeVJ6paCXgEkBHR",
+  "Connection": "keep-alive",
+  "Accept": "*/*",
+  "Host": "127.0.0.1:18080",
+  "Accept-Encoding": "gzip, deflate, br, zstd",
+  "Content-Length": "27265"
+ }
+}

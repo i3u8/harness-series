@@ -1,0 +1,9 @@
+# a terminal resumes the command without pi's environment: PI_CODING_AGENT_DIR unset
+$ pi -p 'resumed?' --session 01a2344f-1581-...   # 1.6.1 exit hint
+No session found matching '01a2344f-1581-70d1-8c68-42f04bd6dd98'
+$ pi -p 'resumed?' --agent-dir $W/sb/osc-170-plain/agent --session 01a2344e-608c-...   # 1.7.0 exit hint
+MOCK-REPLY: ok (8 chars in last user turn)
+$ python3 -c "import json
+for l in open('logs/req-resume.jsonl'):
+    o=json.loads(l); print('request', o['n'], 'messages:', [m['role'] for m in o['body']['messages']])"
+request 1 messages: ['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']

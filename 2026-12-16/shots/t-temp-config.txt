@@ -1,0 +1,12 @@
+## CLAUDE_CONFIG_DIR=(unset)
+tool_result (is_error=False): rm is ~/.claude/rm-guard/0ff3c33c244779d084c205b4876e045c/rm
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a …
+
+## CLAUDE_CONFIG_DIR=$SB/cfg
+tool_result (is_error=False): rm is <sandbox>/cfg/rm-guard/0ff3c33c244779d084c205b4876e045c/rm
+Only this rm was refused, and none of its paths were removed: it named the home folder, a folder that holds it, or a …
+
+## CLAUDE_CONFIG_DIR=/tmp/claude-cfg
+tool_result (is_error=True): Exit code 2
+rm is /usr/bin/rm
+ls: cannot access '~/Documents': No such file or directory

@@ -1,0 +1,20 @@
+{
+ "path": "/v1/responses",
+ "time": 1796519085.4043324,
+ "headers": {
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-codex-window-id": "01a248e1-c519-7cf1-a83d-6779e221485e:0",
+  "x-codex-turn-metadata": "{\"installation_id\":\"7a1f4e66-0bfd-4c78-8bca-0df5ab9dafa2\",\"session_id\":\"01a248e1-c519-7cf1-a83d-6779e221485e\",\"thread_id\":\"01a248e1-c519-7cf1-a83d-6779e221485e\",\"agent_name\":\"/root\",\"turn_id\":\"01a248e1-c52a-7380-8324-36f96e65850b\",\"window_id\":\"01a248e1-c519-7cf1-a83d-6779e221485e:0\",\"window_number\":0,\"context_window_id\":\"01a248e1-c51a-7123-9baa-5510bf070431\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a248e1-c52a-7380-8324-36f96e65850b\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"workspace-write\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":false,\"node_repl_disabled\":false,\"workspaces\":{\"/workspace/harness-series/2026-12-06/proj\":{\"has_changes\":true}},\"turn_started_at_unix_ms\":1796519085356,\"analytics_enabled\":false,\"model\":\"gpt-5.5\",\"reasoning_effort\":\"medium\"}",
+  "x-client-request-id": "01a248e1-c519-7cf1-a83d-6779e221485e",
+  "session-id": "01a248e1-c519-7cf1-a83d-6779e221485e",
+  "thread-id": "01a248e1-c519-7cf1-a83d-6779e221485e",
+  "accept": "text/event-stream",
+  "content-type": "application/json",
+  "authorization": "<redacted>",
+  "originator": "codex_exec",
+  "user-agent": "codex_exec/0.173.0 (Debian 13.0.0; x86_64) dumb (codex_exec; 0.173.0)",
+  "accept-encoding": "zstd,gzip",
+  "host": "127.0.0.1:18090",
+  "content-length": "38979"
+ }
+}

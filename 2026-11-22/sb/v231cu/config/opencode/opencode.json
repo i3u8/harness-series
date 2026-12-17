@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "providers": {
+    "mockresp": {
+      "name": "Mock Responses",
+      "package": "@ai-sdk/open-responses",
+      "settings": { "baseURL": "http://127.0.0.1:18080/t/oc231-custom/v1", "apiKey": "fake-not-a-real-key" },
+      "models": { "gpt-6.2-sol": { "name": "gpt-6.2-sol", "capabilities": { "tools": true }, "limit": { "context": 200000, "output": 8000 } } }
+    }
+  },
+  "model": "mockresp/gpt-6.2-sol",
+  "small_model": "mockresp/gpt-6.2-sol"
+}

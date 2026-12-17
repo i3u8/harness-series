@@ -1,0 +1,184 @@
+2026-12-09 09:06:16,274 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to a6d60eda2aa6, running steps
+2026-12-09 09:06:16,277 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:06:17,016 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error Tunnel connection failed: 403 Forbidden>
+2026-12-09 09:06:17,699 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-09 09:06:17,720 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-09 09:06:17,732 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-09 09:06:18,019 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-09 09:06:18,026 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-09 09:06:18,028 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-09 09:06:18,031 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-09 09:06:18,032 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-09 09:06:18,035 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-09 09:06:18,036 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-09 09:06:18,039 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-09 09:06:18,039 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-09 09:06:18,042 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-09 09:06:18,055 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-09 09:06:18,057 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-09 09:06:18,059 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-09 09:06:18,061 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-09 09:06:18,064 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-09 09:06:18,067 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-09 09:06:18,069 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-09 09:06:18,072 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-09 09:06:18,075 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-09 09:06:18,077 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-09 09:06:18,079 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-09 09:06:18,082 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-09 09:06:18,084 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-09 09:06:18,086 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-09 09:06:18,088 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-09 09:06:18,089 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-09 09:06:18,110 INFO hermes_cli.gateway_multiplex_mode: Single-profile install: gateway.multiplex_profiles unset, serving the default profile only.
+2026-12-09 09:06:20,313 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h0236-e3/home/.hermes/gateway.sock
+2026-12-09 09:06:20,454 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:06:20,498 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h0236-e3/home/.hermes/sessions
+2026-12-09 09:06:20,572 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:06:20,572 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:06:20,766 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:06:20,767 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:06:20,773 INFO run_agent: No .env file found. Using system environment variables.
+2026-12-09 09:06:20,834 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:06:20,886 INFO tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:20,887 INFO tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,048 INFO tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,059 INFO tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,065 INFO tools.registry: check_fn check_tts_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,099 INFO agent.auxiliary_client: Vision auto-detect: using main provider gemini (gemini-3-flash)
+2026-12-09 09:06:21,174 INFO tools.deferral: tool_search activated (tier 1): 16 core/visible tools kept, 6 deferred (~5240 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:06:21,182 INFO gateway.run: Model context warmed: gemini-3-flash -> 1048576 tokens (detected)
+2026-12-09 09:06:21,183 INFO gateway.run: Turn machinery warmed in 0.4s (19 tool schema(s) materialized)
+2026-12-09 09:06:21,199 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:06:21,201 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h0236-e3/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:06:21,202 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:06:21,394 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:06:21,396 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-12-09 09:06:21,397 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-12-09 09:06:21,397 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:06:21,400 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:06:21,414 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:40294
+2026-12-09 09:06:21,446 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=268172->267624 rss_anon_kib=235844->235296 threads=23 duration_ms=1.2
+2026-12-09 09:06:21,521 INFO tools.deferral: tool_search activated (tier 1): 15 core/visible tools kept, 6 deferred (~5240 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:06:21,523 INFO tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,524 INFO tools.registry: check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,538 INFO agent.auxiliary_client: Vision auto-detect: using main provider gemini (gemini-3-flash)
+2026-12-09 09:06:21,547 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:06:21,550 INFO tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,550 INFO tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,553 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:06:21,555 INFO tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:06:21,839 INFO gateway.run: inbound message: platform=local user=h:10d01c4cd8 chat=h:4c36b40a01 msg_len=5 reply_to_id=None
+2026-12-09 09:06:21,898 INFO run_agent: gemini client created from provider profile (agent_init, shared=True) thread=hermes-gateway_1:140113398961856 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash
+2026-12-09 09:06:21,982 INFO [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.turn_context: conversation turn: session=local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f model=gemini-3-flash provider=gemini platform=cli history=0 msg='hello'
+2026-12-09 09:06:22,084 INFO run_agent: gemini client created from provider profile (chat_completion_stream_request, shared=False) thread=Thread-8 (<lambda>):140113293752000 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash
+2026-12-09 09:06:22,703 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Gemini streaming request failed: 403 Forbidden
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpcore/_sync/http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 403 Forbidden
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/plugins/model-providers/google/client.py", line 124, in _interactions_stream
+    with self._http.stream("POST", url, json=body, headers=headers, timeout=timeout) as response:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/uvpy/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 868, in stream
+    response = self.send(
+        request=request,
+    ...<2 lines>...
+        stream=True,
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/harness-series/2026-12-09/tools/uvpy/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 403 Forbidden
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3656, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 2417, in _with_stream_emitters
+    response = run()
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3657, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3634, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 3011, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/workspace/harness-series/2026-12-09/tools/h0236/agent/relay_llm.py", line 489, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/workspace/harness-series/2026-12-09/tools/h0236/plugins/model-providers/google/client.py", line 142, in _interactions_stream
+    raise GeminiAPIError(f"Gemini streaming request failed: {dropped}", code="gemini_stream_error") from dropped
+plugins.model_providers.google.native_adapter.GeminiAPIError: Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:22,704 INFO run_agent: OpenAI client closed (stream_error_cleanup, shared=False, tcp_force_closed=0) thread=Thread-8 (<lambda>):140113293752000 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash
+2026-12-09 09:06:22,754 INFO [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.credential_pool: credential pool: marking GEMINI_API_KEY exhausted (status=401), rotating
+2026-12-09 09:06:22,755 INFO [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.credential_pool: credential pool gemini: no available entries (all exhausted or empty)
+2026-12-09 09:06:22,756 WARNING [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.conversation_loop: API call failed (attempt 1/3, not retryable) error_type=GeminiAPIError thread=hermes-gateway_1:140113398961856 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash summary=Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:22,848 ERROR [local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f] agent.conversation_loop: Non-retryable client error: Gemini streaming request failed: 403 Forbidden
+2026-12-09 09:06:22,870 INFO gateway.run: response ready: platform=local chat=local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f session=agent:main:local:dm:local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f time=1.0s api_calls=1 response=205 chars
+2026-12-09 09:06:22,871 INFO gateway.run: Transient agent failure in session local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f — persisting user message so conversation context is preserved on retry.
+2026-12-09 09:06:22,875 INFO gateway.run: Skipping duplicate user turn (message_id=8270e40081a74b28bb0f2a4bc494aa96) in session local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f
+2026-12-09 09:06:22,882 INFO gateway.bot_loop_guard: Bot loop guard is holding ('', 'local', 'local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f') after a auth failure: bot messages start no turn until a human message arrives.
+2026-12-09 09:06:22,897 INFO gateway.platforms.base: [Local] Sending response (290 chars) to local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f
+2026-12-09 09:06:23,166 INFO run_agent: Shared OpenAI client retired (cache_evict, tcp_shutdown=0, fd_release=deferred_to_gc) thread=agent-evict-agent:main:local:dm:loca:140113175586496 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3-flash
+2026-12-09 09:06:23,170 INFO cli: CLI cleanup calling memory shutdown for session local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f with 2 message(s)
+2026-12-09 09:06:23,192 INFO cli: CLI cleanup calling memory shutdown for session local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f with 2 message(s)
+2026-12-09 09:06:23,462 INFO tui_gateway.ws: ws closed peer=127.0.0.1:40294 reason=client_disconnect(code=1005,reason=) messages=7 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-12-09 09:06:23,478 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:06:23,478 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.59
+2026-12-09 09:06:23,481 INFO gateway.run: Stopping gateway...
+2026-12-09 09:06:23,483 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.00s
+2026-12-09 09:06:23,484 INFO gateway.run: Shutdown phase: drain done at +0.00s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:06:23,606 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:06:23,607 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.13s
+2026-12-09 09:06:23,611 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.13s
+2026-12-09 09:06:23,613 INFO gateway.run: Shutdown phase: executor quiesced at +0.13s
+2026-12-09 09:06:23,619 INFO gateway.run: Shutdown phase: SessionDB close done at +0.14s
+2026-12-09 09:06:23,619 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:06:23,623 INFO gateway.run: Gateway stopped (total teardown 0.14s)
+2026-12-09 09:06:23,625 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:06:23,726 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

@@ -1,0 +1,16 @@
+Query: DELEGATE:260
+🔀 Delegate LOOP:260 (call the terminal tool repeatedly as instructed by the test model)  23.1s
+
+────────────────────────────────────────
+☤ Hermes
+PARENT GOT: {"results": [{"task_index": 0, "status": "completed", "summary": "LOOP DONE after 260 tool calls", "api_calls": 261, "duration_seconds": 23.03, "model": "mock-model", "exit_reason": "completed", "truncated": false, "tokens": {"input": 261000, "output": 5220}, "tool_trace": [{"tool": "terminal", "args_bytes": 26, "input_summary": {"argument_keys": ["command"], "targets": {}}, "result_bytes": 51, "status": "ok"}, {"tool": "terminal", "args_bytes": 26, "input_summary": {"argument_keys": ["command"], "targets": {}}, "result_bytes": 51, "status": "ok"}, {"tool": "terminal", "args_bytes": 26, "input
+────────────────────────────────────────
+
+Resume this session with:
+  hermes --resume local-0ea33b66f71f3bb3e5d4cd0cc8c181880b60594ddfbd63bbe8ebc83de9df2621
+
+Session:        local-0ea33b66f71f3bb3e5d4cd0cc8c181880b60594ddfbd63bbe8ebc83de9df2621
+Duration:       30s
+Messages:       4 (1 user, 2 tool calls)
+== elapsed 32s; requests to mock: 263
+== config delegation.max_iterations: null

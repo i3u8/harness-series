@@ -1,0 +1,12 @@
+# first /responses request of each run, as received by the local Responses endpoint
+TUI 0.172 openai/014 ua=codex-tui/0.172.0 reasoning={"effort": "medium"} stream_options=null
+      x-codex-exclude=None x-codex-exclude-stream-fields=None tools=13
+TUI 0.174 openai/016 ua=codex-tui/0.174.0 reasoning={"effort": "medium", "summary": "auto"} stream_options={"reasoning_summary_delivery": "sequential_cutoff"}
+      x-codex-exclude='tools,usage.attribution' x-codex-exclude-stream-fields='delta.sequence_number,reasoning.added.encrypted_content' tools=13
+TUI 0.172 custom/001 ua=codex-tui/0.172.0 reasoning={"effort": "medium"} stream_options=null
+      x-codex-exclude=None x-codex-exclude-stream-fields=None tools=13
+TUI 0.174 custom/001 ua=codex-tui/0.174.0 reasoning={"effort": "medium"} stream_options=null
+      x-codex-exclude='tools,usage.attribution' x-codex-exclude-stream-fields='delta.sequence_number,reasoning.added.encrypted_content' tools=13
+exec openai-detailed-172/008 ua=codex_exec/0.172.0 reasoning={"effort": "medium", "summary": "detailed"} stream_options=null
+exec openai-detailed-174/008 ua=codex_exec/0.174.0 reasoning={"effort": "medium", "summary": "detailed"} stream_options={"reasoning_summary_delivery": "sequential_cutoff"}
+exec custom-detailed-174/001 ua=codex_exec/0.174.0 reasoning={"effort": "medium", "summary": "detailed"} stream_options=null

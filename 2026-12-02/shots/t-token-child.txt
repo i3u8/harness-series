@@ -1,0 +1,11 @@
+# model asks pi's bash tool to run: env | grep -c OSC7577_TOKEN; echo TOKEN_IN_CHILD=${OSC7577_TOKEN:-absent}
+## osc-161-plain
+3 tool_result: "1\nTOKEN_IN_CHILD=tok-abc123\n"
+## osc-161-flags
+3 tool_result: "1\nTOKEN_IN_CHILD=tok-abc123\n"
+## osc-170-plain
+3 tool_result: "0\nTOKEN_IN_CHILD=absent\n"
+## osc-170-flags
+3 tool_result: "0\nTOKEN_IN_CHILD=absent\n"
+## osc-170-short
+3 tool_result: "0\nTOKEN_IN_CHILD=absent\n"

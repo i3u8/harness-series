@@ -1,0 +1,1 @@
+{"hooks": {"PreToolUse": [{"matcher": "^Bash$", "hooks": [{"type": "command", "command": "python3 /workspace/harness-series/2026-12-13/sb/e7-177/home/.codex/deny.py"}]}]}}

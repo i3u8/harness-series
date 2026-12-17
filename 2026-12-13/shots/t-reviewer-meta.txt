@@ -1,0 +1,13 @@
+# per-request metadata recorded by the model endpoint (x-codex-turn-metadata)
+e2-174-default 008 user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-default 009 user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 008 user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 009 user sandbox_mode= workspace-write auto_review_enabled= False
+e2-176a22-default 009 user sandbox_mode= workspace-write auto_review_enabled= True
+e2-176a22-default 012 guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 013 guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 014 guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 015 guardian_review sandbox_mode= read-only auto_review_enabled= False
+e2-176a22-default 016 user sandbox_mode= workspace-write auto_review_enabled= True
+e2-177-default 008 user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-default 009 user sandbox_mode= workspace-write auto_review_enabled= False

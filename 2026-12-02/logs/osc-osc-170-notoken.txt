@@ -1,0 +1,2 @@
+
+--- exit hint: pi --agent-dir /workspace/harness-series/2026-12-02/sb/osc-170-notoken/agent --session 01a23450-42d1-77ba-942c-1e18e8fa6bb3

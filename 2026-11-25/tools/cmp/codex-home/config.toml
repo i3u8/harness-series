@@ -1,0 +1,15 @@
+model = "gpt-6.2-sol"
+model_provider = "mock"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+
+[model_providers.mock]
+name = "mock"
+base_url = "http://127.0.0.1:18080/t/codex25/v1"
+env_key = "MOCK_KEY"
+wire_api = "responses"
+
+[mcp_servers.logm]
+command = "/workspace/harness-series/2026-11-25/mcp/logmcp.py"
+required = true
+env = { MCPLOG = "/workspace/harness-series/2026-11-25/mcp/codex.log" }

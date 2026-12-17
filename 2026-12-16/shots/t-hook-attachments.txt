@@ -1,0 +1,30 @@
+# UserPromptSubmit hook stdin; prompt sent with a PNG (claude -p --input-format stream-json)
+
+## 2.1.346
+{
+ "session_id": "…",
+ "transcript_path": "~/.claude/projects/<proj>/<session>.jsonl",
+ "cwd": "<project>",
+ "prompt_id": "…",
+ "permission_mode": "default",
+ "hook_event_name": "UserPromptSubmit",
+ "prompt": "what color is this screenshot?"
+}
+
+## 2.1.348
+{
+ "session_id": "…",
+ "transcript_path": "~/.claude/projects/<proj>/<session>.jsonl",
+ "cwd": "<project>",
+ "prompt_id": "…",
+ "permission_mode": "default",
+ "hook_event_name": "UserPromptSubmit",
+ "prompt": "what color is this screenshot?",
+ "attachments": [
+  {
+   "type": "image",
+   "media_type": "image/png",
+   "file_path": "~/.claude/projects/<proj>/<session>/tool-results/image-97a3a410c9bc.png"
+  }
+ ]
+}

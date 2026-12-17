@@ -1,0 +1,23 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /workspace/harness-series/2026-12-06/proj
+model: gpt-5.5
+provider: mock
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a248e8-584c-7a70-8eba-ec49b95f575b
+--------
+user
+say hi
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/workspace/harness-series/2026-12-06/sb/e2-custom-none-172/home/.codex/config.toml): `supports_websockets` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/workspace/harness-series/2026-12-06/sb/e2-custom-none-172/home/.codex/config.toml): `supports_websockets` is ignored.
+codex
+OK from mock.
+tokens used
+1,212
+OK from mock.

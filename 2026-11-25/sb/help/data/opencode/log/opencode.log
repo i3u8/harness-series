@@ -1,0 +1,8 @@
+timestamp=2026-11-25T00:56:31.766Z level=INFO run=20ac66ff message="cli starting" version=2.4.1 channel=latest local=false args="[\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.486Z level=INFO run=a126668c message="cli starting" version=2.4.1 channel=latest local=false args="[\"service\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.565Z level=INFO run=dd2ba0f2 message="cli starting" version=2.4.1 channel=latest local=false args="[\"api\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.641Z level=INFO run=7924aac9 message="cli starting" version=2.4.1 channel=latest local=false args="[\"run\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.730Z level=INFO run=89265d9e message="cli starting" version=2.4.1 channel=latest local=false args="[\"plugin\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.809Z level=INFO run=ab83a4b3 message="cli starting" version=2.4.1 channel=latest local=false args="[\"mcp\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.889Z level=INFO run=1cfdacba message="cli starting" version=2.4.1 channel=latest local=false args="[\"debug\",\"--help\"]" role=cli
+timestamp=2026-11-25T00:56:35.964Z level=INFO run=06446ada message="cli starting" version=2.4.1 channel=latest local=false args="[\"serve\",\"--help\"]" role=cli

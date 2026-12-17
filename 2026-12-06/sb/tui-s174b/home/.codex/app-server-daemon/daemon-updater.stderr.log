@@ -1,0 +1,2 @@
+{"timestampMs":1796519958943,"processPid":1066199,"stage":"installer_fetch","outcome":"failed","elapsedMs":13,"failure":{"kind":"other","os_code":null}}
+{"timestampMs":1796519958943,"processPid":1066199,"stage":"scheduled_update","outcome":"failed","elapsedMs":13,"failure":{"kind":"other","os_code":null}}

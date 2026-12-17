@@ -1,0 +1,11 @@
+$ jq -c '.permissions' opencode.json
+[{"action":"shell","resource":"*","effect":"deny"}]
+$ curl -su opencode:$OCPW -H "$H" -H content-type:application/json localhost:4700/api/experimental/automation -d '{"sessionID":"ses_dee873565ffeKnqkxRE8RU3Z05","name":"after-deny","trigger":{"type":"every","every":"1 minute"},"action":{"type":"shell","command":"date +%T >> afterdeny.txt"}}'
+{"_tag":"ForbiddenError","message":"Permission denied: shell"}
+$ curl -su opencode:$OCPW -H "$H" localhost:4700/api/experimental/automation | jq -r '.data[] | select(.name=="beat") | [.name, .action.command, .runCount, .lastOutcome] | @tsv'
+beat	date +%T >> beat.txt	18	fired
+$ date +%T; tail -n 3 beat.txt
+15:15:53
+15:12:56
+15:13:56
+15:14:56

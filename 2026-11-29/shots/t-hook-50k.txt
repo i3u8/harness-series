@@ -1,0 +1,22 @@
+$ cat hooks/big.sh   # PreToolUse hook: 120,000 chars to stderr, exit 2
+#!/bin/bash
+cat > /dev/null
+python3 -c "print('B'*120000)" >&2
+exit 2
+$ claude -p "..." on 2.1.330 and 2.1.332; length of the tool_result the model receives
+## claude-cli/2.1.332  tool_result length = 52427
+PreToolUse:Bash hook error: [hooks/big.sh]: <24947 × 'B'>
+
+... [70054 characters truncated] ...
+
+<24999 × 'B'>
+
+
+<persisted-output>
+Output too large (117.2KB). Full output saved to: ~/.claude/projects/…/tool-results/hook-toolu_mock_1-PreToolUse-ef6d3eedf0200af736f59968e8f22098-blockingError.txt
+
+Preview (first 2KB):
+[hooks/big.sh]: <1947 × 'B'>
+...
+</persisted-output>
+## claude-cli/2.1.330  tool_result length = 120082

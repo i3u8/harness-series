@@ -1,0 +1,44 @@
+2026-12-09 09:03:18,696 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h100-e1b-deny/home/.hermes/gateway.sock
+2026-12-09 09:03:18,902 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:03:18,907 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h100-e1b-deny/home/.hermes/sessions
+2026-12-09 09:03:18,915 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:03:18,915 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:03:19,234 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:03:19,235 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:03:19,305 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:03:19,532 INFO gateway.run: Model context warmed: mock-model -> 200000 tokens (config)
+2026-12-09 09:03:19,533 INFO gateway.run: Turn machinery warmed in 0.3s (19 tool schema(s) materialized)
+2026-12-09 09:03:19,552 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:03:19,554 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h100-e1b-deny/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:03:19,555 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:03:19,903 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:03:19,906 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:03:19,910 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:03:21,090 ERROR gateway.session_authority: Admitted turn 656bfe90ada44c53b87658c1b0351738 failed
+Traceback (most recent call last):
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_authority.py", line 1681, in _execute_claimed
+    return await execute_finite_admission(self, ref, row), 'completed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_finite.py", line 98, in execute_finite_admission
+    return await execute_admission(authority, ref, row)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_ingress.py", line 309, in execute_admission
+    return await execute(authority, ref, row, policy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-series/2026-12-09/tools/h100/gateway/session_cron.py", line 333, in execute
+    raise RuntimeError(result[3] or 'cron execution failed')
+RuntimeError: RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+2026-12-09 09:03:21,768 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:03:21,768 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.74
+2026-12-09 09:03:21,771 INFO gateway.run: Stopping gateway...
+2026-12-09 09:03:21,776 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.01s
+2026-12-09 09:03:21,778 INFO gateway.run: Shutdown phase: drain done at +0.01s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:03:21,941 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:03:21,941 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.17s
+2026-12-09 09:03:21,947 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.18s
+2026-12-09 09:03:21,948 INFO gateway.run: Shutdown phase: executor quiesced at +0.18s
+2026-12-09 09:03:21,957 INFO gateway.run: Shutdown phase: SessionDB close done at +0.19s
+2026-12-09 09:03:21,957 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:03:21,963 INFO gateway.run: Gateway stopped (total teardown 0.19s)
+2026-12-09 09:03:21,965 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:03:22,066 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

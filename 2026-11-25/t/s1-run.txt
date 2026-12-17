@@ -1,0 +1,21 @@
+[0m
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const found = await search({ query: \"automation list\", namespace: \"automation\" });\nfound.items.forEach(i => console.log(i.path, \"|\", i.signature));\nconsole.log(\"remaining:\", found.remaining);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const created = await tools.automation.create({\n  name: \"beat\",\n  trigger: { type: \"every\", every: \"1 minute\" },\n  action: { type: \"shell\", command: \"date +%T >> beat.txt\" },\n});\nconsole.log(\"created:\", created.id, created.status, created.nextDueAt, JSON.stringify(created.action));\n\nconst list = await tools.automation.list();\nconsole.log(\"now:\", list.now);\nfor (const a of list.automations) {\n  console.log([a.id, a.name, a.status, a.trigger.type === \"every\" ? a.trigger.every : a.trigger.type, a.action.type, a.action.type === \"shell\" ? a.action.command : \"\", a.nextDueAt ?? \"-\"].join(\" | \"));\n}"} 
+> build · deepseek-v4.1-flash-free
+Created and listed. Done.
+
+**Created**
+- `aut_2117a9816001oc4SbghWXFi1ro` — "beat"
+  - Trigger: every 1 minute
+  - Action: shell `date +%T >> beat.txt` (no model)
+  - Status: active, next run at 2026-11-25T14:53:56+08:00
+
+**Automations (2 total)**
+| id | name | trigger | action | next due |
+|---|---|---|---|---|
+| `aut_211791b02001NdGXPzDgTl9VCj` | Ticket created → append to tickets.md | event | prompt | — |
+| `aut_2117a9816001oc4SbghWXFi1ro` | beat | every 1 minute | shell `date +%T >> beat.txt` | 2026-11-25T14:53:56+08:00 |
+
+Note: the pre-existing event-triggered automation was left untouched, and the new one stays active, so it will keep appending timestamps to `beat.txt` each minute until paused or deleted.

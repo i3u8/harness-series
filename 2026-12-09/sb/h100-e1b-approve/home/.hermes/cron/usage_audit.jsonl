@@ -1,0 +1,1 @@
+{"ts": "2026-12-09T01:03:31.902Z", "job_id": "09cb56af2a14", "fire_id": "e9d3426c647c455095ff3cf0aa633518", "prompt_tokens": 2000, "completion_tokens": 40, "total_tokens": 2040, "response_silent": false, "deliver_target": "local", "model": "mock-model", "duration_ms": 610, "error": null}

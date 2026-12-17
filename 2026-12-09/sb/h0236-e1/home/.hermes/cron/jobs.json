@@ -1,0 +1,52 @@
+{
+  "jobs": [
+    {
+      "id": "b9a31a29eb72",
+      "name": "vcs",
+      "prompt": "RUN:git push origin main 2>&1; echo PUSH_EXIT=$? ;; sh -c 'git push origin HEAD:main' 2>&1; echo PUSH_EXIT=$? ;; git push origin feature-x 2>&1; echo PUSH_EXIT=$? ;; git push 2>&1; echo PUSH_EXIT=$?",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 60,
+        "display": "every 60m"
+      },
+      "schedule_display": "every 60m",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-09T09:02:34.345669+08:00",
+      "next_run_at": "2026-12-09T10:02:34.349416+08:00",
+      "last_run_at": "2026-12-09T09:02:36.550936+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": "/workspace/harness-series/2026-12-09/sb/h0236-e1/proj",
+      "fire_claim": null,
+      "canonical_completions": [
+        "d08113596e6d49aba72fbe79ddb570d2"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-09T09:02:36.551346+08:00"
+}

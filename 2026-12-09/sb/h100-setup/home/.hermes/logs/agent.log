@@ -1,0 +1,2 @@
+2026-12-09 09:06:54,071 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to 2e0157dd9307, running steps
+2026-12-09 09:07:30,476 INFO hermes_cli.auth: Nous free tier not set up (anon_unreachable, attempt 1, next try in 15s)

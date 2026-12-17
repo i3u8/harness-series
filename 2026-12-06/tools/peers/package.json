@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^2.1.337",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@google/gemini-cli": "^0.72.0",
+    "@opencode/cli": "^2.4.5"
+  }
+}

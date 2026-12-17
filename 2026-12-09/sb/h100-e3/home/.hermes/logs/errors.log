@@ -1,0 +1,3 @@
+2026-12-09 09:06:25,853 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:06:26,485 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error Tunnel connection failed: 403 Forbidden>
+2026-12-09 09:06:28,163 WARNING hermes_cli.left_core_migration.migrate: ⚠ Google (Gemini & Google AI Ultra) is set up in this profile, but its 'google' plugin is not installed, so it is off. security.allow_lazy_installs is off, so Hermes did not fetch it: run `hermes plugins install google`.

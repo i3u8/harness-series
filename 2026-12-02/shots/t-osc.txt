@@ -1,0 +1,18 @@
+# OSC7577_TOKEN=tok-abc123, interactive pi in a pty; reports decoded (argv/cwd are base64 on the wire)
+$ grep -ao $'\e]7577;[^\e]*' logs/pty-osc-170-flags.raw | head -1 | cut -c1-150 | cat -v
+^[]7577;pid=2863537:time=1796173963:argv=cGk=,LS1hZ2VudC1kaXI=,L3dvcmtzcGFjZS9oYXJuZXNzLXNlcmllcy8yMDI2LTEyLTAyL3NiL29zYy0xNzAtZmxhZ3MvYWdlbnQ=,LS1zZXN
+## osc-170-flags
+OSC 7577 [mac ok] argv=["pi", "--agent-dir", "$W/sb/osc-170-flags/agent", "--session", "01a2344f-79d9-76b4-b350-47d7a568d1b1", "--tools", "read,bash", "--no-extensions", "--skill", "./skills/demo", "--system-prompt", "You are terse."]  cwd=$W/proj
+OSC 7577 [mac ok] clear=1
+--- exit hint: pi --agent-dir $W/sb/osc-170-flags/agent --session 01a2344f-79d9-76b4-b350-47d7a568d1b1
+## osc-170-short
+OSC 7577 [mac ok] argv=["pi", "--agent-dir", "$W/sb/osc-170-short/agent", "--session", "01a2344f-de30-7646-ae0d-bc6e80969e93", "-t", "read,bash", "-ne"]  cwd=$W/proj
+OSC 7577 [mac ok] clear=1
+--- exit hint: pi --agent-dir $W/sb/osc-170-short/agent --session 01a2344f-de30-7646-ae0d-bc6e80969e93
+## osc-170-hup
+OSC 7577 [mac ok] argv=["pi", "--agent-dir", "$W/sb/osc-170-hup/agent", "--session", "01a23450-a7c3-7149-b5a8-44a350b938db"]  cwd=$W/proj
+--- exit hint: 
+## osc-170-notoken
+--- exit hint: pi --agent-dir $W/sb/osc-170-notoken/agent --session 01a23450-42d1-77ba-942c-1e18e8fa6bb3
+## osc-161-plain
+--- exit hint: pi --session 01a2344f-1581-70d1-8c68-42f04bd6dd98

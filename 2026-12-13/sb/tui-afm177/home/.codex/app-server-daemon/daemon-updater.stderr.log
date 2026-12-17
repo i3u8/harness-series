@@ -1,0 +1,4 @@
+{"timestampMs":1797124130185,"processPid":804632,"stage":"installer_fetch","outcome":"failed","elapsedMs":26,"failure":{"kind":"other","os_code":null}}
+{"timestampMs":1797124130187,"processPid":804632,"stage":"scheduled_update","outcome":"failed","elapsedMs":29,"failure":{"kind":"other","os_code":null}}
+{"timestampMs":1797127730528,"processPid":804632,"stage":"installer_fetch","outcome":"failed","elapsedMs":107,"failure":{"kind":"other","os_code":null}}
+{"timestampMs":1797127730533,"processPid":804632,"stage":"scheduled_update","outcome":"failed","elapsedMs":146,"failure":{"kind":"other","os_code":null}}

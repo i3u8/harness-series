@@ -1,0 +1,1 @@
+{"name":"oc-ver-pinned","version":"1.0.0","type":"module","exports":{".":"./index.js"},"dependencies":{"@opencode/plugin":"latest"}}

@@ -1,0 +1,12 @@
+2026-12-09 上海核对基线（由派单方提供，时间按 UTC 记）
+Codex CLI   rust-v0.174.0 仍为最新正式版；预发布 rust-v0.176.0-alpha.44 / rust-v0.175.0-alpha.28.1
+OpenCode    v2.4.6  2026-12-08 06:21；另有 Rust 预览 cli-rs-v0.1.0-preview.1 ~ preview.3
+Claude Code v2.1.340 2026-12-08 22:05；v2.1.339 2026-12-07 21:23
+Gemini CLI  v0.73.0 2026-12-08 22:45；v0.72.1 2026-12-07；v0.74.0-preview.0
+Qwen Code   v0.29.7 2026-12-08 16:49；中间 v0.29.5 / v0.29.6
+Goose       v1.62.0 无新版
+Hermes      v1.0.0  2026-12-08 12:23（The Olympus Release）
+pi          v1.8.0  无新版
+Aider       v0.86.0 无新版；Kimi CLI 1.52.0 无新版
+Cursor CLI  2026.12.04-3564be9 无新版
+Amp         0.0.1796760038-gdea0a0 2026-12-08 20:28

@@ -1,0 +1,20 @@
+{
+ "path": "/v1/responses",
+ "time": 1795309811.2628849,
+ "headers": {
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-codex-window-id": "01a200cd-b373-7030-a846-86eb379244fc:5",
+  "x-codex-turn-metadata": "{\"installation_id\":\"eb4fc3c8-122e-4b70-85f6-e90c08a9a695\",\"session_id\":\"01a200cd-b373-7030-a846-86eb379244fc\",\"thread_id\":\"01a200cd-b373-7030-a846-86eb379244fc\",\"agent_name\":\"/root\",\"turn_id\":\"01a200cd-b388-7461-a77d-b67781407925\",\"window_id\":\"01a200cd-b373-7030-a846-86eb379244fc:5\",\"window_number\":5,\"context_window_id\":\"01a200cd-b5dc-7041-87fc-3a128daca06b\",\"request_kind\":\"compaction\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a200cd-b388-7461-a77d-b67781407925\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"workspace-write\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"turn_started_at_unix_ms\":1795309810571,\"analytics_enabled\":true,\"compaction\":{\"trigger\":\"auto\",\"reason\":\"context_limit\",\"implementation\":\"responses\",\"phase\":\"mid_turn\",\"strategy\":\"memento\"}}",
+  "x-openai-internal-codex-responses-lite": "true",
+  "x-client-request-id": "01a200cd-b373-7030-a846-86eb379244fc",
+  "session-id": "01a200cd-b373-7030-a846-86eb379244fc",
+  "thread-id": "01a200cd-b373-7030-a846-86eb379244fc",
+  "accept": "text/event-stream",
+  "content-type": "application/json",
+  "originator": "codex_exec",
+  "user-agent": "codex_exec/0.171.0 (Debian 13.0.0; x86_64) dumb (codex_exec; 0.171.0)",
+  "accept-encoding": "zstd,gzip",
+  "host": "127.0.0.1:18080",
+  "content-length": "63910"
+ }
+}

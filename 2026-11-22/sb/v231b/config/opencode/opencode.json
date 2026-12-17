@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "provider": {
+    "openai": {
+      "options": { "baseURL": "http://127.0.0.1:18080/t/oc231-b/v1", "apiKey": "sk-fake-not-a-real-key" }
+    }
+  },
+  "model": "openai/gpt-6.2-sol",
+  "small_model": "openai/gpt-6.2-sol"
+}

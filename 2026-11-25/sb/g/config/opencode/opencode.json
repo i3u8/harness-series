@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": { "servers": {
+    "silent": { "type": "local", "command": ["/workspace/harness-series/2026-11-25/mcp/logmcp.py"], "environment": {"MCPLOG": "/workspace/harness-series/2026-11-25/mcp/silent.log", "IGNORE_UNKNOWN": "1"} }
+  } }
+}

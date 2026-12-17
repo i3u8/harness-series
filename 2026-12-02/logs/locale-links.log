@@ -1,0 +1,8 @@
+
+> redreamality.github.io@0.0.1 check:locale-links /workspace/redreamality.github.io
+> node scripts/check-locale-links.mjs
+
+pages scanned:          2133
+switch links:           5506 (dead: 0)
+hreflang alternates:    4292 (dead: 0, dead x-default: 0)
+pages with dead links:  0

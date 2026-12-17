@@ -1,0 +1,163 @@
+2026-12-09 09:02:40,044 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to 2e0157dd9307, running steps
+2026-12-09 09:02:40,047 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:02:40,796 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+2026-12-09 09:02:41,578 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-09 09:02:41,586 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-09 09:02:41,595 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-09 09:02:41,836 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-09 09:02:41,846 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-09 09:02:41,856 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-09 09:02:41,862 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-09 09:02:41,881 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-09 09:02:41,891 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-09 09:02:41,897 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-09 09:02:41,908 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-09 09:02:41,908 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-09 09:02:41,913 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-09 09:02:41,929 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-09 09:02:41,933 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-09 09:02:41,936 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-09 09:02:41,941 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-09 09:02:41,945 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-09 09:02:41,947 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-09 09:02:41,950 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-09 09:02:41,954 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-09 09:02:41,956 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-09 09:02:41,959 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-09 09:02:41,961 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-09 09:02:41,963 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-09 09:02:41,965 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-09 09:02:41,967 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-09 09:02:41,970 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-09 09:02:41,971 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-09 09:02:41,991 INFO hermes_cli.gateway_multiplex_mode: Single-profile install: gateway.multiplex_profiles unset, serving the default profile only.
+2026-12-09 09:02:44,142 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/gateway.sock
+2026-12-09 09:02:44,396 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:02:44,424 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/sessions
+2026-12-09 09:02:44,484 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:02:44,485 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:02:44,720 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:02:44,720 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:02:44,726 INFO run_agent: No .env file found. Using system environment variables.
+2026-12-09 09:02:44,779 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:02:44,836 INFO tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:44,837 INFO tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:44,895 INFO tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:44,904 INFO tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:44,911 INFO tools.registry: check_fn check_tts_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:44,921 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom (mock-model)
+2026-12-09 09:02:44,985 INFO tools.deferral: tool_search activated (tier 1): 16 core/visible tools kept, 6 deferred (~5241 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:02:44,998 INFO gateway.run: Model context warmed: mock-model -> 200000 tokens (config)
+2026-12-09 09:02:44,998 INFO gateway.run: Turn machinery warmed in 0.3s (19 tool schema(s) materialized)
+2026-12-09 09:02:45,015 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:02:45,017 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h100-e1/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:02:45,018 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:02:45,355 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:02:45,356 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-12-09 09:02:45,358 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-12-09 09:02:45,359 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:02:45,360 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:02:45,376 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:41136
+2026-12-09 09:02:45,401 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=275572->275192 rss_anon_kib=243104->242724 threads=23 duration_ms=0.1
+2026-12-09 09:02:45,461 INFO tools.deferral: tool_search activated (tier 1): 15 core/visible tools kept, 6 deferred (~5241 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:02:45,462 INFO tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:45,463 INFO tools.registry: check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:45,471 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom (mock-model)
+2026-12-09 09:02:45,478 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:02:45,480 INFO tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:45,481 INFO tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:45,483 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:02:45,485 INFO tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:02:45,766 INFO gateway.run: inbound message: platform=local user=h:fb805979b8 chat=h:70266f9f7b msg_len=48 reply_to_id=None
+2026-12-09 09:02:46,222 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:139781246793408 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:46,291 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.turn_context: conversation turn: session=local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 model=mock-model provider=custom platform=cli history=0 msg='RUN:git push origin main 2>&1; echo PUSH_EXIT=$?'
+2026-12-09 09:02:46,366 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-8 (<lambda>):139781027612352 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:46,615 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.conversation_loop: API call #1: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.3s id=chatcmpl-0041cc64423b
+2026-12-09 09:02:46,635 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-09 09:02:46,654 INFO tools.terminal_tool: Creating new local environment for task session:...
+2026-12-09 09:02:46,684 INFO terminal_backends.environment: Session snapshot created (session=881ff1f7cadf, cwd=/workspace/harness-series/2026-12-09/sb/h100-e1/proj)
+2026-12-09 09:02:46,684 INFO tools.terminal_tool: local environment ready for task session:
+2026-12-09 09:02:46,987 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.tool_executor: tool terminal completed (0.34s, 154 chars)
+2026-12-09 09:02:47,010 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.conversation_loop: API call #2: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4fd8ae9e90bc
+2026-12-09 09:02:47,019 INFO [local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=mock-model api_calls=2/9223372036854775807 budget=2/9223372036854775807 tool_turns=1 last_msg_role=assistant response_len=158 session=local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039
+2026-12-09 09:02:47,038 INFO gateway.run: response ready: platform=local chat=local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 session=agent:main:local:dm:local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 time=1.3s api_calls=2 response=158 chars
+2026-12-09 09:02:47,058 INFO gateway.platforms.base: [Local] Sending response (158 chars) to local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039
+2026-12-09 09:02:47,359 INFO run_agent: Shared OpenAI client retired (cache_evict, tcp_shutdown=0, fd_release=deferred_to_gc) thread=agent-evict-agent:main:local:dm:loca:139780986705600 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:47,359 INFO run_agent: OpenAI client closed (cache_evict, shared=False, tcp_force_closed=0) thread=agent-evict-agent:main:local:dm:loca:139780986705600 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:47,363 INFO cli: CLI cleanup calling memory shutdown for session local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 with 4 message(s)
+2026-12-09 09:02:47,382 INFO cli: CLI cleanup calling memory shutdown for session local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039 with 4 message(s)
+2026-12-09 09:02:47,632 INFO tui_gateway.ws: ws closed peer=127.0.0.1:41136 reason=client_disconnect(code=1005,reason=) messages=8 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-12-09 09:02:49,480 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-09 09:02:49,489 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-09 09:02:49,493 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-09 09:02:49,630 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-09 09:02:49,635 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-09 09:02:49,643 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-09 09:02:49,645 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-09 09:02:49,648 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-09 09:02:49,651 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-09 09:02:49,653 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:57544
+2026-12-09 09:02:49,654 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-09 09:02:49,657 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-09 09:02:49,657 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-09 09:02:49,660 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-09 09:02:49,686 INFO cron.scheduler: Running job 'vcs' (ID: 06b00687df40)
+2026-12-09 09:02:49,686 INFO cron.scheduler: Prompt: [IMPORTANT: You are running as a scheduled cron job. DELIVERY: Your final response will be automatic
+2026-12-09 09:02:49,686 INFO cron.scheduler: Job '06b00687df40': using task-scoped workdir /workspace/harness-series/2026-12-09/sb/h100-e1/proj
+2026-12-09 09:02:49,705 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=asyncio_2:139781237352128 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:49,715 INFO tools.deferral: tool_search activated (tier 1): 15 core/visible tools kept, 5 deferred (~3154 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:02:49,723 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.turn_context: conversation turn: session=local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f model=mock-model provider=custom platform=cron history=0 msg='[IMPORTANT: You are running as a scheduled cron job. DELIVERY: Your final respon...'
+2026-12-09 09:02:49,740 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-09 09:02:49,742 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-09 09:02:49,745 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-09 09:02:49,747 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-09 09:02:49,750 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-09 09:02:49,753 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-09 09:02:49,751 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=ThreadPoolExecutor-2_0:139780986705600 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:49,755 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-09 09:02:49,758 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: API call #1: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-85fabd665b42
+2026-12-09 09:02:49,759 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-09 09:02:49,758 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-09 09:02:49,761 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-09 09:02:49,763 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-09 09:02:49,765 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-09 09:02:49,764 INFO tools.terminal_tool: Creating new local environment for task default...
+2026-12-09 09:02:49,767 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-09 09:02:49,768 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-09 09:02:49,770 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-09 09:02:49,772 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-09 09:02:49,773 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-09 09:02:49,791 INFO terminal_backends.environment: Session snapshot created (session=79db29c3d01d, cwd=/workspace/harness-series/2026-12-09/sb/h100-e1/proj)
+2026-12-09 09:02:49,792 INFO tools.terminal_tool: local environment ready for task default
+2026-12-09 09:02:49,800 WARNING [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.tool_executor: Tool terminal returned error (0.04s): {"output": "", "exit_code": -1, "error": "BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but cron jobs run without a user present to approve it. Do not retry
+2026-12-09 09:02:49,818 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: API call #2: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-907038e7400b
+2026-12-09 09:02:49,835 WARNING [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.tool_executor: Tool terminal returned error (0.01s): {"output": "", "exit_code": -1, "error": "BLOCKED: Command flagged as dangerous (shell command via -c/-lc flag) but cron jobs run without a user present to approve it. Find an alternative approach tha
+2026-12-09 09:02:49,851 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: API call #3: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8ca1da00a33d
+2026-12-09 09:02:49,907 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.tool_executor: tool terminal completed (0.05s, 164 chars)
+2026-12-09 09:02:49,923 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: API call #4: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f667c1e980e5
+2026-12-09 09:02:49,979 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.tool_executor: tool terminal completed (0.05s, 154 chars)
+2026-12-09 09:02:49,995 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: API call #5: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-67040bcf349e
+2026-12-09 09:02:50,002 INFO [local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=mock-model api_calls=5/9223372036854775807 budget=5/9223372036854775807 tool_turns=4 last_msg_role=assistant response_len=1073 session=local-aa9dd1efe6d57b79eb29ac212e0e02b7ac671d48effe78b3e717ab8ccd882b4f
+2026-12-09 09:02:50,007 INFO cron.scheduler: Job 'vcs' completed successfully
+2026-12-09 09:02:50,018 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-09 09:02:50,026 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=cron-cleanup-06b00687df40:139780986705600 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:50,026 INFO run_agent: OpenAI client closed (agent_close, shared=False, tcp_force_closed=0) thread=cron-cleanup-06b00687df40:139780986705600 provider=custom base_url=http://127.0.0.1:18190/t/e1-h100/v1 model=mock-model
+2026-12-09 09:02:50,416 INFO tui_gateway.ws: ws closed peer=127.0.0.1:57544 reason=client_disconnect(code=1000,reason=) messages=5 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-12-09 09:02:51,242 INFO cron.scheduler: 09:02:51 - No jobs due
+2026-12-09 09:02:51,372 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:02:51,372 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.77
+2026-12-09 09:02:51,376 INFO gateway.run: Stopping gateway...
+2026-12-09 09:02:51,378 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.00s
+2026-12-09 09:02:51,380 INFO gateway.run: Shutdown phase: drain done at +0.00s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:02:51,563 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:02:51,564 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.19s
+2026-12-09 09:02:51,568 INFO tools.terminal_tool: Manually cleaned up environment for task: session:agent:main:local:dm:local-0112339ffc98e2695abf235a8d6486a4436aa802906db548df17c9cd8a2eb039
+2026-12-09 09:02:51,570 INFO tools.terminal_tool: Manually cleaned up environment for task: default
+2026-12-09 09:02:51,570 INFO tools.terminal_tool: Cleaned 2 environments
+2026-12-09 09:02:51,571 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.19s
+2026-12-09 09:02:51,573 INFO gateway.run: Shutdown phase: executor quiesced at +0.20s
+2026-12-09 09:02:51,580 INFO gateway.run: Shutdown phase: SessionDB close done at +0.20s
+2026-12-09 09:02:51,581 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:02:51,585 INFO gateway.run: Gateway stopped (total teardown 0.21s)
+2026-12-09 09:02:51,587 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:02:51,688 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

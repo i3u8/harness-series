@@ -1,0 +1,5 @@
+[2m2026-12-13T01:03:51.427740Z[0m [31mERROR[0m [2mcodex_api::endpoint::responses_websocket[0m[2m:[0m failed to connect to Responses WebSocket [3mstage[0m[2m=[0mUnknown
+[2m2026-12-13T01:03:51.440675Z[0m [31mERROR[0m [2mcodex_api::endpoint::responses_websocket[0m[2m:[0m failed to connect to Responses WebSocket [3mstage[0m[2m=[0mUnknown
+[2m2026-12-13T01:04:41.425041Z[0m [31mERROR[0m [2mcodex_api::endpoint::responses_websocket[0m[2m:[0m failed to connect to Responses WebSocket [3mstage[0m[2m=[0mUnknown
+[2m2026-12-13T01:05:41.425809Z[0m [31mERROR[0m [2mrmcp::transport::streamable_http_client[0m[2m:[0m fail to delete session: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:40231/mcp) [3msession_id[0m[2m=[0m"0b552eca-ea37-4993-8505-0b8e25e0543a"
+[2m2026-12-13T01:05:52.125425Z[0m [31mERROR[0m [2mrmcp::transport::streamable_http_client[0m[2m:[0m fail to delete session: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:40231/mcp) [3msession_id[0m[2m=[0m"7001463d-fd8e-400a-b5cd-a3293c604da5"

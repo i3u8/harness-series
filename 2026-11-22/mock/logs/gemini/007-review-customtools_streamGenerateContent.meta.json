@@ -1,0 +1,16 @@
+{
+ "path": "/v1beta/models/gemini-3.1-pro-preview-customtools:streamGenerateContent?alt=sse",
+ "time": 1795310268.6985233,
+ "headers": {
+  "host": "127.0.0.1:18080",
+  "connection": "keep-alive",
+  "User-Agent": "GeminiCLI-tui/0.70.0/gemini-3.1-pro-preview (linux; x64; terminal)",
+  "x-goog-api-client": "google-genai-sdk/1.30.0 gl-node/v26.9.0",
+  "Content-Type": "application/json",
+  "accept": "*/*",
+  "accept-language": "*",
+  "sec-fetch-mode": "cors",
+  "accept-encoding": "gzip, deflate",
+  "content-length": "48098"
+ }
+}

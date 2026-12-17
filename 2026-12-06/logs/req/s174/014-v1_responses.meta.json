@@ -1,0 +1,24 @@
+{
+ "path": "/v1/responses",
+ "time": 1796519621.609072,
+ "headers": {
+  "version": "0.174.0",
+  "x-codex-exclude-stream-fields": "delta.sequence_number,reasoning.added.encrypted_content",
+  "x-codex-exclude": "tools,usage.attribution",
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-codex-window-id": "01a248e9-d11f-72b0-befe-994b756e8b61:0",
+  "x-codex-turn-metadata": "{\"installation_id\":\"6699d3db-559c-4ff2-b62f-762a81cd6077\",\"session_id\":\"01a248e9-d11f-72b0-befe-994b756e8b61\",\"thread_id\":\"01a248e9-d11f-72b0-befe-994b756e8b61\",\"agent_name\":\"/root\",\"turn_id\":\"01a248e9-da74-79e2-9070-b51c88c5a09b\",\"window_id\":\"01a248e9-d11f-72b0-befe-994b756e8b61:0\",\"window_number\":0,\"context_window_id\":\"01a248e9-d11f-72b0-befe-9970490fcf29\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a248e9-da74-79e2-9070-b51c88c5a09b\",\"thread_source\":\"user\",\"turn_trigger\":\"user\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"workspace-write\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"/workspace/harness-series/2026-12-06/proj\":{\"has_changes\":true}},\"turn_started_at_unix_ms\":1796519615094,\"analytics_enabled\":false,\"model\":\"gpt-6-sol\",\"reasoning_effort\":\"medium\",\"workspace_kind\":\"projectless\"}",
+  "x-openai-internal-codex-responses-lite": "true",
+  "x-client-request-id": "01a248e9-d11f-72b0-befe-994b756e8b61",
+  "session-id": "01a248e9-d11f-72b0-befe-994b756e8b61",
+  "thread-id": "01a248e9-d11f-72b0-befe-994b756e8b61",
+  "accept": "text/event-stream",
+  "content-type": "application/json",
+  "authorization": "<redacted>",
+  "originator": "codex-tui",
+  "user-agent": "codex-tui/0.174.0 (Debian 13.0.0; x86_64) xterm-256color (codex-tui; 0.174.0)",
+  "accept-encoding": "zstd,gzip",
+  "host": "127.0.0.1:18090",
+  "content-length": "68823"
+ }
+}

@@ -1,0 +1,32 @@
+ [38;5;5m- [39mFixed Amazon Bedrock requests hanging behind [38;5;5mHTTPS_PROXY[39m with AWS SSO profiles ([38;5;4m#12353[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12353)[0m)
+ [38;5;5m- [39mFixed HTTP 400 after tool calls without text on Cloudflare Workers AI's GPT-OSS 120B and 20B, Granite 4.0
+   H Micro, and Llama 3.3 70B Instruct FP8 Fast ([38;5;4m#12194[2m[39m (https://github.com/earendil-works/pi/issues/12194)[0m)
+ [38;5;5m- [39mFixed HTTP 400 for non-strict Anthropic tools with Draft 7 tuples ([38;5;4m#12212[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12212)[0m)
+ [38;5;5m- [39mFixed OpenAI Decisions usage dropping cache read and write tokens ([38;5;4m#12264[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12264)[0m)
+ [38;5;5m- [39mFixed extension providers with [38;5;5mfetchModels[39m making model lookups quadratic in catalog size, which blocked
+   pi for about a second with ~10k models ([38;5;4m#12311[2m[39m (https://github.com/earendil-works/pi/issues/12311)[0m)
+ [38;5;5m- [39mFixed the model list still offering models their providers shut down: [38;5;5mgpt-5-chat-latest[39m on [38;5;5mopenai[39m and
+   [38;5;5mazure[39m, Groq's [38;5;5mllama-3.1-8b-instant[39m, [38;5;5mllama-3.3-70b-versatile[39m and [38;5;5mqwen/qwen3.6-27b[39m, and the undocumented
+   [38;5;5mmistral-medium-3.5[39m ([38;5;4m#12202[2m[39m (https://github.com/earendil-works/pi/issues/12202)[0m)
+ [38;5;5m- [39mFixed Markdown after an unclosed [38;5;5m$[39m before a number, such as [38;5;5m+$50[39m, rendering as raw text for the rest of
+   the paragraph ([38;5;4m#12389[2m[39m (https://github.com/earendil-works/pi/issues/12389)[0m by [38;5;4m@wuhaoyujerry[2m[39m
+[0m   [2m(https://github.com/wuhaoyujerry)[0m)
+ [38;5;5m- [39mFixed rendering a bare URL that runs into a multi-megabyte line exhausting the heap in terminals with OSC
+   8 hyperlinks ([38;5;4m#12416[2m[39m (https://github.com/earendil-works/pi/issues/12416)[0m)
+ [38;5;5m- [39mFixed MCP requests to servers that echo request IDs as strings timing out, and large MCP Streamable HTTP
+   events blocking pi for seconds ([38;5;4m#12205[2m[39m (https://github.com/earendil-works/pi/issues/12205)[0m, [38;5;4m#12224[2m[39m
+[0m   [2m(https://github.com/earendil-works/pi/issues/12224)[0m)
+
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[39m [38;5;3mWarning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys on` to
+[39m [38;5;3m~/.tmux.conf and restart tmux.[39m
+
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[7m[39m [0m
+[38;5;4m──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[2m[39m/workspace/harness-series/2026-12-02/proj[0m
+[2m0.0%/128k (auto)                                                                (mock) claude-mock-plain • low

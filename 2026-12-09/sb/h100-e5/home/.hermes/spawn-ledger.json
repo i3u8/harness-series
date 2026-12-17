@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 1539399,
+    "create_time": 1796778812.91,
+    "purpose": "mcp-helper",
+    "install": "3f970629ca85",
+    "spawner_pid": 1538393,
+    "spawner_create": 1796778790.07,
+    "registered_at": 1796778813.63623,
+    "argv": "/workspace/harness-series/2026-12-09/tools/h100/venv/bin/python /workspace/harness-series/2026-12-09/mock/mcp_server.py",
+    "host": "",
+    "port": null,
+    "profile": "",
+    "hermes_home": "",
+    "isolated": false,
+    "boot_start": 70348.91,
+    "spawner_boot": 70326.07,
+    "boot_id": "2f167d81-e641-44c4-97e3-568510ec429f"
+  }
+]

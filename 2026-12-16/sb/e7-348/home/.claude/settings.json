@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_LOG=/workspace/harness-series/2026-12-16/sb/e7-348/hook.jsonl /workspace/harness-series/2026-12-16/hooks/dump.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
+}

@@ -1,0 +1,97 @@
+{
+  "numStartups": 1,
+  "customApiKeyResponses": {
+    "approved": [
+      "-for-local-mock-0000"
+    ],
+    "rejected": []
+  },
+  "tipsHistory": {
+    "new-user-warmup": 1
+  },
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "2.1.347",
+  "projects": {
+    "/workspace/harness-series/2026-12-16/sb/t-mcpt-347-0/proj": {
+      "hasTrustDialogAccepted": true,
+      "allowedTools": [],
+      "lastGracefulShutdown": false,
+      "lastVersionBase": "2.1.347"
+    }
+  },
+  "firstStartTime": "2026-12-16T01:10:59.449Z",
+  "firstStartVersion": "2.1.347",
+  "machineID": "368598ce3975d9753ecf66d2f476e4e71abfac858386d5d4baf49a75bac36ea4",
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "5bb51915bfe6ac142f6638c65a9fe13bf3e54419f79c5ae859c6931de185714f",
+  "pluginUsage": {
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-tips@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-diff@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-promos@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-title-mark@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-terminal-progress@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-example-prompts@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-verbs@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1797383459539,
+      "lastUsedNumStartups": 1
+    }
+  },
+  "lastClawdEntranceVersion": "2.1.347",
+  "lastReleaseNotesSeen": "2.1.347",
+  "hasSeenAutoDefaultNotice": true,
+  "autoDefaultNoticeOnAccount": false,
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": false,
+  "officialMarketplaceAutoInstallFailReason": "unknown",
+  "officialMarketplaceAutoInstallRetryCount": 1,
+  "officialMarketplaceAutoInstallLastAttemptTime": 1797383459712,
+  "officialMarketplaceAutoInstallNextRetryTime": 1797390659712,
+  "lowerAutoWindowAskedOf": [
+    "5bb51915bfe6ac142f6638c65a9fe13bf3e54419f79c5ae859c6931de185714f"
+  ],
+  "tipLifetimeShownCounts": {
+    "new-user-warmup": 1
+  }
+}

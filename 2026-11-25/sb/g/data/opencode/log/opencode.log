@@ -1,0 +1,116 @@
+timestamp=2026-11-25T07:15:04.697Z level=INFO run=a0299dcf message="cli starting" version=2.4.1 channel=latest local=false args="[\"serve\",\"--hostname\",\"127.0.0.1\",\"--port\",\"4704\",\"--print-logs\"]" role=cli
+timestamp=2026-11-25T07:15:04.831Z level=INFO run=a0299dcf message="database schema bootstrap started" migrations=64 role=server
+timestamp=2026-11-25T07:15:04.873Z level=INFO run=a0299dcf message="database schema bootstrap completed" migrations=64 durationMs=42 role=server
+timestamp=2026-11-25T07:15:11.682Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory ignores=6 http.span=37 role=server
+timestamp=2026-11-25T07:15:11.685Z level=INFO run=a0299dcf message="watcher subscribe" path=/etc type=entries ignores=0 http.span=40 role=server
+timestamp=2026-11-25T07:15:11.685Z level=INFO run=a0299dcf message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=40 role=server
+timestamp=2026-11-25T07:15:11.686Z level=INFO run=a0299dcf message="watcher subscribe" path=/ type=entries ignores=0 http.span=41 role=server
+timestamp=2026-11-25T07:15:11.686Z level=INFO run=a0299dcf message="watcher started" path=/ type=entries backend=node ignores=0 http.span=41 role=server
+timestamp=2026-11-25T07:15:11.686Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace type=entries ignores=0 http.span=41 role=server
+timestamp=2026-11-25T07:15:11.686Z level=INFO run=a0299dcf message="watcher started" path=/workspace type=entries backend=node ignores=0 http.span=41 role=server
+timestamp=2026-11-25T07:15:11.686Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series type=entries ignores=0 http.span=41 role=server
+timestamp=2026-11-25T07:15:11.687Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series type=entries backend=node ignores=0 http.span=42 role=server
+timestamp=2026-11-25T07:15:11.687Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25 type=entries ignores=0 http.span=42 role=server
+timestamp=2026-11-25T07:15:11.687Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25 type=entries backend=node ignores=0 http.span=42 role=server
+timestamp=2026-11-25T07:15:11.687Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3 type=entries ignores=0 http.span=42 role=server
+timestamp=2026-11-25T07:15:11.687Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/proj3 type=entries backend=node ignores=0 http.span=42 role=server
+timestamp=2026-11-25T07:15:11.688Z level=INFO run=a0299dcf message="watcher subscribe" path=/home/box type=entries ignores=0 http.span=43 role=server
+timestamp=2026-11-25T07:15:11.688Z level=INFO run=a0299dcf message="watcher started" path=/home/box type=entries backend=node ignores=0 http.span=43 role=server
+timestamp=2026-11-25T07:15:11.695Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory backend=inotify ignores=6 http.span=50 role=server
+timestamp=2026-11-25T07:15:11.712Z level=INFO run=a0299dcf message="location services booted" directory=/workspace/harness-series/2026-11-25/proj3 workspaceID=undefined durationMs=65 http.span=67 role=server
+timestamp=2026-11-25T07:15:12.187Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher subscribe" path=/home/box/.claude/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher started" path=/home/box/.claude/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:15:12.188Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.216Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/.agents/skills type=directory ignores=8
+timestamp=2026-11-25T07:15:12.217Z level=INFO run=a0299dcf message="watcher started" path=/workspace/.agents/skills type=directory backend=inotify ignores=8 role=server
+timestamp=2026-11-25T07:15:12.219Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file ignores=0
+timestamp=2026-11-25T07:15:12.220Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.220Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file ignores=0
+timestamp=2026-11-25T07:15:12.220Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:15:12.237Z level=INFO run=a0299dcf message=event event.id=evt_2118ef8ed001LOLRFA4DaQcgA2 event.created=1795590912237 event.type=provider.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=592 role=server
+timestamp=2026-11-25T07:15:12.245Z level=INFO run=a0299dcf message=event event.id=evt_2118ef8f5001s4Lt4QFfIsoUtZ event.created=1795590912245 event.type=model.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=600 role=server
+timestamp=2026-11-25T07:15:12.276Z level=INFO run=a0299dcf message=event event.id=evt_2118ef914001mUh3r3W3mcttWW event.created=1795590912276 event.type=agent.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=631 role=server
+timestamp=2026-11-25T07:15:12.276Z level=INFO run=a0299dcf message=event event.id=evt_2118ef914002I7KBcGtj371Pn7 event.created=1795590912276 event.type=command.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=631 role=server
+timestamp=2026-11-25T07:15:12.336Z level=INFO run=a0299dcf message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file ignores=0 http.span=691 role=server
+timestamp=2026-11-25T07:15:12.337Z level=INFO run=a0299dcf message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file backend=node ignores=0 http.span=692 role=server
+timestamp=2026-11-25T07:15:12.353Z level=INFO run=a0299dcf message="mcp connected" server=flatlegacy tools=1 http.span=708 role=server server=flatlegacy directory=/workspace/harness-series/2026-11-25/proj3 connectionID=a1b5c81a-be66-46b7-9372-afd47e1088eb
+timestamp=2026-11-25T07:15:12.953Z level=INFO run=a0299dcf message=event event.id=evt_2118efbb9001oKBb0r4y8mSAwC event.created=1795590912953 event.type=provider.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={}
+timestamp=2026-11-25T07:15:12.960Z level=INFO run=a0299dcf message=event event.id=evt_2118efbc0001UTHT94pEsh81j3 event.created=1795590912960 event.type=model.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=1315 role=server
+timestamp=2026-11-25T07:15:15.753Z level=INFO run=a0299dcf message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-11-25T07:15:15.753Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file http.span=4108 role=server
+timestamp=2026-11-25T07:15:15.773Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file role=server
+timestamp=2026-11-25T07:15:15.774Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file role=server
+timestamp=2026-11-25T07:15:15.774Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/.agents/skills type=directory role=server
+timestamp=2026-11-25T07:15:15.777Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file role=server
+timestamp=2026-11-25T07:15:15.777Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file role=server
+timestamp=2026-11-25T07:15:15.777Z level=INFO run=a0299dcf message="watcher stopped" path=/home/box/.claude/CLAUDE.md type=file role=server
+timestamp=2026-11-25T07:15:15.778Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/etc type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/ type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25 type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3 type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/home/box type=entries http.span=4151 role=server
+timestamp=2026-11-25T07:15:15.796Z level=INFO run=a0299dcf message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory http.span=4151 role=server
+timestamp=2026-11-25T07:24:24.257Z level=INFO run=38fb85d5 message="cli starting" version=2.4.1 channel=latest local=false args="[\"serve\",\"--hostname\",\"127.0.0.1\",\"--port\",\"4704\",\"--print-logs\",\"--log-level\",\"info\"]" role=cli
+timestamp=2026-11-25T07:24:31.224Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory ignores=6 http.span=40 role=server
+timestamp=2026-11-25T07:24:31.228Z level=INFO run=38fb85d5 message="watcher subscribe" path=/etc type=entries ignores=0 http.span=44 role=server
+timestamp=2026-11-25T07:24:31.229Z level=INFO run=38fb85d5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=45 role=server
+timestamp=2026-11-25T07:24:31.229Z level=INFO run=38fb85d5 message="watcher subscribe" path=/ type=entries ignores=0 http.span=45 role=server
+timestamp=2026-11-25T07:24:31.230Z level=INFO run=38fb85d5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:24:31.230Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace type=entries ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:24:31.230Z level=INFO run=38fb85d5 message="watcher started" path=/workspace type=entries backend=node ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:24:31.230Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series type=entries ignores=0 http.span=46 role=server
+timestamp=2026-11-25T07:24:31.231Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:24:31.231Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25 type=entries ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:24:31.231Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25 type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:24:31.231Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3 type=entries ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:24:31.231Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/proj3 type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-11-25T07:24:31.232Z level=INFO run=38fb85d5 message="watcher subscribe" path=/home/box type=entries ignores=0 http.span=48 role=server
+timestamp=2026-11-25T07:24:31.232Z level=INFO run=38fb85d5 message="watcher started" path=/home/box type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-11-25T07:24:31.238Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory backend=inotify ignores=6 http.span=54 role=server
+timestamp=2026-11-25T07:24:31.261Z level=INFO run=38fb85d5 message="location services booted" directory=/workspace/harness-series/2026-11-25/proj3 workspaceID=undefined durationMs=75 http.span=77 role=server
+timestamp=2026-11-25T07:24:31.863Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher subscribe" path=/home/box/.claude/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher started" path=/home/box/.claude/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file ignores=0
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file ignores=0
+timestamp=2026-11-25T07:24:31.864Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.879Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/.agents/skills type=directory ignores=8
+timestamp=2026-11-25T07:24:31.880Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/.agents/skills type=directory backend=inotify ignores=8 role=server
+timestamp=2026-11-25T07:24:31.882Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file ignores=0
+timestamp=2026-11-25T07:24:31.882Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.883Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file ignores=0
+timestamp=2026-11-25T07:24:31.883Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-11-25T07:24:31.899Z level=INFO run=38fb85d5 message=event event.id=evt_21197831b001krI3GNEavjsbL2 event.created=1795591471899 event.type=provider.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=715 role=server
+timestamp=2026-11-25T07:24:31.909Z level=INFO run=38fb85d5 message=event event.id=evt_211978325001iAxW1k07axchNS event.created=1795591471909 event.type=model.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=725 role=server
+timestamp=2026-11-25T07:24:31.939Z level=INFO run=38fb85d5 message=event event.id=evt_2119783430027f0B4KrPScuDcG event.created=1795591471939 event.type=agent.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=755 role=server
+timestamp=2026-11-25T07:24:31.940Z level=INFO run=38fb85d5 message=event event.id=evt_211978344001aJc32hsjUFydor event.created=1795591471940 event.type=command.updated event.location.directory=/workspace/harness-series/2026-11-25/proj3 event.location.workspaceID=undefined event.data={} http.span=756 role=server
+timestamp=2026-11-25T07:24:31.992Z level=INFO run=38fb85d5 message="watcher subscribe" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file ignores=0 http.span=808 role=server
+timestamp=2026-11-25T07:24:31.993Z level=INFO run=38fb85d5 message="watcher started" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file backend=node ignores=0 http.span=809 role=server
+timestamp=2026-11-25T07:24:36.945Z level=INFO run=38fb85d5 message="mcp connected" server=silent tools=1 http.span=5761 role=server server=silent directory=/workspace/harness-series/2026-11-25/proj3 connectionID=f6ba4f44-df22-4f88-aa39-f68fc84f207f
+timestamp=2026-11-25T07:25:16.171Z level=INFO run=38fb85d5 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-11-25T07:25:16.172Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/.git/HEAD type=file http.span=44988 role=server
+timestamp=2026-11-25T07:25:16.205Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skill type=file role=server
+timestamp=2026-11-25T07:25:16.205Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/skills type=file role=server
+timestamp=2026-11-25T07:25:16.206Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/.agents/skills type=directory role=server
+timestamp=2026-11-25T07:25:16.210Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/CLAUDE.md type=file role=server
+timestamp=2026-11-25T07:25:16.210Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3/AGENTS.md type=file role=server
+timestamp=2026-11-25T07:25:16.210Z level=INFO run=38fb85d5 message="watcher stopped" path=/home/box/.claude/CLAUDE.md type=file role=server
+timestamp=2026-11-25T07:25:16.211Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode/AGENTS.md type=file role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/etc type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/ type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25 type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/proj3 type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.235Z level=INFO run=38fb85d5 message="watcher stopped" path=/home/box type=entries http.span=45051 role=server
+timestamp=2026-11-25T07:25:16.236Z level=INFO run=38fb85d5 message="watcher stopped" path=/workspace/harness-series/2026-11-25/sb/g/config/opencode type=directory http.span=45052 role=server

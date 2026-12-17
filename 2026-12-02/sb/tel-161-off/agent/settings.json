@@ -1,0 +1,7 @@
+{
+  "defaultProvider": "mock",
+  "defaultModel": "claude-mock-plain",
+  "defaultThinkingLevel": "low",
+  "enableInstallTelemetry": false,
+  "lastChangelogVersion": "1.6.1"
+}

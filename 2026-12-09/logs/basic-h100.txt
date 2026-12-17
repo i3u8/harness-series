@@ -1,0 +1,20 @@
+Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+Hermes Agent v1.0.0 (2026.9.24) · stable · local 2e0157dd9307
+Install directory: /workspace/harness-series/2026-12-09/tools/h100
+Install method: git
+Python: 3.14.10
+OpenAI SDK: 2.54.0
+---
+Query: hello
+
+────────────────────────────────────────
+☤ Hermes
+ok
+────────────────────────────────────────
+
+Resume this session with:
+  hermes --resume local-070a19143e2ef01dc5d5950dba016784c41f2ab9048b9bb84866e95c914c2fd5
+
+Session:        local-070a19143e2ef01dc5d5950dba016784c41f2ab9048b9bb84866e95c914c2fd5
+Duration:       12s
+Messages:       2 (1 user, 0 tool calls)

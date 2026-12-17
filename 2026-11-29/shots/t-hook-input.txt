@@ -1,0 +1,27 @@
+$ sed -n 3p logs/guard-a.jsonl | jq "del(.transcript_path,.session_id,.prompt_id)"
+{
+  "cwd": "/workspace/harness-series/2026-11-29/proj",
+  "permission_mode": "auto",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PreSkillShellCommand",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "echo would-run rm -rf /tmp/nothing-here"
+  },
+  "tool_use_id": "451f05be-088f-434d-a8e8-1364a41ab70a:inner:preamble-2",
+  "command_name": "stamp",
+  "command_source": "projectSettings",
+  "invoked_by": "user"
+}
+
+$ # what the model receives after /stamp (user message text)
+# 2.1.332 + PreSkillShellCommand hook (exit 2 on "rm -rf")
+- kernel: Linux
+- marker: SAFE-MARKER-42
+- risky: [not run: blocked by hook: rm -rf is not allowed in skill-injected shell]
+# 2.1.330, same settings file (event ignored)
+- kernel: Linux
+- marker: SAFE-MARKER-42
+- risky: would-run rm -rf /tmp/nothing-here

@@ -1,0 +1,26 @@
+$ python3 analyze2.py mock/logs/oc232-native-dynN 'OpenCode 2.3.2, compaction type native (auto, context 20000)' | head -9
+# OpenCode 2.3.2, compaction type native (auto, context 20000)
+system prompt: 11325 chars sha 23066f4217 | tools: 14976 chars sha d22969459c
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 input[0] developer  tools                     23066f4217      2  user                  
+004 input[0] developer  tools                     23066f4217      4  function_call_output  append-only  LCP 26710/26710
+006 input[0] developer  tools                     23066f4217      6  user                  append-only  LCP 27064/27064
+007 input[0] developer  tools                     23066f4217      9  compaction_trigger    append-only  LCP 27327/27327
+008 input[0] developer  tools                     23066f4217      4  compaction            diverges at input[2]  LCP 26719/27710
+009 input[0] developer  tools                     23066f4217      6  function_call_output  append-only  LCP 26899/26899
+$ jq -c '[.input[] | .type + ":" + (.role // "")]' mock/logs/oc232-native-dynN/007-v1_responses.json
+["message:developer","message:user","function_call:","function_call_output:","message:assistant","message:user","function_call:","function_call_output:","compaction_trigger:"]
+$ jq -c '[.input[] | .type + ":" + (.role // "")]' mock/logs/oc232-native-dynN/008-v1_responses.json
+["message:developer","message:user","message:user","compaction:"]
+$ python3 analyze2.py mock/logs/oc232-summary-dyn 'OpenCode 2.3.2, compaction type summary' | head -6
+# OpenCode 2.3.2, compaction type summary
+system prompt: 11325 chars sha 23066f4217 | tools: 14976 chars sha d22969459c
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+003 input[0] developer  tools                     23066f4217      2  user                  
+004 input[0] developer  tools                     23066f4217      4  function_call_output  append-only  LCP 26710/26710
+005 input[0] developer  tools                     23066f4217      5  user                  append-only  LCP 27064/27064
+$ jq -r '.input[-1].content[0].text' mock/logs/oc232-summary-dyn/005-v1_responses.json | head -1
+You MUST summarize the conversation above into a structured summary that will be given to another agent to resume the work.
+$ jq -c '[.input[] | .type + ":" + (.role // "")], (.input[1].content[0].text|.[0:60])' mock/logs/oc232-summary-dyn/009-v1_responses.json
+["message:developer","message:user"]
+"<conversation-checkpoint>\nThe following is a summary and ser"

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "opencode": {
+      "models": {
+        "mimo-v2.6-flash-free": { "limit": { "context": 48000 } }
+      }
+    }
+  }
+}

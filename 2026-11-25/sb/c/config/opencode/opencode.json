@@ -1,0 +1,4 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["oc-ver-probe@^1.0.0", "oc-ver-pinned@1.0.0"]
+}

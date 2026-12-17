@@ -1,0 +1,1 @@
+{"name":"oc-ver-probe","version":"2.0.0","type":"module","exports":{".":"./index.js"},"dependencies":{"@opencode/plugin":"latest"}}

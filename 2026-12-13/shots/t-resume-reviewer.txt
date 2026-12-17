@@ -1,0 +1,23 @@
+# thread created by 0.176.0-alpha.22 (built-in openai provider, no reviewer set), then resumed by 0.177.4
+$ codex exec "say hi"            # 0.176.0-alpha.22
+approval: on-request
+$ codex exec resume --last "RUN:touch $W/outside/e3d.txt ESC"    # 0.177.4
+approval: on-request
+  Rejected: Automatic approval review failed: guardian assessment was not valid JSON
+   req 009 user auto_review_enabled= True
+   req 018 user auto_review_enabled= True
+   req 021 guardian_review auto_review_enabled= False
+   req 022 guardian_review auto_review_enabled= False
+   req 023 guardian_review auto_review_enabled= False
+   req 024 guardian_review auto_review_enabled= False
+   req 025 user auto_review_enabled= True
+$ codex exec resume --last -c 'approvals_reviewer="user"' "RUN:touch $W/outside/e3e.txt ESC"
+approval: on-request
+  Rejected: approval request failed
+$ codex exec resume --last "RUN:touch $W/outside/e3f.txt ESC"   # no override this time
+approval: on-request
+  Rejected: approval request failed
+   req 033 user auto_review_enabled= False
+   req 034 user auto_review_enabled= False
+   req 042 user auto_review_enabled= False
+   req 043 user auto_review_enabled= False

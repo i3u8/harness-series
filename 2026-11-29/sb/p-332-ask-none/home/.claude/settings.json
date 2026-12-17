@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "W=/workspace/harness-series/2026-11-29 MODE=ask /workspace/harness-series/2026-11-29/hooks/modes.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
+}

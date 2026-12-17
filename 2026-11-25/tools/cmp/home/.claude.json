@@ -1,0 +1,20 @@
+{
+  "firstStartTime": "2026-11-25T06:57:01.754Z",
+  "firstStartVersion": "2.1.331",
+  "machineID": "e98784c5c9506f4cba7917a061998b8e4ab4d6f5a61604be02a9d6c004a8dc26",
+  "opusProMigrationComplete": true,
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "f1f5e5f3c186baffd2517796f7af9e834958bf9382cf0555330d1f7eafaf0b8a",
+  "mcpServers": {
+    "logm": {
+      "type": "stdio",
+      "command": "/workspace/harness-series/2026-11-25/mcp/logmcp.py",
+      "args": [],
+      "env": {
+        "MCPLOG": "/workspace/harness-series/2026-11-25/mcp/cc.log"
+      }
+    }
+  }
+}

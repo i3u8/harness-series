@@ -1,0 +1,8 @@
+
+# more 2.1.348 cases (managed hook):
+## exit 1 + stderr "policy server unreachable"  -> no warning (exit 1 is a non-blocking error by design)
+## stdout '{"decision":' (cut off)               -> no warning (debug: "starts with { but is not a JSON object, treating as plain text")
+## stdout '{"continue": "maybe", "decision": 42}'-> Warning: Your organization's UserPromptSubmit hook (command hook) failed, ...
+## hookEventName "PreToolUse" in its output     -> Warning (debug: "Hook returned incorrect event name")
+## same timeout hook in ~/.claude/settings.json -> no warning (only managed hooks are reported)
+## 2.1.346, schema-invalid managed hook          -> no warning

@@ -1,0 +1,15 @@
+model:
+  provider: custom
+  base_url: http://127.0.0.1:18190/t/e5-h100/v1
+  default: mock-model
+  api_key: MOCK_KEY
+  context_length: 200000
+security:
+  allow_lazy_installs: false
+_config_version: 57
+mcp_servers:
+  demo:
+    command: /workspace/harness-series/2026-12-09/tools/h100/venv/bin/python
+    args:
+      - /workspace/harness-series/2026-12-09/mock/mcp_server.py
+    enabled: false

@@ -1,0 +1,15 @@
+$ # JSON-RPC requests Claude Code 2.1.332 sent to the stdio server "relkit" (declares io.modelcontextprotocol/skills)
+$ grep -o "\"method\": \"[^\"]*\"" sb/a/home/mcp.log | sort | uniq -c
+      1 "method": "prompts/get"
+      1 "method": "prompts/list"
+      1 "method": "resources/list"
+      1 "method": "server/discover"
+      1 "method": "tools/list"
+$ grep -c "skills/list\|skills/get\|resources/read" sb/a/home/mcp.log
+0
+$ # server/discover reply the client accepted
+{"tools":{},"prompts":{},"resources":{},"extensions":{"io.modelcontextprotocol/skills":{}}}
+$ # /relkit:release-notes (an MCP prompt) as it reaches the model
+<command-message>mcp__relkit__release-notes</command-message>
+<command-name>/mcp__relkit__release-notes</command-name>
+Draft release notes. Shell: !`date +%F`

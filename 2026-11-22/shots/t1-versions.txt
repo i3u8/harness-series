@@ -1,0 +1,20 @@
+$ cd tools/oc231 && npm ls @opencode/cli
+oc231@1.0.0 /workspace/harness-series/2026-11-22/tools/oc231
+└── @opencode/cli@2.3.1
+
+$ cd tools/oc232 && npm ls @opencode/cli
+oc232@1.0.0 /workspace/harness-series/2026-11-22/tools/oc232
+└── @opencode/cli@2.3.2
+
+$ tools/oc231/node_modules/.bin/opencode --version; tools/oc232/node_modules/.bin/opencode --version
+opencode v2.3.1
+opencode v2.3.2
+$ cd tools/others && npm ls --depth=0
+others@1.0.0 /workspace/harness-series/2026-11-22/tools/others
+├── @anthropic-ai/claude-code@2.1.330
+├── @google/gemini-cli@0.70.0
+├── @openai/codex@0.171.0
+└── @qwen-code/qwen-code@0.28.3
+
+$ curl -s -XPOST localhost:18080/t/smoke/v1/responses -d '{"model":"gpt-6.2-sol","input":"hi"}' | jq -c '{status, output: [.output[0].content[0].text]}'
+{"status":"completed","output":["OK from mock."]}

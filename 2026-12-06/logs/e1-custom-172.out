@@ -1,0 +1,19 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /workspace/harness-series/2026-12-06/proj
+model: gpt-5.5
+provider: mock
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a248e1-abf1-7830-8ad6-09f42d897b76
+--------
+user
+say hi
+codex
+OK from mock.
+tokens used
+1,212
+OK from mock.

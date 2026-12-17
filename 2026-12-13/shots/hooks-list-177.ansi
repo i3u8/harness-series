@@ -1,0 +1,34 @@
+
+  [38;5;75m>_ [1m[39mOpenAI Codex[0;2m (v0.177.4)[0m
+     [2m/workspace/harness-series/2026-12-13/proj[0m
+
+
+
+
+
+
+
+
+
+
+
+
+
+  [1mHooks[0m
+  [2mLifecycle hooks from config and enabled plugins.[0m
+
+  [38;5;3m⚠ 1 hook needs review before it can run.[39m
+
+  Event                 Installed   Active      Review      Description
+
+[1;7m› PreToolUse            1           0           1           Before a tool executes
+[0m  PermissionRequest     [2m0           0           0           When permission is requested[0m
+  PostToolUse           [2m0           0           0           After a tool executes[0m
+  PreCompact            [2m0           0           0           Before context compaction[0m
+  PostCompact           [2m0           0           0           After context compaction[0m
+  SessionStart          [2m0           0           0           When a new session starts[0m
+  SessionEnd            [2m0           0           0           Right before a session ends[0m
+  UserPromptSubmit      [2m0           0           0           When the user submits a prompt[0m
+[38;5;75m↓[39m
+
+  [1mt[0;2m trust all · [0;1menter[0;2m review · [0;1mesc[0;2m close

@@ -1,0 +1,32 @@
+######## h0236
+☤ Hermes
+Google AI Studio rejected your API key, so the model can't be reached. Update it in Settings → Providers, or run hermes setup in a terminal.
+
+Provider said: Gemini streaming request failed: 403 Forbidden
+────────────────────────────────────────
+
+Resume this session with:
+  hermes --resume local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f
+
+Session:        local-9103359f84ad390a454d7329eab655164ea0cca2429b59abc0504a644d66598f
+Duration:       6s
+Messages:       2 (1 user, 0 tool calls)
+exit=1
+== outbound CONNECTs during run:
+{"t": 1796778376.865724, "req": "CONNECT models.dev:443 HTTP/1.1"}
+{"t": 1796778377.0155566, "req": "CONNECT api.github.com:443 HTTP/1.1"}
+{"t": 1796778380.8963678, "req": "CONNECT models.dev:443 HTTP/1.1"}
+{"t": 1796778382.0879898, "req": "CONNECT generativelanguage.googleapis.com:443 HTTP/1.1"}
+######## h100
+Query: hello
+⚠ Google (Gemini & Google AI Ultra) is set up in this profile, but its 'google' plugin is not installed, so it is off. security.allow_lazy_installs is off, so Hermes did not fetch it: run `hermes plugins install google`.
+Unknown provider 'gemini'.
+
+Google (Gemini & Google AI Ultra) moved out of core into the 'google' plugin: 
+install it with `hermes plugins install google`.
+
+Goodbye! ☤
+exit=1
+== outbound CONNECTs during run:
+{"t": 1796778386.4841697, "req": "CONNECT api.github.com:443 HTTP/1.1"}
+{"t": 1796778386.7684371, "req": "CONNECT hermes-agent.nousresearch.com:443 HTTP/1.1"}

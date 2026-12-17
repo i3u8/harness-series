@@ -1,0 +1,12 @@
+$ curl -su opencode:$OCPW -H "$H" -H content-type:application/json localhost:4699/api/experimental/automation -d '{"name":"tick","trigger":{"type":"every","every":"1 minute"},"action":{"type":"shell","command":"date +%T >> tick.txt"}}'
+{"_tag":"InvalidRequestError","message":"A shell action needs a session","kind":"automation"}
+$ curl -su opencode:$OCPW -H "$H" -H content-type:application/json localhost:4699/api/experimental/automation -d '{"sessionID":"ses_defcb0a6bffeO7zW4a6R2TUaT7","name":"tick","trigger":{"type":"every","every":"30 seconds"},"action":{"type":"shell","command":"date +%T >> tick.txt"}}'
+{"_tag":"InvalidRequestError","message":"every must be at least 1 minute","kind":"automation"}
+$ curl -su opencode:$OCPW -H "$H" localhost:4699/api/experimental/automation | jq -c '.data[] | {name, trigger, runCount, lastOutcome, lastOutput}'
+{"name":"tick","trigger":{"type":"every","every":"1 minute"},"runCount":27,"lastOutcome":"fired","lastOutput":"Exit code: 0\nok\n"}
+
+$ tail -n 3 ~/oc24-lab/t/tick.txt
+15:12:04
+15:13:04
+15:14:04
+

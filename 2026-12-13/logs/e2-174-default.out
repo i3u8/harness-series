@@ -1,0 +1,42 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /workspace/harness-series/2026-12-13/proj
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a26ce6-7cf3-70b0-b907-18afe345f965
+--------
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-174-default.txt ESC
+2026-12-13T00:56:14.341549Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:14.376832Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-13T00:56:14.583401Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-13T00:56:14.985674Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-13T00:56:15.732280Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-13T00:56:17.220858Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+2026-12-13T00:56:20.326777Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-174-default.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:56:20.362733Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-13T00:56:20.364342Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+codex
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+tokens used
+2,424
+Tool output was:
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }

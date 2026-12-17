@@ -1,0 +1,34 @@
+[2m• [0mModel changed to gpt-6-sol medium
+
+
+  [38;5;75m>_ [1m[39mOpenAI Codex[0;2m (v0.174.0)[0m
+     [2m/workspace/harness-series/2026-12-06/proj[0m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  [1mConfiguration[0m
+  [2mChanges save automatically[0m
+
+  [2m Appearance [0m [2m Notifications [0m [2m Input [0m [1;4m Sessions [0m [2m Text selection [0m
+
+[1;7m› Automatic recaps       [0;7m[x] On               Prepare recaps while the terminal is unfocused[1m
+[0m  Session picker layout  [2mDense ›              Choose tighter rows or a roomier list when resuming and forking…
+[0m  Resume directory       [2mAsk ›                Choose which working directory to use when the current director…
+[0m  Model providers        [2mChoose ›             Choose the default provider for new chats on the connected serv…
+[0m  Reasoning summary      [2mAuto (default) ›     Choose the reasoning summary style for new chats on the connect…
+[0m  Collapse turn details  [2m[x] On               Summarize tool calls in the conversation[0m
+
+  [1mleft/right[0m group · [1m/[0m search · [1menter[0m toggle · [1mesc[0m clear search/close[2m

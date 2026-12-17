@@ -1,0 +1,18 @@
+$ codex exec resume --last -c 'approvals_reviewer="user"' "RUN:touch /workspace/harness-series/2026-12-13/outside/e3e.txt ESC"
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+2026-12-13T01:01:31.718647Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+2026-12-13T01:01:31.720173Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+$ codex exec resume --last "RUN:touch /workspace/harness-series/2026-12-13/outside/e3f.txt ESC"   # no override this time
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+2026-12-13T01:01:38.439736Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+2026-12-13T01:01:38.442152Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+   req 033 user auto_review_enabled= False
+   req 034 user auto_review_enabled= False
+   req 042 user auto_review_enabled= False
+   req 043 user auto_review_enabled= False

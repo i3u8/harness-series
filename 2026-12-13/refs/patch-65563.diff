@@ -1,0 +1,786 @@
+=== codex-rs/cli/src/config_override_args.rs
+@@ -52,7 +52,10 @@ pub(super) fn expand_flags(cli: &mut MultitoolCli) -> anyhow::Result<()> {
+     cli.config_overrides
+         .raw_overrides
+         .extend(cli.feature_toggles.to_overrides()?);
+-    if !matches!(cli.subcommand, Some(Subcommand::Resume(_))) {
++    if !matches!(
++        cli.subcommand,
++        None | Some(Subcommand::Agents(_) | Subcommand::Resume(_) | Subcommand::Fork(_))
++    ) {
+         cli.interactive
+             .shared
+             .take_auto_review_config_overrides(&mut cli.config_overrides);
+=== codex-rs/cli/src/main.rs
+@@ -2673,31 +2673,8 @@ fn finalize_resume_interactive(
+     interactive.resume_show_all = show_all;
+     interactive.resume_include_non_interactive = include_non_interactive;
+ 
+-    // Extract the preset before merging launch flags so it cannot erase root permissions
+-    // or force an embedded server. Keep its position relative to explicit -c overrides.
+-    if interactive.auto_review || resume_cli.auto_review {
+-        let overrides_root_permissions = resume_cli.auto_review;
+-        let mut config = root_config_overrides.clone();
+-        interactive
+-            .shared
+-            .take_auto_review_config_overrides(&mut config);
+-        config
+-            .raw_overrides
+-            .extend(resume_cli.config_overrides.raw_overrides.iter().cloned());
+-        resume_cli
+-            .shared
+-            .take_auto_review_config_overrides(&mut config);
+-        interactive.resume_approval_preset = Some(codex_tui::ResumeApprovalPreset {
+-            config,
+-            overrides_root_permissions,
+-        });
+-    }
+-
+-    // Merge resume-scoped flags and overrides with highest precedence.
+-    merge_interactive_cli_flags(&mut interactive, resume_cli);
+-
+-    // Propagate any root-level config overrides (e.g. `-c key=value`).
+     prepend_config_flags(&mut interactive.config_overrides, root_config_overrides);
++    merge_interactive_cli_flags(&mut interactive, resume_cli);
+ 
+     interactive
+ }
+@@ -2726,11 +2703,8 @@ fn finalize_fork_interactive(
+     interactive.fork_session_id = fork_session_id;
+     interactive.fork_show_all = show_all;
+ 
+-    // Merge fork-scoped flags and overrides with highest precedence.
+-    merge_interactive_cli_flags(&mut interactive, fork_cli);
+-
+-    // Propagate any root-level config overrides (e.g. `-c key=value`).
+     prepend_config_flags(&mut interactive.config_overrides, root_config_overrides);
++    merge_interactive_cli_flags(&mut interactive, fork_cli);
+ 
+     interactive
+ }
+@@ -2760,7 +2734,31 @@ fn finalize_session_archive_interactive(
+ /// Merge flags provided to runtime wrapper commands so they take precedence over any root-level
+ /// flags. Only overrides fields explicitly set on the subcommand-scoped CLI. Also appends
+ /// `-c key=value` overrides with highest precedence.
+-fn merge_interactive_cli_flags(interactive: &mut TuiCli, subcommand_cli: TuiCli) {
++fn merge_interactive_cli_flags(interactive: &mut TuiCli, mut subcommand_cli: TuiCli) {
++    // Extract the preset before merging launch flags so it cannot erase root permissions
++    // or force an embedded server. Keep its position relative to explicit -c overrides.
++    if interactive.auto_review || subcommand_cli.auto_review {
++        let overrides_root_permissions = subcommand_cli.auto_review;
++        let mut config = interactive.config_overrides.clone();
++        interactive
++            .shared
++            .take_auto_review_config_overrides(&mut config);
++        config.raw_overrides.extend(
++            subcommand_cli
++                .config_overrides
++                .raw_overrides
++                .iter()
++                .cloned(),
++        );
++        subcommand_cli
++            .shared
++            .take_auto_review_config_overrides(&mut config);
++        interactive.initial_approval_preset = Some(codex_tui::InitialApprovalPreset {
++            config,
++            overrides_root_permissions,
++        });
++    }
++
+     let TuiCli {
+         mut cloud,
+         shared,
+@@ -2770,21 +2768,15 @@ fn merge_interactive_cli_flags(interactive: &mut TuiCli, subcommand_cli: TuiCli)
+         no_alt_screen,
+         no_daemon,
+         prompt,
+-        mut config_overrides,
++        config_overrides,
+         ..
+     } = subcommand_cli;
+     cloud.inherit(std::mem::take(&mut interactive.cloud));
+     interactive.cloud = cloud;
+-    let subcommand_auto_review = shared.auto_review;
+     interactive
+         .shared
+         .apply_subcommand_overrides(shared.into_inner());
+-    interactive
+-        .shared
+-        .take_auto_review_config_overrides(&mut config_overrides);
+-    if subcommand_auto_review {
+-        interactive.approval_policy = None;
+-    } else if let Some(approval) = approval_policy {
++    if let Some(approval) = approval_policy {
+         interactive.approval_policy = Some(approval);
+     }
+     if web_search {
+@@ -2992,16 +2984,12 @@ enabled = true
+     fn finalize_fork_from_args(args: &[&str]) -> TuiCli {
+         let cli = MultitoolCli::try_parse_from(args).expect("parse");
+         let MultitoolCli {
+-            mut interactive,
+-            config_overrides: mut root_overrides,
++            interactive,
++            config_overrides: root_overrides,
+             subcommand,
+             feature_toggles: _,
+             remote: _,
+         } = cli;
+-        interactive
+-            .shared
+-            .take_auto_review_config_overrides(&mut root_overrides);
+-
+         let Subcommand::Fork(ForkCommand {
+             session_id,
+             last,
+@@ -3291,11 +3279,15 @@ enabled = true
+     }
+ 
+     #[test]
+-    fn not_so_yolo_alias_is_hidden_from_help() {
+-        for args in [&["codex", "--help"][..], &["codex", "exec", "--help"][..]] {
++    fn approve_for_me_help_explains_interactive_scope_and_hides_alias() {
++        for (args, interactive) in [
++            (&["codex", "--help"][..], true),
++            (&["codex", "exec", "--help"][..], false),
++        ] {
+             let help = help_from_args(args);
+-
+             assert!(!help.contains("--not-so-yolo"), "{help}");
++            assert_eq!(help.contains("initial conversation"), interactive, "{help}");
++            assert_eq!(help.contains("codex agents"), interactive, "{help}");
+         }
+     }
+ 
+@@ -3374,7 +3366,7 @@ enabled = true
+             Some(codex_utils_cli::ApprovalModeCliArg::Never)
+         );
+         assert!(interactive.config_overrides.raw_overrides.is_empty());
+-        let preset = interactive.resume_approval_preset.unwrap();
++        let preset = interactive.initial_approval_preset.unwrap();
+         assert!(!preset.overrides_root_permissions);
+         assert_eq!(
+             preset.config.raw_overrides,
+@@ -3387,31 +3379,36 @@ enabled = true
+     }
+ 
+     #[test]
+-    fn resume_preset_preserves_root_permissions_for_later_sessions() {
+-        let interactive = finalize_resume_from_args(&[
+-            "codex",
+-            "--ask-for-approval",
+-            "never",
+-            "--sandbox",
+-            "read-only",
+-            "resume",
+-            "--approve-for-me",
+-        ]);
+-        assert_matches!(
+-            interactive.approval_policy,
+-            Some(codex_utils_cli::ApprovalModeCliArg::Never)
+-        );
+-        assert_matches!(
+-            interactive.sandbox_mode,
+-            Some(codex_utils_cli::SandboxModeCliArg::ReadOnly)
+-        );
+-        assert!(interactive.config_overrides.raw_overrides.is_empty());
+-        assert!(
+-            interactive
+-                .resume_approval_preset
+-                .unwrap()
+-                .overrides_root_permissions
+-        );
++    fn approve_for_me_preserves_root_permissions_for_later_sessions() {
++        for (command, finalize) in [
++            ("resume", finalize_resume_from_args as fn(&[&str]) -> TuiCli),
++            ("fork", finalize_fork_from_args as fn(&[&str]) -> TuiCli),
++        ] {
++            let interactive = finalize(&[
++                "codex",
++                "--ask-for-approval",
++                "never",
++                "--sandbox",
++                "read-only",
++                command,
++                "--approve-for-me",
++            ]);
++            assert_matches!(
++                interactive.approval_policy,
++                Some(codex_utils_cli::ApprovalModeCliArg::Never)
++            );
++            assert_matches!(
++                interactive.sandbox_mode,
++                Some(codex_utils_cli::SandboxModeCliArg::ReadOnly)
++            );
++            assert!(interactive.config_overrides.raw_overrides.is_empty());
++            assert!(
++                interactive
++                    .initial_approval_preset
++                    .unwrap()
++                    .overrides_root_permissions
++            );
++        }
+     }
+ 
+     #[test]
+=== codex-rs/cli/tests/daemon_startup.rs
+@@ -382,7 +382,7 @@ model_providers.local = {{ name = "local", base_url = "{}/v1", wire_api = "respo
+             None
+         };
+         let expected = if command == "start" {
+-            args.push("--search".into());
++            args.extend(["--search".into(), "--approve-for-me".into()]);
+             // The draft header is visible before the session's command composer is ready.
+             steps.push_back(("GPT-5.6-Terra", b"/status\r"));
+             "Server:Localbackgroundserver"
+=== codex-rs/tui/src/app/startup.rs
+@@ -297,7 +297,7 @@ impl App {
+         initial_prompt: Option<String>,
+         initial_images: Vec<PathBuf>,
+         session_selection: SessionSelection,
+-        initial_resume_config: Option<Box<Config>>,
++        initial_permission_config: Option<Box<Config>>,
+         feedback: codex_feedback::CodexFeedback,
+         is_first_run: bool,
+         should_prompt_windows_sandbox_nux_at_startup: bool,
+@@ -524,7 +524,9 @@ impl App {
+                 startup_config.as_ref().map(|d| &d.config),
+             );
+         }
+-        launch_choices.apply_projectless_approval_policy(
++        let has_preset = initial_permission_config.is_some();
++        launch_choices.select_startup_permissions(
++            initial_permission_config.as_deref(),
+             startup_defaults.approval_policy,
+             bootstrap.allowed_approval_policies.as_deref(),
+         );
+@@ -697,7 +699,15 @@ impl App {
+         let mut read_only_thread = false;
+         let mut provider_error = None;
+         let mut history_notice = None;
+-        let confirm_preset = initial_resume_config.is_some();
++        // Keep post-bootstrap launch choices (e.g. --search) for the initial thread.
++        let scoped = initial_permission_config.map(|preset| {
++            let mut scoped = Box::new(config.clone());
++            scoped.permissions = preset.permissions;
++            scoped.approvals_reviewer = preset.approvals_reviewer;
++            scoped.workspace_roots = preset.workspace_roots;
++            scoped
++        });
++        let initial_config = scoped.as_deref().unwrap_or(&config);
+         let resuming_thread = matches!(&session_selection, SessionSelection::Resume(_));
+         let (mut chat_widget, initial_started_thread) = match session_selection {
+             SessionSelection::StartFresh
+@@ -707,7 +717,7 @@ impl App {
+                     spawn_startup_thread_start(
+                         &app_server,
+                         local_settings.clone(),
+-                        config.clone(),
++                        initial_config.clone(),
+                         launch_choices.clone(),
+                         app_event_tx.clone(),
+                         managed_worktree.clone(),
+@@ -795,29 +805,20 @@ impl App {
+                     &harness_overrides,
+                     Some(&launch_choices),
+                 );
+-                let permissions = if confirm_preset {
++                let permissions = if has_preset {
+                     crate::resume_permissions::ResumePermissions::PRESET
+                 } else {
+                     crate::resume_permissions::ResumePermissions::from_overrides(
+                         &config,
+                         &harness_overrides,
+                     )
+                 };
+-                // Keep post-bootstrap launch choices (e.g. --search) for the initial resume.
+-                let scoped = initial_resume_config.map(|preset| {
+-                    let mut scoped = Box::new(config.clone());
+-                    scoped.permissions = preset.permissions;
+-                    scoped.approvals_reviewer = preset.approvals_reviewer;
+-                    scoped.workspace_roots = preset.workspace_roots;
+-                    scoped
+-                });
+-                let resume_config = scoped.as_deref().unwrap_or(&config);
+                 let resumed = match startup_draft
+                     .run_until(
+                         tui,
+                         app_server.resume_thread_with_permission_overrides(
+                             &local_settings,
+-                            resume_config.clone(),
++                            initial_config.clone(),
+                             target_session.thread_id,
+                             model_settings.clone(),
+                             permissions,
+@@ -878,7 +879,7 @@ impl App {
+                     let resumed = complete_session_start(
+                         &mut app_server,
+                         SessionStartConfig {
+-                            config: resume_config,
++                            config: initial_config,
+                             local_settings: &local_settings,
+                         },
+                         &target_session,
+@@ -932,8 +933,8 @@ impl App {
+                 (ChatWidget::new_with_app_event(init), resumed)
+             }
+             SessionSelection::Fork(target_session) => {
+-                let explicit_permission_override =
+-                    config_persistence::has_explicit_resume_permission_override(
++                let explicit_permission_override = has_preset
++                    || config_persistence::has_explicit_resume_permission_override(
+                         &config,
+                         &harness_overrides,
+                     );
+@@ -965,7 +966,7 @@ impl App {
+                         tui,
+                         app_server.fork_thread_with_permission_mode(
+                             &local_settings,
+-                            config.clone(),
++                            initial_config.clone(),
+                             target_session.thread_id,
+                             permission_mode,
+                         ),
+@@ -982,7 +983,7 @@ impl App {
+                 let forked = complete_session_start(
+                     &mut app_server,
+                     SessionStartConfig {
+-                        config: &config,
++                        config: initial_config,
+                         local_settings: &local_settings,
+                     },
+                     &target_session,
+@@ -1257,7 +1258,7 @@ See the Codex keymap documentation for supported actions and examples."
+         }
+         // The confirmed server settings own the first turn. Replaying a different
+         // launch profile here could undo the preset. /new reloads the launch flags.
+-        if !confirm_preset {
++        if !has_preset {
+             app.remember_launch_permissions();
+         }
+         if !tui.is_terminal_focused() {
+@@ -1943,7 +1944,7 @@ See the Codex keymap documentation for supported actions and examples."
+                                     spawn_startup_thread_start(
+                                         backends.session_at(displayed_session),
+                                         app.local_settings.clone(),
+-                                        app.config.clone(),
++                                        scoped.as_deref().unwrap_or(&app.config).clone(),
+                                         launch_choices.clone(),
+                                         app.app_event_tx.clone(),
+                                         managed_worktree.clone(),
+=== codex-rs/tui/src/app/tests/session_lifecycle_requests.rs
+@@ -2808,7 +2808,7 @@ pub(super) async fn start_recording_app_server_with_realtime_speech(
+                 event = embedded.next_event() => {
+                     let Some(event) = event else { break };
+                     if let codex_app_server_client::InProcessServerEvent::ServerNotification(notification) = event
+-                        && matches!(*notification, ServerNotification::ThreadSettingsUpdated(_))
++                        && matches!(*notification, ServerNotification::ThreadSettingsUpdated(_) | ServerNotification::ConfigWarning(_))
+                     {
+                         let result = websocket.send(Message::Text(serde_json::to_string(&notification)?.into())).await;
+                         if result.as_ref().is_err_and(is_recording_client_disconnect) {
+=== codex-rs/tui/src/app/tests/startup_defaults_tests.rs
+@@ -50,7 +50,7 @@ pub(super) async fn run_startup_for_test(
+         initial_prompt,
+         Vec::new(),
+         selection,
+-        /*initial_resume_config*/ None,
++        /*initial_permission_config*/ None,
+         codex_feedback::CodexFeedback::new(),
+         /*is_first_run*/ false,
+         /*should_prompt_windows_sandbox_nux_at_startup*/ false,
+@@ -317,7 +317,13 @@ async fn fresh_startup_uses_server_defaults_with_explicit_and_managed_precedence
+     ]
+     .into_iter()
+     .chain(
+-        ["managed_embedded", "managed_daemon", "managed_remote"].map(|choice| {
++        [
++            "managed_embedded",
++            "managed_daemon",
++            "managed_remote",
++            "managed_preset",
++        ]
++        .map(|choice| {
+             (
+                 choice,
+                 true,
+@@ -357,9 +363,16 @@ requires_openai_auth = false
+             },
+         )?;
+         if managed {
++            let reviewer_requirement = if choice == "managed_preset" {
++                "allowed_approvals_reviewers = ['user']\n"
++            } else {
++                ""
++            };
+             std::fs::write(
+                 server_home.path().join("requirements.toml"),
+-                "[models.new_thread]\nmodel = \"managed-model\"\nmodel_reasoning_effort = \"medium\"\n",
++                format!(
++                    "{reviewer_requirement}[models.new_thread]\nmodel = \"managed-model\"\nmodel_reasoning_effort = \"medium\"\n"
++                ),
+             )?;
+         }
+         let mut harness_overrides = ConfigOverrides::default();
+@@ -388,9 +401,8 @@ requires_openai_auth = false
+                 cli_kv_overrides.push(("model_provider".into(), "ollama".into()));
+             }
+             "cli_provider" => harness_overrides.model_provider = Some("openai".into()),
+-            "kv_provider" | "managed_embedded" | "managed_daemon" | "managed_remote" => {
+-                cli_kv_overrides.push(("model_provider".into(), "openai".into()))
+-            }
++            "kv_provider" | "managed_embedded" | "managed_daemon" | "managed_remote"
++            | "managed_preset" => cli_kv_overrides.push(("model_provider".into(), "openai".into())),
+             "cli_effort" => cli_kv_overrides.push((
+                 "model_reasoning_effort".to_string(),
+                 TomlValue::String("low".to_string()),
+@@ -433,7 +445,7 @@ requires_openai_auth = false
+         let (target, server_home) = match choice {
+             "embedded_saved" => (AppServerTarget::Embedded, &client_home),
+             "managed_embedded" => (AppServerTarget::Embedded, &server_home),
+-            "managed_daemon" | "oss_daemon" => (
++            "managed_daemon" | "managed_preset" | "oss_daemon" => (
+                 AppServerTarget::LocalDaemon {
+                     endpoint: crate::resolve_remote_addr("ws://127.0.0.1:4500")?,
+                     allow_embedded_fallback: true,
+@@ -519,6 +531,28 @@ requires_openai_auth = false
+                 ReasoningEffortConfig::High,
+             );
+         }
++        if choice == "managed_preset" {
++            let preset = ConfigBuilder::default()
++                .codex_home(client_home.path().to_path_buf())
++                .loader_overrides(LoaderOverrides {
++                    system_requirements_path: Some(server_home.path().join("requirements.toml")),
++                    ..loader_overrides.clone()
++                })
++                .cli_overrides(vec![
++                    ("approvals_reviewer".into(), "auto_review".into()),
++                    ("approval_policy".into(), "on-request".into()),
++                    ("sandbox_mode".into(), "workspace-write".into()),
++                ])
++                .build()
++                .await?;
++            launch_choices.select_startup_permissions(
++                Some(&preset),
++                /*policy*/ None,
++                /*allowed*/ None,
++            );
++            config.permissions = preset.permissions;
++            config.approvals_reviewer = preset.approvals_reviewer;
++        }
+         let started = crate::app_server_session::start_thread_with_request_handle(
+             server.request_handle(),
+             &crate::test_support::client_settings(&config),
+@@ -551,7 +585,9 @@ requires_openai_auth = false
+             _ => {}
+         }
+         let expected_reviewer = match choice {
+-            "kv_reviewer" | "profile_model" | "profile_effort" => Some("auto_review"),
++            "kv_reviewer" | "profile_model" | "profile_effort" | "managed_preset" => {
++                Some("auto_review")
++            }
+             "typed_reviewer" => Some("user"),
+             _ => None,
+         };
+@@ -564,7 +600,9 @@ requires_openai_auth = false
+             assert_eq!(started.session.approvals_reviewer, ApprovalsReviewer::User);
+         }
+         let expected_policy = match choice {
+-            "typed_reviewer" | "profile_workspace" => Some(AskForApproval::OnRequest),
++            "typed_reviewer" | "profile_workspace" | "managed_preset" => {
++                Some(AskForApproval::OnRequest)
++            }
+             "kv_model" | "profile_model" | "profile_effort" => Some(AskForApproval::Never),
+             _ => None,
+         };
+@@ -585,6 +623,23 @@ requires_openai_auth = false
+                 }
+             );
+         }
++        if choice == "managed_preset" {
++            assert_eq!(started.session.approvals_reviewer, ApprovalsReviewer::User);
++            tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
++                loop {
++                    let event = server.next_event().await.expect("connected app-server");
++                    if let AppServerEvent::ServerNotification(notification) = event.event
++                        && let ServerNotification::ConfigWarning(warning) = notification.as_ref()
++                        && warning
++                            .summary
++                            .contains("`approvals_reviewer` is disallowed by requirements")
++                    {
++                        break;
++                    }
++                }
++            })
++            .await?;
++        }
+         if choice == "embedded_saved" {
+             assert!(
+                 started
+=== codex-rs/tui/src/app_server_session/startup_launch.rs
+@@ -2,6 +2,7 @@
+ //! Explicit profile launches retain their existing resolved-config path until server profile
+ //! selection is available for connected launches.
+ 
++use crate::legacy_core::config::Config;
+ use crate::legacy_core::config::ConfigOverrides;
+ use codex_app_server_protocol::ApprovalsReviewer;
+ use codex_app_server_protocol::AskForApproval;
+@@ -187,12 +188,21 @@ impl StartupLaunchChoices {
+         }
+     }
+ 
+-    pub(crate) fn apply_projectless_approval_policy(
++    pub(crate) fn select_startup_permissions(
+         &mut self,
++        preset: Option<&Config>,
+         policy: Option<CoreAskForApproval>,
+         allowed: Option<&[AskForApproval]>,
+     ) {
+-        if let StartupApprovalPolicy::Invocation(None) = self.approval_policy
++        if let Some(preset) = preset {
++            self.approval_policy = StartupApprovalPolicy::ResolvedConfig;
++            // The server enforces managed policy, warns on fallback and retains the request
++            // so it can restore the reviewer if that restriction lifts.
++            let requested = preset
++                .requested_approvals_reviewer
++                .unwrap_or(preset.approvals_reviewer);
++            self.approvals_reviewer = StartupApprovalsReviewer::Invocation(Some(requested.into()));
++        } else if let StartupApprovalPolicy::Invocation(None) = self.approval_policy
+             && let Some(policy) = policy.map(AskForApproval::from)
+             && allowed.is_none_or(|allowed| allowed.contains(&policy))
+         {
+=== codex-rs/tui/src/cli.rs
+@@ -6,9 +6,9 @@ use codex_utils_cli::ApprovalModeCliArg;
+ use codex_utils_cli::CliConfigOverrides;
+ use codex_utils_cli::SharedCliOptions;
+ 
+-/// Permission preset and its precedence on the first resume only.
++/// Permission preset and its precedence for the initial thread.
+ #[derive(Clone, Debug)]
+-pub struct ResumeApprovalPreset {
++pub struct InitialApprovalPreset {
+     pub config: CliConfigOverrides,
+     pub overrides_root_permissions: bool,
+ }
+@@ -41,9 +41,9 @@ pub struct Cli {
+     #[clap(skip)]
+     pub resume_session_id: Option<String>,
+ 
+-    /// Launch overrides including the approval preset, scoped to the initial resume.
++    /// Launch overrides including the approval preset, scoped to the initial thread.
+     #[clap(skip)]
+-    pub resume_approval_preset: Option<ResumeApprovalPreset>,
++    pub initial_approval_preset: Option<InitialApprovalPreset>,
+ 
+     /// Internal: show all sessions (disables cwd filtering and shows CWD column).
+     #[clap(skip)]
+@@ -163,5 +163,10 @@ fn mark_tui_args(cmd: clap::Command) -> clap::Command {
+     cmd.mut_arg("dangerously_bypass_approvals_and_sandbox", |arg| {
+         arg.conflicts_with("approval_policy")
+     })
+-    .mut_arg("auto_review", |arg| arg.conflicts_with("approval_policy"))
++    .mut_arg("auto_review", |arg| {
++        arg.conflicts_with("approval_policy").help(
++            "Route approval requests through automatic review using the workspace-write sandbox. \
++             Applies to the initial conversation only. With `codex agents`, applies throughout the session.",
++        )
++    })
+ }
+=== codex-rs/tui/src/daemon_startup_tests.rs
+@@ -24,6 +24,9 @@ fn feature_overrides_allow_daemon_without_allowing_arbitrary_config() {
+         ("tui={fullscreen_transcript=true,animations=false}", false),
+         ("features={}", false),
+         ("model='test'", false),
++        ("approvals_reviewer='auto_review'", false),
++        ("approval_policy='on-request'", false),
++        ("sandbox_mode='workspace-write'", false),
+     ] {
+         let overrides = codex_utils_cli::CliConfigOverrides {
+             raw_overrides: vec![raw.to_string()],
+=== codex-rs/tui/src/lib.rs
+@@ -301,7 +301,7 @@ use crate::startup_hooks_review::load_startup_hooks_review_entry;
+ use crate::startup_hooks_review::maybe_run_startup_hooks_review;
+ use crate::tui::Tui;
+ pub use cli::Cli;
+-pub use cli::ResumeApprovalPreset;
++pub use cli::InitialApprovalPreset;
+ use codex_arg0::Arg0DispatchPaths;
+ pub use markdown_render::render_markdown_text;
+ // (tests access modules directly within the crate)
+@@ -2203,14 +2203,17 @@ async fn run_ratatui_app(
+     #[cfg(not(target_os = "windows"))]
+     let should_prompt_windows_sandbox_nux_at_startup = false;
+ 
+-    let initial_resume_config = if let Some(preset) = &cli.resume_approval_preset {
+-        if !matches!(
+-            session_selection,
+-            resume_picker::SessionSelection::Resume(_)
+-        ) {
++    let initial_permission_config = if let Some(preset) = &cli.initial_approval_preset {
++        let resuming = cli.resume_picker || cli.resume_last || cli.resume_session_id.is_some();
++        if resuming
++            && !matches!(
++                session_selection,
++                resume_picker::SessionSelection::Resume(_)
++            )
++        {
+             color_eyre::eyre::bail!("No conversation selected to resume with --approve-for-me.");
+         }
+-        if app_server.thread_params_mode() != ThreadParamsMode::Embedded {
++        if resuming && app_server.thread_params_mode() != ThreadParamsMode::Embedded {
+             return Err(color_eyre::eyre::eyre!(
+                 "Permission overrides are not supported when resuming a remote task."
+             ));
+@@ -2435,7 +2438,7 @@ async fn run_ratatui_app(
+         prompt,
+         images,
+         session_selection,
+-        initial_resume_config,
++        initial_permission_config,
+         feedback,
+         is_first_run,
+         should_prompt_windows_sandbox_nux_at_startup,
+=== codex-rs/tui/src/startup_orchestration.rs
+@@ -38,7 +38,9 @@ pub(super) async fn run_main_inner(
+         )
+         .map_err(std::io::Error::other)?;
+     if cli.cloud.enabled
+-        && (cli.approval_policy.is_some() || cli.resume_approval_preset.is_some() || cli.web_search)
++        && (cli.approval_policy.is_some()
++            || cli.initial_approval_preset.is_some()
++            || cli.web_search)
+     {
+         return Err(std::io::Error::other(
+             "--cloud uses server-managed permissions and web search",
+@@ -96,9 +98,6 @@ pub(super) async fn run_main_inner(
+         )
+     };
+ 
+-    cli.shared
+-        .take_auto_review_config_overrides(&mut cli.config_overrides);
+-
+     let mut cli_kv_overrides = match cli.config_overrides.parse_overrides() {
+         Ok(v) => v,
+         #[allow(clippy::print_stderr)]
+@@ -180,6 +179,20 @@ pub(super) async fn run_main_inner(
+         && loader_overrides_are_default(&launch_loader_overrides)
+         && !strict_config
+         && !cli.bypass_hook_trust;
++    // Only explicit launch overrides participate in daemon selection.
++    if cli.auto_review {
++        let mut config = cli.config_overrides.clone();
++        cli.shared.take_auto_review_config_overrides(&mut config);
++        if cli.agents_overview {
++            // The overview has no initial thread. Keep its invocation defaults locally.
++            cli_kv_overrides = config.parse_overrides().map_err(std::io::Error::other)?;
++        } else {
++            cli.initial_approval_preset = Some(InitialApprovalPreset {
++                config,
++                overrides_root_permissions: false,
++            });
++        }
++    }
+     // Like --model, --search applies to the thread without configuring the daemon.
+     // Append it after explicit -c overrides to preserve its precedence.
+     if cli.web_search {
+@@ -889,8 +902,8 @@ pub(super) async fn run_main_inner(
+ 
+     set_default_client_residency_requirement(config.enforce_residency.value());
+ 
+-    // A resume-only preset is validated against the selected thread's config.
+-    if cli.resume_approval_preset.is_none()
++    // The initial approval preset is validated against the selected thread's config.
++    if cli.initial_approval_preset.is_none()
+         && let Some(warning) = add_dir_warning_message(
+             &cli.add_dir,
+             &config.permissions.effective_permission_profile(),
+=== codex-rs/tui/tests/suite/daemon_compatibility.rs
+@@ -149,3 +149,77 @@ async fn incompatible_daemon_can_run_embedded_for_explicit_features() -> Result<
+     }
+     Ok(())
+ }
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn approval_preset_is_scoped_to_the_initial_thread() -> Result<()> {
++    let workspace = tempfile::tempdir()?;
++    let cwd = workspace.path().canonicalize()?;
++    for (args, shared) in [
++        (&["--approve-for-me"][..], true),
++        (
++            &[
++                "-s",
++                "read-only",
++                "-a",
++                "never",
++                "fork",
++                "--last",
++                "--all",
++                "--not-so-yolo",
++            ][..],
++            true,
++        ),
++        (
++            &["--approve-for-me", "-c", "approval_policy='never'"][..],
++            false,
++        ),
++    ] {
++        let home = tempfile::tempdir_in("/tmp")?;
++        super::focus_palette::write_test_config(home.path(), &cwd)?;
++        let path = home.path().join("config.toml");
++        let config = std::fs::read_to_string(&path)?;
++        std::fs::write(
++            path,
++            format!(
++                "sandbox_mode = 'read-only'\napproval_policy = 'never'\ntui.status_line = ['permissions', 'approval-mode']\n{config}\n[projects.'/']\ntrust_level = 'trusted'\n"
++            ),
++        )?;
++        app_test_support::create_fake_rollout(
++            home.path(),
++            "2025-01-02T10-00-00",
++            "2025-01-02T10:00:00Z",
++            "Fork source",
++            Some("openai"),
++            /*git_info*/ None,
++        )?;
++        let (mut daemon, _) = super::unix_daemon::start(home.path(), &[]).await?;
++        let mut terminal = PtyCodex::start_cli(&cwd, home, args)?;
++        terminal.wait_for_screen("Approve for me")?;
++        terminal.write_input(b"\x1b[200~/status\x1b[201~\r")?;
++        terminal.wait_for_screen("Session status")?;
++        let status = terminal.screen_contents();
++        ensure!(
++            status.contains("Local background server") == shared,
++            "{args:?}: {status}"
++        );
++        terminal.write_input(b"\x1b[C")?;
++        terminal.wait_for_screen("Permissions:")?;
++        let status = terminal.screen_contents();
++        // Managed network access and additional writable roots can change the label.
++        ensure!(
++            status
++                .lines()
++                .any(|line| line.contains("Permissions:")
++                    && line.to_lowercase().contains("workspace")),
++            "{args:?}: {status}"
++        );
++        terminal.write_input(b"\x1b")?;
++        terminal.wait_for_screen("· Approve for me")?;
++        terminal.write_input(b"\x1b[200~/new\x1b[201~\r")?;
++        terminal.wait_for_screen("never")?;
++        terminal.wait_for_screen("Read Only")?;
++        drop(terminal);
++        daemon.kill().await?;
++    }
++    Ok(())
++}
+=== codex-rs/tui/tests/suite/focus_palette.rs
+@@ -841,6 +841,7 @@ fn auto_daemon_start_failure_exits_with_manual_fallback_hint() -> Result<()> {
+         workspace.path(),
+         home,
+         &[
++            "--not-so-yolo",
+             "-c",
+             "features.api_key_model_discovery=true",
+             "-c",

@@ -1,0 +1,41 @@
+# same config.toml for both versions; every run: codex exec -c '<key=value>' "say hi"
+## codex 174
+$ codex exec -c 'model_reasoning_effort="high"' "say hi"
+  -> exit=0
+$ codex exec -c 'approval_policy="never"' "say hi"
+approval: never
+  -> exit=0
+$ codex exec -c 'shell_environment_policy.inherit="all"' "say hi"
+  -> exit=0
+$ codex exec -c 'model_providers.mock.request_max_retries=1' "say hi"
+  -> exit=0
+$ codex exec -c 'tui.max_conversation_width=100' "say hi"
+  -> exit=0
+$ codex exec -c 'sandbox_permissions=["disk-full-read-access"]' "say hi"
+  -> exit=0
+$ codex exec -c 'not_a_real_key=1' "say hi"
+  -> exit=0
+$ codex exec -c 'features.not_a_real_feature=true' "say hi"
+  -> exit=0
+## codex 177
+$ codex exec -c 'model_reasoning_effort="high"' "say hi"
+  -> exit=0
+$ codex exec -c 'approval_policy="never"' "say hi"
+approval: never
+  -> exit=0
+$ codex exec -c 'shell_environment_policy.inherit="all"' "say hi"
+  -> exit=0
+$ codex exec -c 'model_providers.mock.request_max_retries=1' "say hi"
+  -> exit=0
+$ codex exec -c 'tui.max_conversation_width=100' "say hi"
+Error: unknown configuration field `tui.max_conversation_width` for -c/--config. Use a dedicated flag or set the key in config.toml.
+  -> exit=1
+$ codex exec -c 'sandbox_permissions=["disk-full-read-access"]' "say hi"
+Error: unknown configuration field `sandbox_permissions` for -c/--config. Use a dedicated flag or set the key in config.toml.
+  -> exit=1
+$ codex exec -c 'not_a_real_key=1' "say hi"
+Error: unknown configuration field `not_a_real_key` for -c/--config. Use a dedicated flag or set the key in config.toml.
+  -> exit=1
+$ codex exec -c 'features.not_a_real_feature=true' "say hi"
+Error: unknown configuration field `features.not_a_real_feature` for -c/--config. Use a dedicated flag or set the key in config.toml.
+  -> exit=1

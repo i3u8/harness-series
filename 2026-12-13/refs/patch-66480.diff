@@ -1,0 +1,117 @@
+=== codex-rs/app-server/tests/suite/v2/thread_start.rs
+@@ -504,7 +504,7 @@ async fn thread_start_provider_model_fallback_ignores_dynamic_catalog() -> Resul
+ }
+ 
+ #[tokio::test]
+-async fn thread_start_defaults_to_auto_review_and_respects_manual_override() -> Result<()> {
++async fn thread_start_defaults_to_manual_review_and_respects_auto_review_override() -> Result<()> {
+     let mut server = TestAppServer::builder()
+         .without_managed_config()
+         .build_initialized()
+@@ -514,18 +514,18 @@ async fn thread_start_defaults_to_auto_review_and_respects_manual_override() ->
+         ..Default::default()
+     };
+     let default = server.start_thread(params.clone()).await?;
+-    let manual = server
++    let auto_review = server
+         .start_thread(ThreadStartParams {
+-            approvals_reviewer: Some(ApprovalsReviewer::User),
++            approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
+             ..params
+         })
+         .await?;
+     assert_eq!(
+-        (default.approvals_reviewer, manual.approvals_reviewer),
+-        (ApprovalsReviewer::AutoReview, ApprovalsReviewer::User)
++        (default.approvals_reviewer, auto_review.approvals_reviewer),
++        (ApprovalsReviewer::User, ApprovalsReviewer::AutoReview)
+     );
+-    assert_eq!(default.approval_policy, manual.approval_policy);
+-    assert_eq!(default.sandbox, manual.sandbox);
++    assert_eq!(default.approval_policy, auto_review.approval_policy);
++    assert_eq!(default.sandbox, auto_review.sandbox);
+     Ok(())
+ }
+ 
+=== codex-rs/core/src/config/managed_config_tests.rs
+@@ -1044,7 +1044,7 @@ fn retired_feature_requirements_do_not_pin_configured_values(
+     Ok(())
+ }
+ 
+-#[test_case::test_case("", ApprovalsReviewer::AutoReview; "workspace")]
++#[test_case::test_case("", ApprovalsReviewer::User; "workspace")]
+ #[test_case::test_case("approval_policy = 'never'", ApprovalsReviewer::User; "never")]
+ #[test_case::test_case("model_provider = 'ollama'", ApprovalsReviewer::User; "other_provider")]
+ #[test_case::test_case("approvals_reviewer = 'user'", ApprovalsReviewer::User; "explicit_manual")]
+@@ -1092,7 +1092,7 @@ async fn approvals_reviewer_stays_manual_outside_workspace_write(
+ 
+ #[test_case::test_case("default_permissions = ':workspace'", "allowed_approvals_reviewers = ['user']", ApprovalsReviewer::User; "require_manual")]
+ #[test_case::test_case("default_permissions = ':read-only'", "allowed_approvals_reviewers = ['guardian_subagent']", ApprovalsReviewer::AutoReview; "require_auto_review")]
+-#[test_case::test_case("default_permissions = ':workspace'\napproval_policy = 'never'", "allowed_approval_policies = ['on-request']", ApprovalsReviewer::AutoReview; "effective_approval_policy")]
++#[test_case::test_case("default_permissions = ':workspace'\napproval_policy = 'never'", "allowed_approval_policies = ['on-request']", ApprovalsReviewer::User; "effective_approval_policy")]
+ #[tokio::test]
+ async fn approvals_reviewer_defaults_follow_requirements(
+     contents: &str,
+=== codex-rs/core/src/config/mod.rs
+@@ -4707,30 +4707,11 @@ impl Config {
+                 &mut constrained_approvals_reviewer,
+                 &mut startup_warnings,
+             )?;
+-        } else {
+-            let effective_profile = constrained_permission_profile
+-                .get()
+-                .clone()
+-                .materialize_project_roots_with_workspace_roots(&workspace_roots);
+-            let reviewer = if model_provider_id == OPENAI_PROVIDER_ID
+-                && features.enabled(Feature::GuardianApproval)
+-                && sandbox_mode_requirement_for_permission_profile(&effective_profile)
+-                    == SandboxModeRequirement::WorkspaceWrite
+-                && crate::guardian::routes_approval_policy_to_guardian(
+-                    constrained_approval_policy.value(),
+-                    ApprovalsReviewer::AutoReview,
+-                )
+-            {
+-                ApprovalsReviewer::AutoReview
+-            } else {
+-                ApprovalsReviewer::User
+-            };
+-            if let Err(err) = constrained_approvals_reviewer.set(reviewer) {
+-                tracing::warn!(
+-                    error = %err,
+-                    "default approvals reviewer is disallowed by requirements; falling back to required default"
+-                );
+-            }
++        } else if let Err(err) = constrained_approvals_reviewer.set(ApprovalsReviewer::User) {
++            tracing::warn!(
++                error = %err,
++                "default approvals reviewer is disallowed by requirements; falling back to required default"
++            );
+         }
+         apply_requirement_constrained_value(
+             "web_search_mode",
+=== codex-rs/tui/src/app/tests/projectless_tests.rs
+@@ -19,10 +19,8 @@ async fn projectless_new_uses_the_reviewer_for_the_final_permissions() -> Result
+     app.config.codex_home = home.path().abs();
+     app.config = app.rebuild_config_for_cwd(cwd.path().to_path_buf()).await?;
+     assert_eq!(app.config.approvals_reviewer, ApprovalsReviewer::User);
+-    app.configure_test_session_quiet(test_thread_session(
+-        ThreadId::new(),
+-        cwd.path().to_path_buf(),
+-    ));
++    let previous = ThreadId::new();
++    app.configure_test_session_quiet(test_thread_session(previous, cwd.path().to_path_buf()));
+     let mut server = crate::start_embedded_app_server_for_picker(&app.config).await?;
+     let mut tui = crate::tui::test_support::make_test_tui()?;
+     tui.pause_events();
+@@ -34,9 +32,10 @@ async fn projectless_new_uses_the_reviewer_for_the_final_permissions() -> Result
+         /*new_thread_name*/ None,
+     )
+     .await;
++    assert_ne!(app.chat_widget.thread_id().expect("fresh thread"), previous);
+     assert_eq!(
+         app.chat_widget.config_ref().approvals_reviewer,
+-        ApprovalsReviewer::AutoReview
++        ApprovalsReviewer::User
+     );
+     server.shutdown().await?;
+     Ok(())

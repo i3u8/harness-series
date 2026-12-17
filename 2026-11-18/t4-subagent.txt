@@ -1,0 +1,43 @@
+$ cd subt && opencode run --standalone --auto -m opencode/glm-5.3-flash-free 'Start one "general" subagent with this task: "Run the shell command `sleep 15; date +%T > sub.txt; echo SUB-DONE` and report its output." As soon as the task tool returns, before the subagent reports back, write the current time to parent.txt with the shell command `date +%T > parent.txt` and quote exactly what the task tool returned. Then wait for the subagent report and quote it.'
+
+> build · glm-5.3-flash-free
+I'll start the subagent now.
+✓ Run sleep and date command General Agent
+> build · glm-5.3-flash-free
+The task tool returned immediately, before the subagent finished. Writing the current time to parent.txt now.
+$ date +%T > parent.txt
+(no output)
+> build · glm-5.3-flash-free
+The subagent task tool returned the following (verbatim):
+
+> The subagent is working in the background (sessionID: ses_e13d08f4affenc2715qK6lBiLV). You will receive a `<subagent>` message when it goes idle, and again after each later round of work.
+> DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+> Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+> To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+
+This confirms the subagent runs asynchronously: the call returned instantly (with just a sessionID and instructions), while the subagent was still in the middle of its 15-second sleep. The current time was written to `parent.txt` at that moment, well before the subagent's command completes. I'll quote the subagent's report as soon as it arrives.
+waiting for 1 background job
+> build · glm-5.3-flash-free
+The subagent has reported back. Here is its report, quoted exactly:
+
+> Done. The command ran successfully:
+>
+> - **Shell output:** `SUB-DONE`
+> - **`sub.txt` contents:** `09:05:10` (current time written by `date +%T`)
+
+Let me read `parent.txt` to compare the timestamps:
+→ Read parent.txt 
+> build · glm-5.3-flash-free
+Timeline confirming the async behavior:
+
+- **`parent.txt`:** `09:04:55` — written right after the task tool returned
+- **`sub.txt`:** `09:05:10` — written by the subagent after its 15-second sleep
+
+The ~15-second gap confirms the subagent call returned immediately while the subagent was still running, and its report arrived only after completion.
+
+$ head subt/parent.txt subt/sub.txt
+==> subt/parent.txt <==
+09:04:55
+
+==> subt/sub.txt <==
+09:05:10

@@ -1,0 +1,9 @@
+$ codex --version
+codex-cli 0.173.0
+$ codex sandbox -P alias -C $W/data -- sh -c '<probe>'
+read  nested/secret: denied
+read  sibling: ALLOWED
+write nested/readonly/keep: denied
+write nested/newfile: allowed
+exit=0
+keep now: original

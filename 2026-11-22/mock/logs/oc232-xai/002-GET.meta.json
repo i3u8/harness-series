@@ -1,0 +1,19 @@
+{
+ "path": "/v1/responses",
+ "time": 1795309700.5418665,
+ "headers": {
+  "Host": "127.0.0.1:18080",
+  "Connection": "Upgrade",
+  "Upgrade": "websocket",
+  "Sec-WebSocket-Version": "13",
+  "Sec-WebSocket-Extensions": "permessage-deflate; client_max_window_bits",
+  "Sec-WebSocket-Key": "+eZirSicTagwa0S/AHMhbg==",
+  "User-Agent": "opencode/latest/2.3.2/cli",
+  "x-opencode-client": "cli",
+  "x-opencode-project": "c751b3d196f2a996329561e24e912c3966d2f588",
+  "x-opencode-session": "ses_dff33fc75ffeOOnOmqXOqXL8gO",
+  "x-opencode-session-id": "ses_dff33fc75ffeOOnOmqXOqXL8gO",
+  "x-session-affinity": "ses_dff33fc75ffeOOnOmqXOqXL8gO",
+  "x-session-id": "ses_dff33fc75ffeOOnOmqXOqXL8gO"
+ }
+}

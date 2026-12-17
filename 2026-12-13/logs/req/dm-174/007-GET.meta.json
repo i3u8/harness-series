@@ -1,0 +1,24 @@
+{
+ "path": "/v1/responses",
+ "time": 1797123926.7278674,
+ "headers": {
+  "Host": "127.0.0.1:18190",
+  "Connection": "Upgrade",
+  "Upgrade": "websocket",
+  "Sec-WebSocket-Version": "13",
+  "Sec-WebSocket-Key": "AHQ+JXm8DsSCn9vFmGMj4A==",
+  "user-agent": "codex_exec/0.174.0 (Debian 13.0.0; x86_64) dumb (codex_exec; 0.174.0)",
+  "originator": "codex_exec",
+  "openai-beta": "responses_websockets=2026-02-06",
+  "x-codex-turn-metadata": "{\"installation_id\":\"2cf82909-a4dc-46d7-a4e2-492c19fff31c\",\"session_id\":\"01a26cee-d208-7713-a5f3-3cccbc097392\",\"thread_id\":\"01a26cee-d208-7713-a5f3-3cccbc097392\",\"agent_name\":\"/root\",\"turn_id\":\"01a26cee-d225-7b00-afa9-5f75a45f9a54\",\"window_id\":\"01a26cee-d208-7713-a5f3-3cccbc097392:0\",\"window_number\":0,\"context_window_id\":\"01a26cee-d211-7611-8f03-675f3f3a8591\",\"request_kind\":\"turn\",\"history_initialization\":\"new\",\"root_turn_id\":\"01a26cee-d225-7b00-afa9-5f75a45f9a54\",\"thread_source\":\"user\",\"turn_trigger\":\"exec\",\"sandbox\":\"seccomp\",\"sandbox_mode\":\"workspace-write\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":true,\"node_repl_disabled\":false,\"workspaces\":{\"/workspace/harness-series/2026-12-13/proj\":{\"latest_git_commit_hash\":\"31f563d74646548fdbe5d3e3925b2c3614605235\",\"has_changes\":true}},\"turn_started_at_unix_ms\":1797123920424,\"analytics_enabled\":false,\"model\":\"gpt-6.2-sol\",\"reasoning_effort\":\"low\"}",
+  "x-codex-window-id": "01a26cee-d208-7713-a5f3-3cccbc097392:0",
+  "version": "0.174.0",
+  "x-codex-exclude-stream-fields": "delta.sequence_number,reasoning.added.encrypted_content",
+  "x-codex-exclude": "tools,usage.attribution",
+  "x-codex-beta-features": "remote_compaction_v2",
+  "x-client-request-id": "01a26cee-d208-7713-a5f3-3cccbc097392",
+  "session-id": "01a26cee-d208-7713-a5f3-3cccbc097392",
+  "thread-id": "01a26cee-d208-7713-a5f3-3cccbc097392",
+  "sec-websocket-extensions": "permessage-deflate; client_max_window_bits"
+ }
+}

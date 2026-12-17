@@ -1,0 +1,30 @@
+
+ ▐▛███▛█   Claude Code v2.1.348
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace/harness-series/2026-12-16/sb/e2-tui-348/proj
+
+▎ Debug mode enabled · logging to /workspace/harness-series/2026-12-16/sb/e2-tui-348/debug.log
+
+❯ CALLBASH: sh ./cleanup.sh
+
+  Ran 1 shell command · 1 failed
+
+● MOCK: got tool_result (is_error=True): Exit code 1
+  Only this rm was refused, and none of its paths were removed: it named the home folder, a folder
+  that holds it, or a system folder directly inside /. Don't remove that another way. If you meant
+  another path, such as when a variable was empty, check what the path comes out as, and name th
+
+✻ Baked for 0s · done 9:12 AM
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ [7m [0m
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

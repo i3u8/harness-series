@@ -1,0 +1,618 @@
+2026-12-09 09:04:02,125 INFO hermes_cli.boot_bootstrap: home maintenance: code changed to a6d60eda2aa6, running steps
+2026-12-09 09:04:02,128 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:04:02,976 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+2026-12-09 09:04:03,667 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-09 09:04:03,680 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-09 09:04:03,699 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-09 09:04:03,954 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-09 09:04:03,971 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-09 09:04:03,978 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-09 09:04:03,983 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-09 09:04:03,989 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-09 09:04:03,995 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-09 09:04:03,999 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-09 09:04:04,008 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-09 09:04:04,009 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-09 09:04:04,014 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-09 09:04:04,021 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-09 09:04:04,023 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-09 09:04:04,025 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-09 09:04:04,027 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-09 09:04:04,030 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-09 09:04:04,033 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-09 09:04:04,039 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-09 09:04:04,044 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-09 09:04:04,046 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-09 09:04:04,049 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-09 09:04:04,051 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-09 09:04:04,053 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-09 09:04:04,055 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-09 09:04:04,057 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-09 09:04:04,060 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-09 09:04:04,061 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-09 09:04:04,096 INFO hermes_cli.gateway_multiplex_mode: Single-profile install: gateway.multiplex_profiles unset, serving the default profile only.
+2026-12-09 09:04:06,566 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h0236-e2/home/.hermes/gateway.sock
+2026-12-09 09:04:06,706 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:04:06,710 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h0236-e2/home/.hermes/sessions
+2026-12-09 09:04:06,732 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:04:06,734 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:04:07,033 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:04:07,034 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:04:07,045 INFO run_agent: No .env file found. Using system environment variables.
+2026-12-09 09:04:07,107 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:04:07,171 INFO tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,173 INFO tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,418 INFO tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,430 INFO tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,439 INFO tools.registry: check_fn check_tts_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,449 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom (mock-model)
+2026-12-09 09:04:07,515 INFO tools.deferral: tool_search activated (tier 1): 16 core/visible tools kept, 6 deferred (~5240 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:04:07,530 INFO gateway.run: Model context warmed: mock-model -> 200000 tokens (config)
+2026-12-09 09:04:07,530 INFO gateway.run: Turn machinery warmed in 0.5s (19 tool schema(s) materialized)
+2026-12-09 09:04:07,551 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:04:07,554 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h0236-e2/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:04:07,555 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:04:07,759 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:04:07,761 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-12-09 09:04:07,763 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-12-09 09:04:07,764 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:04:07,763 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:04:07,781 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:52728
+2026-12-09 09:04:07,807 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=269104->268420 rss_anon_kib=236688->236004 threads=23 duration_ms=0.7
+2026-12-09 09:04:07,876 INFO tools.deferral: tool_search activated (tier 1): 15 core/visible tools kept, 6 deferred (~5240 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:04:07,877 INFO tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,878 INFO tools.registry: check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,887 INFO agent.auxiliary_client: Vision auto-detect: using main provider custom (mock-model)
+2026-12-09 09:04:07,895 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:04:07,902 INFO tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,903 INFO tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:07,905 INFO agent.credential_pool: credential pool xai-oauth: no available entries (all exhausted or empty)
+2026-12-09 09:04:07,909 INFO tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-12-09 09:04:08,211 INFO gateway.run: inbound message: platform=local user=h:36c2871723 chat=h:20605aeba9 msg_len=12 reply_to_id=None
+2026-12-09 09:04:08,692 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:139621502527168 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:08,773 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.turn_context: conversation turn: session=local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8 model=mock-model provider=custom platform=cli history=0 msg='DELEGATE:260'
+2026-12-09 09:04:08,860 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-8 (<lambda>):139621291738816 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:09,340 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.conversation_loop: API call #1: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.5s id=chatcmpl-c22c7c924721
+2026-12-09 09:04:09,360 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-09 09:04:09,398 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=ThreadPoolExecutor-0_0:139621268666048 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:09,408 INFO tools.deferral: tool_search activated (tier 1): 13 core/visible tools kept, 5 deferred (~3154 tokens), listing full (budget ~4000 tokens)
+2026-12-09 09:04:09,414 INFO agent.subagents.spawn: delegate_task: async delivery unsupported on this session runtime; running the batch synchronously instead.
+2026-12-09 09:04:09,428 INFO [20261209_090409_da9b6b] agent.turn_context: conversation turn: session=20261209_090409_da9b6b model=mock-model provider=custom platform=subagent history=0 msg='LOOP:260 (call the terminal tool repeatedly as instructed by the test model)'
+2026-12-09 09:04:09,461 INFO [20261209_090409_da9b6b] run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=ThreadPoolExecutor-1_0:139621249783488 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:09,470 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #1: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f16d3e835371
+2026-12-09 09:04:09,470 INFO [20261209_090409_da9b6b] agent.prompt_cache_lifecycle.warmer: [subagent-0] prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-09 09:04:09,481 INFO tools.terminal_tool: Creating new local environment for task session:...
+2026-12-09 09:04:09,505 INFO terminal_backends.environment: Session snapshot created (session=0c942f109397, cwd=/workspace/harness-series/2026-12-09/sb/h0236-e2/proj)
+2026-12-09 09:04:09,505 INFO tools.terminal_tool: local environment ready for task session:
+2026-12-09 09:04:09,555 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.08s, 51 chars)
+2026-12-09 09:04:09,578 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #2: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5e6ef972605a
+2026-12-09 09:04:09,609 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 51 chars)
+2026-12-09 09:04:09,627 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #3: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7f6cf6249d72
+2026-12-09 09:04:09,663 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 51 chars)
+2026-12-09 09:04:09,679 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #4: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7bc1ad40d142
+2026-12-09 09:04:09,707 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 51 chars)
+2026-12-09 09:04:09,722 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #5: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d2c958e486b3
+2026-12-09 09:04:09,750 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 51 chars)
+2026-12-09 09:04:09,767 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #6: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2c7dfbf90d70
+2026-12-09 09:04:09,804 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 51 chars)
+2026-12-09 09:04:09,819 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #7: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1254b518880f
+2026-12-09 09:04:09,850 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 51 chars)
+2026-12-09 09:04:09,865 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #8: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d12dabb8b900
+2026-12-09 09:04:09,895 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 51 chars)
+2026-12-09 09:04:09,911 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #9: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-11b5a4ae6bf3
+2026-12-09 09:04:09,943 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 51 chars)
+2026-12-09 09:04:09,958 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #10: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-36e132ec6cda
+2026-12-09 09:04:09,992 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,008 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #11: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-52599c1ef4b8
+2026-12-09 09:04:10,041 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,057 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #12: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-448b95e3d515
+2026-12-09 09:04:10,097 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,114 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #13: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-ff8e8e36a805
+2026-12-09 09:04:10,145 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,164 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #14: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9423580d1464
+2026-12-09 09:04:10,193 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,211 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #15: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-3f7863b652fd
+2026-12-09 09:04:10,243 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,259 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #16: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0fabad4331a2
+2026-12-09 09:04:10,288 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,306 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #17: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-400bb1fc6ea2
+2026-12-09 09:04:10,334 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,358 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #18: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-27f6cd489fd4
+2026-12-09 09:04:10,392 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,408 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #19: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a99a7e434a10
+2026-12-09 09:04:10,439 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,458 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #20: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f07bacd5fa40
+2026-12-09 09:04:10,490 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,508 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #21: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-cb90af201a42
+2026-12-09 09:04:10,539 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,556 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #22: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d45fb74fe57e
+2026-12-09 09:04:10,589 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,607 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #23: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-aadf3fc9553f
+2026-12-09 09:04:10,636 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,653 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #24: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2607fe931cea
+2026-12-09 09:04:10,683 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:10,701 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #25: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-fd6258c0a789
+2026-12-09 09:04:10,732 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,750 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #26: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6bbc4ee011ad
+2026-12-09 09:04:10,779 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,797 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #27: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-15eeda7e4f93
+2026-12-09 09:04:10,830 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,855 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #28: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a9094c8a5459
+2026-12-09 09:04:10,888 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,908 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #29: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b189f8565b28
+2026-12-09 09:04:10,939 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:10,957 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #30: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-41a67a26f337
+2026-12-09 09:04:10,988 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,017 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #31: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b531a80b545d
+2026-12-09 09:04:11,053 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,074 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #32: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-92ca7a4f29bb
+2026-12-09 09:04:11,119 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 52 chars)
+2026-12-09 09:04:11,137 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #33: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-efedc91fc4f2
+2026-12-09 09:04:11,166 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:11,183 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #34: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d7d2651d0333
+2026-12-09 09:04:11,216 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,243 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #35: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-93b6b18c930a
+2026-12-09 09:04:11,278 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,304 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #36: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b8727a62a279
+2026-12-09 09:04:11,337 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,365 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #37: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6b3b0ce7856d
+2026-12-09 09:04:11,398 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,417 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #38: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1a6954459851
+2026-12-09 09:04:11,448 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,469 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #39: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-05145014881d
+2026-12-09 09:04:11,502 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,525 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #40: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0a05cbe8f036
+2026-12-09 09:04:11,557 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,581 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #41: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-ce51a2c561ea
+2026-12-09 09:04:11,612 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,634 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #42: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c1b0718f3bc3
+2026-12-09 09:04:11,662 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:11,683 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #43: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-865b860af351
+2026-12-09 09:04:11,713 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,732 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #44: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-56d1cad29c34
+2026-12-09 09:04:11,761 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:11,783 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #45: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5f5db4bc56cf
+2026-12-09 09:04:11,815 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,835 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #46: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-ae04a2acc1be
+2026-12-09 09:04:11,864 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:11,884 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #47: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-70fdde58f5e5
+2026-12-09 09:04:11,919 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:11,944 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #48: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-827e63c8f2ae
+2026-12-09 09:04:11,976 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,007 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #49: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-89fa266b0def
+2026-12-09 09:04:12,040 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,071 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #50: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-be813dc5c93d
+2026-12-09 09:04:12,103 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,126 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #51: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-af125f05e3a6
+2026-12-09 09:04:12,157 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:12,182 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #52: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-38121f318db9
+2026-12-09 09:04:12,215 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,240 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #53: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8c8ba55e055f
+2026-12-09 09:04:12,272 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,296 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #54: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-aa4a95e85625
+2026-12-09 09:04:12,326 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,346 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #55: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a169fb492a80
+2026-12-09 09:04:12,379 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,402 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #56: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f0b5a25f9643
+2026-12-09 09:04:12,433 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,456 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #57: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8f5e43ddd54d
+2026-12-09 09:04:12,485 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:12,506 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #58: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-118b13f6a83f
+2026-12-09 09:04:12,538 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,556 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-09 09:04:12,568 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #59: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-106f2b20ce07
+2026-12-09 09:04:12,604 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,628 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #60: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-810f76d0335a
+2026-12-09 09:04:12,661 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,683 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #61: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-15093f8f1e53
+2026-12-09 09:04:12,714 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,741 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #62: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-965993f13798
+2026-12-09 09:04:12,774 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,797 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #63: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9e62425b99b7
+2026-12-09 09:04:12,838 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,863 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #64: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-39c19f309fea
+2026-12-09 09:04:12,894 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,917 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #65: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-de7b0fe452a4
+2026-12-09 09:04:12,947 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:12,973 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #66: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0e1895897b47
+2026-12-09 09:04:13,001 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,025 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #67: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6e4146e417de
+2026-12-09 09:04:13,055 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,078 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #68: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7e6de4852972
+2026-12-09 09:04:13,110 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,135 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #69: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7850c846f949
+2026-12-09 09:04:13,163 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,187 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #70: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-dd939b8a2279
+2026-12-09 09:04:13,215 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,238 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #71: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-ed1681fee5bc
+2026-12-09 09:04:13,267 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,295 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #72: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8860a2af42d5
+2026-12-09 09:04:13,331 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,361 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #73: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9478dd920eea
+2026-12-09 09:04:13,396 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,431 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #74: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f4caf35599d6
+2026-12-09 09:04:13,465 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,490 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #75: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b43a42ba8950
+2026-12-09 09:04:13,520 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,547 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #76: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b4925662770f
+2026-12-09 09:04:13,576 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,601 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #77: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-56d0e4c5f851
+2026-12-09 09:04:13,634 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,658 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #78: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-98eef1d36420
+2026-12-09 09:04:13,691 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,721 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #79: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e23e41bd3dbd
+2026-12-09 09:04:13,755 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,779 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #80: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5c80a3a7d721
+2026-12-09 09:04:13,811 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,839 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #81: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b585976e07a9
+2026-12-09 09:04:13,875 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:13,902 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #82: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8fca51feb748
+2026-12-09 09:04:13,936 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:13,966 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #83: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-81a0e40312f5
+2026-12-09 09:04:13,999 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,026 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #84: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5c78736e3d00
+2026-12-09 09:04:14,056 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,082 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #85: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-354bed6b46f8
+2026-12-09 09:04:14,113 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,139 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #86: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4a1ae483458c
+2026-12-09 09:04:14,174 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,221 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #87: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f900901c74c2
+2026-12-09 09:04:14,251 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,277 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #88: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d86126cc60c4
+2026-12-09 09:04:14,312 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,338 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #89: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-abaa24f155a3
+2026-12-09 09:04:14,371 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,397 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #90: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d66492a93d51
+2026-12-09 09:04:14,428 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,455 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #91: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1d2c957747ab
+2026-12-09 09:04:14,485 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,513 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #92: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4276762e0e4a
+2026-12-09 09:04:14,547 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,575 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #93: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7a025cc614b9
+2026-12-09 09:04:14,604 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,629 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #94: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7b67e00f5e04
+2026-12-09 09:04:14,660 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,687 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #95: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-bfdceda928bf
+2026-12-09 09:04:14,718 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,746 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #96: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-34d09933b0cc
+2026-12-09 09:04:14,777 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,812 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #97: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-92bf914e4177
+2026-12-09 09:04:14,843 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 52 chars)
+2026-12-09 09:04:14,871 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #98: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e7ed68b10a6d
+2026-12-09 09:04:14,901 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,928 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #99: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-edd874e81a13
+2026-12-09 09:04:14,956 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 52 chars)
+2026-12-09 09:04:14,987 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #100: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b7a59c2caeb4
+2026-12-09 09:04:15,018 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,049 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #101: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c9745e809f47
+2026-12-09 09:04:15,080 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,117 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #102: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f505f439a1d6
+2026-12-09 09:04:15,149 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,186 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #103: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0a0117027a24
+2026-12-09 09:04:15,222 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,253 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #104: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-43ece22b5725
+2026-12-09 09:04:15,291 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,325 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #105: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-826dc57822a9
+2026-12-09 09:04:15,361 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,417 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #106: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-3f878f9ce00c
+2026-12-09 09:04:15,452 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,484 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #107: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4fd6080b4194
+2026-12-09 09:04:15,518 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,549 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #108: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-675a3078fa62
+2026-12-09 09:04:15,581 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,608 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #109: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8fc63f5a8796
+2026-12-09 09:04:15,639 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:15,668 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #110: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-309e6a272fc7
+2026-12-09 09:04:15,699 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,728 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #111: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5edb095925f1
+2026-12-09 09:04:15,758 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:15,787 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #112: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-abcf5d4b5be1
+2026-12-09 09:04:15,819 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,853 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #113: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4ee4e44e64b1
+2026-12-09 09:04:15,890 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,922 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #114: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-65197ebb8b01
+2026-12-09 09:04:15,955 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:15,986 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #115: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-cb20ba3a7950
+2026-12-09 09:04:16,023 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,054 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #116: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-587c4b77b2ee
+2026-12-09 09:04:16,087 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,124 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #117: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-7e2a14e4d150
+2026-12-09 09:04:16,158 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,190 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #118: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f49e1f8690ee
+2026-12-09 09:04:16,228 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,261 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #119: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c9424984581d
+2026-12-09 09:04:16,294 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,356 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #120: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a0f37f4cbc5b
+2026-12-09 09:04:16,399 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 53 chars)
+2026-12-09 09:04:16,442 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #121: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2f2670a54931
+2026-12-09 09:04:16,476 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,508 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #122: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2c7df4dd3363
+2026-12-09 09:04:16,545 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,576 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #123: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-55243708a919
+2026-12-09 09:04:16,628 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,678 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #124: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c182adddca60
+2026-12-09 09:04:16,720 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,763 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #125: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-87c5ef8d2c55
+2026-12-09 09:04:16,808 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,862 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #126: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1264e04aa67b
+2026-12-09 09:04:16,894 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:16,927 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #127: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-fba0726a9cfd
+2026-12-09 09:04:16,964 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,022 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #128: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c50702f29e79
+2026-12-09 09:04:17,059 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,094 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #129: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-fc2ad85d28cf
+2026-12-09 09:04:17,125 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,164 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #130: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6ab6e1646b8f
+2026-12-09 09:04:17,228 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,276 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #131: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-92c35629e927
+2026-12-09 09:04:17,318 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,351 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #132: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a9a31e875860
+2026-12-09 09:04:17,401 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,434 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #133: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f45a5d60b310
+2026-12-09 09:04:17,468 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:17,505 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #134: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9d412038e5e8
+2026-12-09 09:04:17,540 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,579 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #135: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-262607dc83eb
+2026-12-09 09:04:17,619 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,659 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #136: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4b196739226f
+2026-12-09 09:04:17,696 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,734 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #137: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1854f191a431
+2026-12-09 09:04:17,770 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,802 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #138: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-be9d8d460eb7
+2026-12-09 09:04:17,836 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,869 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #139: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-683139deb9a8
+2026-12-09 09:04:17,903 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:17,945 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #140: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c257a71b040a
+2026-12-09 09:04:17,977 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,017 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #141: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-91e62ebc81df
+2026-12-09 09:04:18,068 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,163 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #142: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4414c2f4dd84
+2026-12-09 09:04:18,224 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,295 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #143: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-70fb4e8ba4e4
+2026-12-09 09:04:18,344 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,382 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #144: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-bcd6b3437028
+2026-12-09 09:04:18,414 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,463 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #145: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d7aea3965d70
+2026-12-09 09:04:18,494 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,543 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #146: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-91cb544fda5d
+2026-12-09 09:04:18,580 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,638 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #147: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e5ecb5b09cdb
+2026-12-09 09:04:18,670 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,707 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #148: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-34f37f4c875c
+2026-12-09 09:04:18,741 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:18,778 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #149: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-11e661ea23e2
+2026-12-09 09:04:18,811 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,862 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #150: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9e56975d9e70
+2026-12-09 09:04:18,896 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:18,944 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #151: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5960f7a60f48
+2026-12-09 09:04:18,979 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,021 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #152: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2e798d273c96
+2026-12-09 09:04:19,063 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,105 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #153: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a3e439e7708f
+2026-12-09 09:04:19,185 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,260 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #154: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e7673d14886c
+2026-12-09 09:04:19,291 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:19,344 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #155: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0214744bb44d
+2026-12-09 09:04:19,401 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,462 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #156: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5a42f5cced52
+2026-12-09 09:04:19,496 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,533 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #157: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-53c7566d7699
+2026-12-09 09:04:19,567 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,603 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #158: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-053b72a34928
+2026-12-09 09:04:19,637 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,676 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #159: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1da5f9c881ff
+2026-12-09 09:04:19,716 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,761 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #160: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a3bdbeaec7af
+2026-12-09 09:04:19,796 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,833 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #161: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d056866c1bf0
+2026-12-09 09:04:19,876 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,918 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #162: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9089156ce41b
+2026-12-09 09:04:19,951 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:19,998 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #163: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6f55a128d125
+2026-12-09 09:04:20,037 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,078 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #164: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6a839d10178d
+2026-12-09 09:04:20,111 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,157 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #165: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-84606c104341
+2026-12-09 09:04:20,199 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,235 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #166: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d4f3b0d9a702
+2026-12-09 09:04:20,267 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:20,318 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #167: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-188a9b90fe8c
+2026-12-09 09:04:20,354 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,393 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #168: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-968ad5be9351
+2026-12-09 09:04:20,424 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:20,475 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #169: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-8ad8aa754c26
+2026-12-09 09:04:20,508 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,546 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #170: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4f82870a9c3f
+2026-12-09 09:04:20,579 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,623 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #171: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-52b181c43627
+2026-12-09 09:04:20,657 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,700 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #172: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0ccba307e90e
+2026-12-09 09:04:20,734 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,774 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #173: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2cb647e8a650
+2026-12-09 09:04:20,814 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,855 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #174: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4f54e11536a4
+2026-12-09 09:04:20,889 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:20,926 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #175: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-687629311a1c
+2026-12-09 09:04:20,957 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,014 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #176: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1436792863b1
+2026-12-09 09:04:21,047 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,089 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #177: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f736ea43fb86
+2026-12-09 09:04:21,120 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:21,160 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #178: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-df4af879a631
+2026-12-09 09:04:21,191 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,233 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #179: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-401a128df54b
+2026-12-09 09:04:21,265 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,305 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #180: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e4149af14e4d
+2026-12-09 09:04:21,337 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,375 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #181: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-235be64038c7
+2026-12-09 09:04:21,405 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:21,454 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #182: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-683777a789e7
+2026-12-09 09:04:21,487 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,531 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #183: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-fd93bbd72bee
+2026-12-09 09:04:21,566 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,616 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #184: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6e693639c553
+2026-12-09 09:04:21,648 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,688 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #185: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f94373b09fc1
+2026-12-09 09:04:21,741 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.05s, 53 chars)
+2026-12-09 09:04:21,785 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #186: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f6446da999a7
+2026-12-09 09:04:21,816 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:21,855 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #187: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-33df4c20a59a
+2026-12-09 09:04:21,890 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:21,932 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #188: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-80b9a2d50ef8
+2026-12-09 09:04:21,978 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 53 chars)
+2026-12-09 09:04:22,023 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #189: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-605e6398514e
+2026-12-09 09:04:22,058 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,098 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #190: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-c7fc9f5f644a
+2026-12-09 09:04:22,132 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,180 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #191: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-32e3c9c9a0ab
+2026-12-09 09:04:22,220 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,265 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #192: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-93be1d700612
+2026-12-09 09:04:22,297 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,340 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #193: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1f172baa6b0d
+2026-12-09 09:04:22,375 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,417 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #194: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-b91576b7db07
+2026-12-09 09:04:22,451 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,494 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #195: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d3125aa049f4
+2026-12-09 09:04:22,526 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:22,575 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #196: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-ea9aa3c5b0d6
+2026-12-09 09:04:22,611 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,660 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #197: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4dc424a10aa9
+2026-12-09 09:04:22,693 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,751 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #198: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-28887e053543
+2026-12-09 09:04:22,783 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,826 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #199: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-397dedc1876a
+2026-12-09 09:04:22,868 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:22,929 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #200: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-d75c026a8cbf
+2026-12-09 09:04:22,969 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,026 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #201: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-dc9db6f6cc39
+2026-12-09 09:04:23,058 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,108 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #202: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f6b25855db84
+2026-12-09 09:04:23,143 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,188 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #203: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-330b76235e01
+2026-12-09 09:04:23,225 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,271 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #204: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-223f83190a83
+2026-12-09 09:04:23,308 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,358 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #205: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-abf9a0db3210
+2026-12-09 09:04:23,396 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,443 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #206: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f6e97f682c5b
+2026-12-09 09:04:23,476 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,522 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #207: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-76d8d6132319
+2026-12-09 09:04:23,554 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,594 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #208: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-672bf85c80cf
+2026-12-09 09:04:23,625 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,668 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #209: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2653a8f19b63
+2026-12-09 09:04:23,700 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.02s, 53 chars)
+2026-12-09 09:04:23,748 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #210: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-cb35d4b52b4a
+2026-12-09 09:04:23,783 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,836 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #211: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-993a342ae8a0
+2026-12-09 09:04:23,869 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:23,918 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #212: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-934b21b2709e
+2026-12-09 09:04:23,951 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,004 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #213: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f037456fcee7
+2026-12-09 09:04:24,047 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,114 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #214: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-45dd8913e748
+2026-12-09 09:04:24,149 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,217 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #215: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1287e3b99a0f
+2026-12-09 09:04:24,257 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,326 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #216: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-83eea48f78e7
+2026-12-09 09:04:24,367 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,430 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #217: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-082ad9fbe301
+2026-12-09 09:04:24,465 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,530 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #218: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-42730f470398
+2026-12-09 09:04:24,568 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,628 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #219: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-9b9336ac7a2c
+2026-12-09 09:04:24,665 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,716 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #220: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4044a528fdaf
+2026-12-09 09:04:24,751 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:24,813 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #221: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-4caf926f22b6
+2026-12-09 09:04:24,856 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 53 chars)
+2026-12-09 09:04:24,927 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #222: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5db6b9b4a942
+2026-12-09 09:04:24,968 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,027 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #223: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a6c18afb86b8
+2026-12-09 09:04:25,073 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,141 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #224: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a566da52cedc
+2026-12-09 09:04:25,184 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 53 chars)
+2026-12-09 09:04:25,254 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #225: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-520e8b09c8f5
+2026-12-09 09:04:25,297 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,372 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #226: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-cb1f9918b6a7
+2026-12-09 09:04:25,412 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,488 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #227: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-3890edd543c0
+2026-12-09 09:04:25,536 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.04s, 53 chars)
+2026-12-09 09:04:25,598 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #228: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5b63e65ae080
+2026-12-09 09:04:25,637 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,697 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #229: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5aa9bca5e22b
+2026-12-09 09:04:25,734 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,821 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #230: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e4262ad1c3ca
+2026-12-09 09:04:25,859 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:25,919 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #231: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-2255a28b7154
+2026-12-09 09:04:25,957 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,014 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #232: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-98ce9059bd70
+2026-12-09 09:04:26,048 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,119 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #233: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-279f40be926f
+2026-12-09 09:04:26,157 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,214 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #234: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0eab42f2a008
+2026-12-09 09:04:26,247 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,303 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #235: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-15e569dadbd9
+2026-12-09 09:04:26,336 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,388 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #236: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0e03d441b607
+2026-12-09 09:04:26,422 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,493 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #237: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-25dd43b1b3df
+2026-12-09 09:04:26,534 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,602 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #238: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-6267cb3087e2
+2026-12-09 09:04:26,642 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,702 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #239: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-fb7cf36dd68c
+2026-12-09 09:04:26,738 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,795 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #240: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5587a57c9a64
+2026-12-09 09:04:26,831 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,894 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #241: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-0ddc054f3023
+2026-12-09 09:04:26,929 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:26,991 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #242: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-06b939c1cb35
+2026-12-09 09:04:27,027 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,092 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #243: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-f206d4c33be4
+2026-12-09 09:04:27,132 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,182 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #244: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-a9eb7f34d337
+2026-12-09 09:04:27,216 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,269 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #245: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e614106922f8
+2026-12-09 09:04:27,302 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,355 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #246: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-85fed2857708
+2026-12-09 09:04:27,393 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,463 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #247: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-e904febf6bc0
+2026-12-09 09:04:27,501 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,553 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #248: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1b43a971a1ec
+2026-12-09 09:04:27,587 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,636 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #249: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-1d6d41f11651
+2026-12-09 09:04:27,668 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,725 INFO [20261209_090409_da9b6b] agent.conversation_loop: API call #250: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5b0afd8ab68f
+2026-12-09 09:04:27,760 INFO [20261209_090409_da9b6b] agent.tool_executor: tool terminal completed (0.03s, 53 chars)
+2026-12-09 09:04:27,797 WARNING [20261209_090409_da9b6b] agent.chat_completion_helpers: Iteration summary emitted tool calls; discarding them
+2026-12-09 09:04:27,849 WARNING [20261209_090409_da9b6b] agent.chat_completion_helpers: Iteration summary emitted tool calls; discarding them
+2026-12-09 09:04:27,854 INFO [20261209_090409_da9b6b] agent.conversation_loop: Turn ended: reason=max_iterations_reached(250/250) model=mock-model api_calls=250/250 budget=250/250 tool_turns=250 last_msg_role=assistant response_len=62 session=20261209_090409_da9b6b
+2026-12-09 09:04:27,927 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=ThreadPoolExecutor-0_0:139621268666048 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:27,927 INFO run_agent: OpenAI client closed (agent_close, shared=False, tcp_force_closed=0) thread=ThreadPoolExecutor-0_0:139621268666048 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:27,932 INFO hermes_cli.mem_trim: memory trim: reason=agent close malloc_trim=1 collected=False rss_kib=362132->356904 rss_anon_kib=311568->306340 threads=33 duration_ms=1.4
+2026-12-09 09:04:27,988 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.tool_executor: tool delegate_task completed (18.61s, 36098 chars)
+2026-12-09 09:04:28,017 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.conversation_loop: API call #2: model=mock-model provider=custom in=1000 out=20 total=1020 latency=0.0s id=chatcmpl-5111b2fb2dd9
+2026-12-09 09:04:28,025 INFO [local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=mock-model api_calls=2/9223372036854775807 budget=2/9223372036854775807 tool_turns=1 last_msg_role=assistant response_len=611 session=local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8
+2026-12-09 09:04:28,046 INFO gateway.run: response ready: platform=local chat=local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8 session=agent:main:local:dm:local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8 time=19.8s api_calls=2 response=611 chars
+2026-12-09 09:04:28,099 INFO gateway.platforms.base: [Local] Sending response (611 chars) to local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8
+2026-12-09 09:04:28,349 INFO run_agent: Shared OpenAI client retired (cache_evict, tcp_shutdown=0, fd_release=deferred_to_gc) thread=agent-evict-agent:main:local:dm:loca:139621268666048 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:28,350 INFO run_agent: OpenAI client closed (cache_evict, shared=False, tcp_force_closed=0) thread=agent-evict-agent:main:local:dm:loca:139621268666048 provider=custom base_url=http://127.0.0.1:18190/t/e2-h0236/v1 model=mock-model
+2026-12-09 09:04:28,355 INFO cli: CLI cleanup calling memory shutdown for session local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8 with 4 message(s)
+2026-12-09 09:04:28,374 INFO cli: CLI cleanup calling memory shutdown for session local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8 with 4 message(s)
+2026-12-09 09:04:28,693 INFO tui_gateway.ws: ws closed peer=127.0.0.1:52728 reason=client_disconnect(code=1005,reason=) messages=8 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-12-09 09:04:29,363 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:04:29,363 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=2.08
+2026-12-09 09:04:29,367 INFO gateway.run: Stopping gateway...
+2026-12-09 09:04:29,369 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.00s
+2026-12-09 09:04:29,371 INFO gateway.run: Shutdown phase: drain done at +0.00s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:04:29,535 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:04:29,535 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.17s
+2026-12-09 09:04:29,541 INFO tools.terminal_tool: Manually cleaned up environment for task: session:agent:main:local:dm:local-20f5de1373ca6ffffea3e3ab8f4134075bf3cfe2999b88982dabd4f82f5d68f8
+2026-12-09 09:04:29,541 INFO tools.terminal_tool: Cleaned 1 environments
+2026-12-09 09:04:29,543 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.18s
+2026-12-09 09:04:29,545 INFO gateway.run: Shutdown phase: executor quiesced at +0.18s
+2026-12-09 09:04:29,556 INFO gateway.run: Shutdown phase: SessionDB close done at +0.19s
+2026-12-09 09:04:29,557 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:04:29,561 INFO gateway.run: Gateway stopped (total teardown 0.19s)
+2026-12-09 09:04:29,563 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:04:29,664 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

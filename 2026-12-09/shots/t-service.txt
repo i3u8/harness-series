@@ -1,0 +1,18 @@
+## Hermes 0.23.6 (no messaging platform connected)
+$ hermes gateway install --if-missing
+  No messaging platform connected, so no gateway service was installed. Connect one with: hermes setup gateway
+
+## Hermes 1.0.0 (same home)
+$ hermes gateway install --if-missing
+Run Hermes in the background at login? Routines and phone connections work without opening Hermes. [Y/n]: n
+  No service installed. Run: hermes gateway run
+  Hermes won't run in the background: open Hermes after you log in to use routines and phone connections. Turn it on anytime: hermes gateway install
+$ hermes gateway service-status --json
+{"available":true,"backend":"systemd","choice":"decline","enabled":false,"installed":false,"managed":false,"reason":null}
+$ grep service_install_choice ~/.hermes/config.yaml
+  service_install_choice: decline
+
+## Hermes 0.23.6
+$ hermes gateway service-status --json
+hermes gateway: 'service-status' is not a `hermes gateway` command.
+Did you mean: status?

@@ -1,0 +1,1541 @@
+=== codex-rs/app-server-protocol/schema/precomputed/app-server-exports-stable.json.zst
+
+=== codex-rs/app-server-protocol/src/protocol/v2/permissions.rs
+@@ -258,6 +258,14 @@ v2_enum_from_core!(
+ #[ts(tag = "kind")]
+ #[ts(export_to = "v2/")]
+ pub enum FileSystemSpecialPath {
++    // This restriction is internal to saved profiles. Never expose it as an
++    // additional grant an app-server client can submit or approve.
++    #[serde(skip)]
++    #[ts(skip)]
++    #[schemars(skip)]
++    InheritedMetadata {
++        source: AbsolutePathBuf,
++    },
+     Root,
+     Minimal,
+     #[serde(alias = "current_working_directory")]
+@@ -285,6 +293,9 @@ impl From<CoreFileSystemSpecialPath> for FileSystemSpecialPath {
+             },
+             CoreFileSystemSpecialPath::Tmpdir => Self::Tmpdir,
+             CoreFileSystemSpecialPath::SlashTmp => Self::SlashTmp,
++            CoreFileSystemSpecialPath::InheritedMetadata { source } => {
++                Self::InheritedMetadata { source }
++            }
+             CoreFileSystemSpecialPath::Unknown { path, subpath } => Self::Unknown {
+                 path,
+                 subpath: subpath
+@@ -306,6 +317,9 @@ impl From<FileSystemSpecialPath> for CoreFileSystemSpecialPath {
+             },
+             FileSystemSpecialPath::Tmpdir => Self::Tmpdir,
+             FileSystemSpecialPath::SlashTmp => Self::SlashTmp,
++            FileSystemSpecialPath::InheritedMetadata { source } => {
++                Self::InheritedMetadata { source }
++            }
+             FileSystemSpecialPath::Unknown { path, subpath } => Self::Unknown {
+                 path,
+                 subpath: subpath.map(LegacyAppPathString::into_string),
+=== codex-rs/core/src/config/permissions.rs
+@@ -327,6 +327,9 @@ fn insert_special_filesystem_permission_toml(
+                 FilesystemPermissionToml::Access(access),
+             );
+         }
++        FileSystemSpecialPath::InheritedMetadata { .. } => {
++            unreachable!("built-in static permissions have no resume boundaries")
++        }
+         FileSystemSpecialPath::Unknown { path, subpath } => {
+             if let Some(subpath) = subpath {
+                 insert_scoped_filesystem_permission_toml(entries, path, subpath, access);
+=== codex-rs/core/src/context/environment_context.rs
+@@ -203,6 +203,8 @@ impl From<ManagedFileSystemPermissions> for ManagedFileSystemContext {
+                 mut entries,
+                 glob_scan_max_depth,
+             } => {
++                // Only the executor needs the parent's metadata paths to protect their targets.
++                entries.retain(|entry| entry.inherited_metadata_source().is_none());
+                 dedupe_file_system_entries(&mut entries);
+                 Self::Restricted {
+                     entries,
+@@ -411,6 +413,9 @@ fn render_special_path(value: &FileSystemSpecialPath) -> String {
+         }
+         FileSystemSpecialPath::Tmpdir => ":tmpdir".to_string(),
+         FileSystemSpecialPath::SlashTmp => ":slash_tmp".to_string(),
++        FileSystemSpecialPath::InheritedMetadata { .. } => {
++            unreachable!("inherited metadata is filtered from the filesystem context")
++        }
+         FileSystemSpecialPath::Unknown { path, subpath } => {
+             render_special_path_with_subpath(path, subpath)
+         }
+=== codex-rs/core/src/context/world_state/environment_render_tests.rs
+@@ -181,6 +181,14 @@ fn serialize_environment_context_with_network() {
+ fn workspace_write_permission_profile_with_private_denials() -> PermissionProfile {
+     PermissionProfile::from_runtime_permissions(
+         &FileSystemSandboxPolicy::restricted(vec![
++            FileSystemSandboxEntry::new(
++                FileSystemPath::Special {
++                    value: FileSystemSpecialPath::InheritedMetadata {
++                        source: test_abs_path("/parent-only/.codex"),
++                    },
++                },
++                FileSystemAccessMode::Deny,
++            ),
+             FileSystemSandboxEntry {
+                 path: FileSystemPath::Special {
+                     value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+=== codex-rs/linux-sandbox/src/bwrap.rs
+@@ -450,6 +450,7 @@ fn create_filesystem_args(
+         writable_roots.push(WritableRoot {
+             root: AbsolutePathBuf::from_absolute_path("/")?,
+             read_only_subpaths: Vec::new(),
++            protected_entries: Default::default(),
+             protected_metadata_names: Vec::new(),
+         });
+     }
+=== codex-rs/mxc-sandbox/src/policy.rs
+@@ -138,6 +138,10 @@ pub(super) fn build_request(
+         return Err(PolicyError::EmptyCommand);
+     }
+     let permissions = &command.permissions;
++    if permissions.has_inherited_metadata() {
++        return Err(PolicyError::UnsupportedSymbolicPath);
++    }
++
+     let cwd = &command.sandbox_policy_cwd;
+     if !cwd.is_absolute() {
+         return Err(PolicyError::RelativePolicyCwd);
+@@ -465,7 +469,10 @@ pub(super) fn materialize_volume_roots(
+             FileSystemPath::Path { .. }
+             | FileSystemPath::GlobPattern { .. }
+             | FileSystemPath::Special {
+-                value: FileSystemSpecialPath::Minimal | FileSystemSpecialPath::Unknown { .. },
++                value:
++                    FileSystemSpecialPath::Minimal
++                    | FileSystemSpecialPath::InheritedMetadata { .. }
++                    | FileSystemSpecialPath::Unknown { .. },
+             } => entries.push(entry),
+         }
+     }
+=== codex-rs/protocol/src/models.rs
+@@ -702,6 +702,12 @@ impl PermissionProfile {
+         }
+     }
+ 
++    /// Whether a resumed worker needs enforcement of inherited write restrictions.
++    pub fn has_inherited_metadata(&self) -> bool {
++        matches!(self, Self::Managed {file_system: ManagedFileSystemPermissions::Restricted {entries, ..}, ..}
++            if entries.iter().any(|entry| entry.inherited_metadata_source().is_some()))
++    }
++
+     /// Whether this profile has filesystem rules relative to the execution host's workspace roots.
+     pub fn has_workspace_root_rules(&self) -> bool {
+         matches!(
+=== codex-rs/protocol/src/permission_profile_intersection.rs
+@@ -1,3 +1,4 @@
++use std::collections::BTreeSet;
+ use std::path::Path;
+ 
+ use codex_utils_absolute_path::AbsolutePathBuf;
+@@ -7,6 +8,7 @@ use thiserror::Error;
+ use crate::models::PermissionProfile;
+ use crate::permissions::FileSystemAccessMode;
+ use crate::permissions::FileSystemPath;
++use crate::permissions::FileSystemPolicyProjection;
+ use crate::permissions::FileSystemSandboxEntry;
+ use crate::permissions::FileSystemSandboxKind;
+ use crate::permissions::FileSystemSandboxPolicy;
+@@ -15,8 +17,11 @@ use crate::permissions::NetworkSandboxPolicy;
+ use crate::permissions::PROTECTED_METADATA_PATH_NAMES;
+ use crate::permissions::ReadDenyMatcher;
+ use crate::permissions::default_read_only_subpaths_for_writable_root;
++use crate::permissions::is_protected_metadata_name;
+ use crate::permissions::project_roots_glob_pattern;
+ 
++const METADATA_LINKS: bool = cfg!(target_os = "macos");
++
+ /// A policy cannot be intersected without weakening either input.
+ #[derive(Clone, Debug, Eq, Error, PartialEq)]
+ pub enum PermissionIntersectionError {
+@@ -31,8 +36,7 @@ pub enum PermissionIntersectionError {
+ /// Intersects already-effective filesystem permissions and network access.
+ ///
+ /// Both profiles must already be materialized for the same local executor and
+-/// cwd. Concrete grant paths are canonicalized before comparison and in the
+-/// result, so symlinks cannot acquire authority beyond either input.
++/// cwd. macOS keeps mutable write paths intact for Seatbelt validation.
+ /// Unsupported policy shapes fail closed.
+ pub fn intersect_effective_permission_profiles(
+     authority: &PermissionProfile,
+@@ -107,6 +111,24 @@ pub fn intersect_effective_permission_profiles(
+         ));
+     }
+ 
++    // Intersect common defaults but keep either side's no-write restrictions.
++    let value = FileSystemSpecialPath::Minimal;
++    let minimal = FileSystemSandboxEntry::new(
++        FileSystemPath::Special { value },
++        FileSystemAccessMode::Read,
++    );
++    let shared_defaults =
++        authority_policy.entries.contains(&minimal) && requested_policy.entries.contains(&minimal);
++    let mut boundaries = BTreeSet::new();
++    for policy in [&mut authority_policy, &mut requested_policy] {
++        policy.entries.retain(|e| {
++            if let Some(source) = e.inherited_metadata_source() {
++                boundaries.insert(source.clone());
++                return false;
++            }
++            !shared_defaults || e != &minimal
++        });
++    }
+     normalize_policy(&mut authority_policy)?;
+     normalize_policy(&mut requested_policy)?;
+     let tmpdir = FileSystemPath::Special {
+@@ -147,15 +169,26 @@ pub fn intersect_effective_permission_profiles(
+         .map_err(PermissionIntersectionError::UnsupportedPath)?;
+     let requested_denies = ReadDenyMatcher::try_new_for_local_paths(&requested_policy, cwd)
+         .map_err(PermissionIntersectionError::UnsupportedPath)?;
+-    let sources = [
+-        (&authority_policy, authority_denies.as_ref()),
+-        (&requested_policy, requested_denies.as_ref()),
+-    ];
++    let unrestricted_reads = authority_policy.has_full_disk_read_access()
++        && requested_policy.has_full_disk_read_access();
+     let mut paths = Vec::new();
+     let mut denies = Vec::new();
+     let mut glob_depth: Option<Option<usize>> = None;
+-    for (policy, _) in sources {
+-        let writable_roots = policy.get_writable_roots_with_cwd(cwd);
++    let mut legacy_grants = Vec::new();
++    let mut metadata_sources = BTreeSet::new();
++    for policy in [&mut authority_policy, &mut requested_policy] {
++        // Older optional reads can be either grants or exclusions. Only that
++        // compatibility path needs a projected policy before launch on Unix.
++        let is_optional = FileSystemSandboxEntry::skips_missing_path;
++        let legacy = (!METADATA_LINKS || policy.entries.iter().any(is_optional))
++            .then(|| policy.resolve_for_enforcement(cwd, FileSystemPolicyProjection::Native))
++            .transpose()
++            .map_err(|e| PermissionIntersectionError::UnsupportedPath(e.to_string()))?;
++        let writable_roots = legacy
++            .as_ref()
++            .map(|plan| plan.writable_roots.as_slice())
++            .unwrap_or_default();
++        let full_read = policy.has_full_disk_read_access();
+         for entry in &policy.entries {
+             if entry.access == FileSystemAccessMode::Deny && !denies.contains(entry) {
+                 denies.push(entry.clone());
+@@ -172,18 +205,43 @@ pub fn intersect_effective_permission_profiles(
+             let Some(path) = entry_path(entry, cwd)? else {
+                 continue;
+             };
++            if METADATA_LINKS && entry.access.can_write() && path.parent().is_some() {
++                for name in PROTECTED_METADATA_PATH_NAMES {
++                    let source = path.join(*name);
++                    if !policy.can_write_local_path_with_cwd(&source, cwd) {
++                        metadata_sources.insert(source.clone());
++                        paths.push(source);
++                    }
++                }
++            }
++            // A previous resume can leave a metadata read without its original project.
++            let read = METADATA_LINKS && entry.access == FileSystemAccessMode::Read;
++            let metadata = read && is_metadata_name(&path);
++            let source = metadata
++                && (path.is_symlink()
++                    || entry.skips_missing_path()
++                        && path
++                            .parent()
++                            .is_some_and(|p| policy.can_read_local_path_with_cwd(&p, cwd)));
++            let inherited = source || metadata && full_read || read && unrestricted_reads;
++            if source {
++                metadata_sources.insert(path.clone());
++            }
++            // A normalized Linux target may be the child's only read grant.
+             if entry.skips_missing_path()
++                && !inherited
++                && !(cfg!(target_os = "linux")
++                    && read
++                    && path.exists()
++                    && matches!(entry.path, FileSystemPath::Path { .. }))
+                 && (entry.access != FileSystemAccessMode::Read
+                     || !writable_roots.iter().any(|root| {
+                         root.read_only_subpaths.contains(&path)
+                             || default_read_only_subpaths_for_writable_root(
+                                 &root.root, /*protect_missing_dot_codex*/ false,
+                             )
+                             .contains(&path)
+-                            || path.parent().as_ref() == Some(&root.root)
+-                                && PROTECTED_METADATA_PATH_NAMES.iter().any(|name| {
+-                                    path.as_path().file_name() == Some(std::ffi::OsStr::new(name))
+-                                })
++                            || path.parent().as_ref() == Some(&root.root) && is_metadata_name(&path)
+                     }))
+             {
+                 return Err(PermissionIntersectionError::UnsupportedPath(
+@@ -192,17 +250,24 @@ pub fn intersect_effective_permission_profiles(
+             }
+             paths.push(path);
+         }
+-        paths.extend(policy.get_readable_roots_with_cwd(cwd));
+-        for root in writable_roots {
+-            paths.push(root.root.clone());
+-            paths.extend(
+-                PROTECTED_METADATA_PATH_NAMES
+-                    .iter()
+-                    .map(|name| root.root.join(name)),
+-            );
+-            paths.extend(root.read_only_subpaths);
++        if !METADATA_LINKS && let Some(resolved) = legacy {
++            paths.extend(resolved.readable_roots);
++            for root in &resolved.writable_roots {
++                paths.push(root.root.clone());
++                paths.extend(
++                    PROTECTED_METADATA_PATH_NAMES
++                        .iter()
++                        .map(|name| root.root.join(name)),
++                );
++                paths.extend(root.read_only_subpaths.iter().cloned());
++            }
++            legacy_grants.push(resolved.writable_roots);
+         }
+     }
++    let sources = [
++        (&authority_policy, authority_denies.as_ref()),
++        (&requested_policy, requested_denies.as_ref()),
++    ];
+     paths.sort_by(|left, right| {
+         left.as_path()
+             .components()
+@@ -217,10 +282,24 @@ pub fn intersect_effective_permission_profiles(
+     let intersection_denies = ReadDenyMatcher::try_new_for_local_paths(&intersection, cwd)
+         .map_err(PermissionIntersectionError::UnsupportedPath)?;
+ 
++    let mut retained_writes = BTreeSet::new();
+     for path in paths {
+         let [left, right] =
+             sources.map(|(policy, denies)| effective_access(policy, denies, path.as_path(), cwd));
+-        let access = intersect_access(left, right);
++        let mut access = intersect_access(left, right);
++        // Dropping a source keeps its target restricted unless independently reopened.
++        let inherited_read = access.can_write()
++            && legacy_grants.iter().any(|roots| {
++                let mut covering = roots
++                    .iter()
++                    .filter(|r| path.starts_with(&r.root))
++                    .peekable();
++                covering.peek().is_some()
++                    && covering.all(|r| r.read_only_subpaths.iter().any(|p| path.starts_with(p)))
++            });
++        if inherited_read {
++            access = FileSystemAccessMode::Read;
++        }
+         let current = effective_access(
+             &intersection,
+             intersection_denies.as_ref(),
+@@ -240,9 +319,26 @@ pub fn intersect_effective_permission_profiles(
+                     && entry_path(entry, cwd).ok().flatten().as_ref() == Some(&path)
+             })
+         });
+-        if access == current && !optional_metadata && !required_restriction {
++        // The launch host rechecks exclusions without adding read grants.
++        if metadata_sources.contains(&path) {
++            if !path.parent().is_some_and(|p| retained_writes.contains(&p)) {
++                boundaries.insert(path.clone());
++            }
++            if !required_restriction && current.can_read() && access == FileSystemAccessMode::Read {
++                continue;
++            }
++        }
++        if access == current
++            && !required_restriction
++            && (!optional_metadata
++                || access == FileSystemAccessMode::Deny
++                || METADATA_LINKS && common_temp.is_none())
++        {
+             continue;
+         }
++        if access.can_write() {
++            retained_writes.insert(path.clone());
++        }
+         let path = if path.as_path().parent().is_none()
+             && cwd.starts_with(path.as_path())
+             && sources
+@@ -253,6 +349,7 @@ pub fn intersect_effective_permission_profiles(
+         } else {
+             path.into()
+         };
++        let optional_metadata = optional_metadata || inherited_read;
+         let entry =
+             if optional_metadata && !required_restriction && access == FileSystemAccessMode::Read {
+                 FileSystemSandboxEntry::skip_missing_path(path, access)
+@@ -263,15 +360,30 @@ pub fn intersect_effective_permission_profiles(
+             intersection.entries.push(entry);
+         }
+     }
++    if shared_defaults {
++        intersection.entries.push(minimal);
++    }
+     if let Some(temp) = common_temp {
+         intersection.entries.push(temp);
+     }
++    // The launch host may still grant scratch writes after the last explicit write is gone.
++    for source in boundaries {
++        let value = FileSystemSpecialPath::InheritedMetadata { source };
++        intersection.entries.push(FileSystemSandboxEntry::new(
++            FileSystemPath::Special { value },
++            FileSystemAccessMode::Deny,
++        ));
++    }
+     Ok(PermissionProfile::from_runtime_permissions(
+         &intersection,
+         network,
+     ))
+ }
+ 
++fn is_metadata_name(path: &AbsolutePathBuf) -> bool {
++    path.file_name().is_some_and(is_protected_metadata_name)
++}
++
+ fn normalize_policy(
+     policy: &mut FileSystemSandboxPolicy,
+ ) -> Result<(), PermissionIntersectionError> {
+@@ -284,8 +396,34 @@ fn normalize_policy(
+                 let path = path.to_abs_path().map_err(|error| {
+                     PermissionIntersectionError::UnsupportedPath(error.to_string())
+                 })?;
++                // Seatbelt validates mutable write aliases on the execution host.
++                if cfg!(target_os = "macos") && entry.access.can_write() {
++                    entry.path = path
++                        .normalize_system_aliases()
++                        .map_err(|e| PermissionIntersectionError::UnsupportedPath(e.to_string()))?
++                        .into();
++                    continue;
++                }
++                // Keep metadata symlinks literal for launch. Reject mutable aliases in their parent.
++                if entry.access == FileSystemAccessMode::Read
++                    && METADATA_LINKS
++                    && is_metadata_name(&path)
++                    && path.is_symlink()
++                    && let Some(parent) = path.parent()
++                    && let Ok(physical) = parent.canonicalize()
++                    && canonicalize_preserving_symlinks(parent.as_path())
++                        .ok()
++                        .as_deref()
++                        == Some(physical.as_path())
++                    && let Some(name) = path.file_name()
++                {
++                    entry.path = physical.join(name).into();
++                    continue;
++                }
+                 let physical = if entry.access.can_write()
+-                    || entry.access == FileSystemAccessMode::Read && !entry.skips_missing_path()
++                    || entry.access == FileSystemAccessMode::Read
++                        && !entry.skips_missing_path()
++                        && !matches!(path.try_exists(), Ok(false))
+                 {
+                     path.canonicalize().map_err(|error| {
+                         PermissionIntersectionError::UnsupportedPath(format!(
+=== codex-rs/protocol/src/permission_profile_intersection_tests.rs
+@@ -13,6 +13,8 @@ use crate::permissions::FileSystemAccessMode::Deny;
+ use crate::permissions::FileSystemAccessMode::Read;
+ use crate::permissions::FileSystemAccessMode::Write;
+ use crate::permissions::FileSystemPath;
++#[cfg(target_os = "macos")]
++use crate::permissions::FileSystemPolicyProjection;
+ use crate::permissions::FileSystemSandboxEntry;
+ use crate::permissions::FileSystemSandboxPolicy;
+ use crate::permissions::FileSystemSandboxPolicyContext;
+@@ -139,7 +141,7 @@ fn effective_workspace_intersection_preserves_network_metadata_and_temp() {
+     for name in [".git", ".agents", ".codex", ".aws"] {
+         let protected = project.join(name);
+         assert!(!policy.can_write_local_path_with_cwd(protected.as_path(), root.as_path()));
+-        assert!(policy.entries.contains(&skipped(protected.into(), Read)));
++        assert!(policy.can_read_local_path_with_cwd(&protected, &root));
+     }
+     assert!(policy.entries.contains(&skipped(gitdir.into(), Read)));
+     let strict = rooted(
+@@ -346,6 +348,11 @@ fn canonical_grants_cannot_escape_through_readable_or_writable_symlinks() {
+     let parent = rooted(&root, Write, []);
+     let child = rooted(&internal_alias, Write, []);
+     let policy = intersection(&parent, &child, &root).file_system_sandbox_policy();
++    if cfg!(target_os = "macos") {
++        assert!(!policy.can_write_local_path_with_cwd(&inside, &root));
++        assert!(policy.entries.contains(&entry(&internal_alias, Write)));
++        return;
++    }
+     assert!(policy.can_write_local_path_with_cwd(inside.as_path(), root.as_path()));
+     assert!(
+         !policy
+@@ -354,6 +361,133 @@ fn canonical_grants_cannot_escape_through_readable_or_writable_symlinks() {
+     );
+ }
+ 
++#[cfg(target_os = "macos")]
++#[test]
++fn resume_keeps_metadata_link_entries_without_sealing_siblings() {
++    use std::os::unix::fs::symlink;
++
++    let temp = TempDir::new().unwrap();
++    let root = canonical(&temp);
++    let project = root.join("project");
++    let shared = root.join("shared");
++    let settings = shared.join("settings");
++    let bridge = AbsolutePathBuf::from_absolute_path(shared.as_path().join("~")).unwrap();
++    let pivot = shared.join("pivot");
++    std::fs::create_dir(&project).unwrap();
++    std::fs::create_dir_all(&pivot).unwrap();
++    let source = project.join(".codex");
++    let parent = rooted(&project, Write, [entry(&shared, Write)]);
++    let child = rooted(&shared, Write, []);
++
++    // A direct dangling target needs a concrete restriction even if the source is dropped.
++    symlink(&settings, &source).unwrap();
++    let direct = intersection(&parent, &child, &project);
++    let readonly = managed(vec![root_read()]);
++    let reduced = intersection(&direct, &readonly, &project);
++    assert!(reduced.has_inherited_metadata());
++    assert_eq!(intersection(&reduced, &child, &project), reduced);
++    let direct = intersection(&direct, &child, &project).file_system_sandbox_policy();
++    assert!(!direct.can_write_local_path_with_cwd(&settings, &project));
++    assert!(direct.can_write_local_path_with_cwd(&shared.join("sibling"), &project));
++
++    // A replacement must not turn the inherited write exclusion into a read grant.
++    let limited = managed(vec![entry(&shared, Write)]);
++    let resumed = intersection(&parent, &limited, &project).file_system_sandbox_policy();
++    symlink(&project, &settings).unwrap();
++    let reads = resumed.get_readable_roots_with_cwd(&project);
++    assert_eq!(reads, std::slice::from_ref(&shared));
++    std::fs::remove_file(&settings).unwrap();
++
++    // Both the intermediate symlink and the directory visited by `..` must stay
++    // in place, without blocking unrelated writes beneath the latter.
++    std::fs::remove_file(&source).unwrap();
++    std::fs::create_dir(&settings).unwrap();
++    symlink("pivot/../settings", &bridge).unwrap();
++    symlink(&bridge, &source).unwrap();
++    let bounded = intersection(&parent, &child, &project);
++    let limited = managed(vec![entry(&root, Read), entry(&shared, Write)]);
++    for profile in [
++        &bounded,
++        &intersection(&child, &bounded, &project),
++        &intersection(&parent, &limited, &project),
++    ] {
++        let policy = profile.file_system_sandbox_policy();
++        let resolved = policy
++            .resolve_for_enforcement(&project, FileSystemPolicyProjection::Native)
++            .unwrap();
++        let grant = &resolved.writable_roots[0];
++        assert_eq!(grant.root, shared);
++        assert!(grant.protected_entries.contains(&bridge));
++        assert!(grant.protected_entries.contains(&pivot));
++        assert!(grant.read_only_subpaths.contains(&settings));
++        let sibling = pivot.join("sibling");
++        assert!(grant.is_path_writable(&sibling));
++        assert!(policy.can_write_local_path_with_cwd(&sibling, &project));
++        assert!(!policy.can_write_local_path_with_cwd(&project, &project));
++    }
++
++    let other = root.join("other");
++    std::fs::create_dir(&other).unwrap();
++    symlink("local", other.join(".agents")).unwrap();
++    let writes = [entry(&project, Write), entry(&shared, Write)];
++    let owner = rooted(&other, Write, writes.clone());
++    let saved = managed(writes.to_vec());
++    let grants = |p| {
++        intersection(p, &saved, &project)
++            .file_system_sandbox_policy()
++            .get_writable_roots_with_cwd_preserving_mutable_paths(&project)
++    };
++    assert_eq!(grants(&owner), grants(&parent));
++    let reader = managed(vec![entry(&shared, Read)]);
++    let narrow = intersection(&reader, &bounded, &project);
++    assert_eq!(intersection(&reader, &narrow, &project), narrow);
++
++    // A retained project's missing name must not grant new reads after it becomes a link.
++    std::fs::remove_file(&source).unwrap();
++    let write = entry(&project, Write);
++    let local = managed(vec![write.clone()]);
++    let with_metadata = managed(vec![write, skipped(source.clone().into(), Read)]);
++    let read_only = intersection(&with_metadata, &readonly, &project);
++    assert_eq!(read_only, intersection(&local, &readonly, &project));
++    let kept = intersection(&with_metadata, &local, &project).file_system_sandbox_policy();
++    symlink(&settings, &source).unwrap();
++    let roots = kept.get_readable_roots_with_cwd(&project);
++    assert_eq!(roots, std::slice::from_ref(&project));
++    assert!(!kept.can_write_local_path_with_cwd(&source, &project));
++
++    let agents = project.join(".agents");
++    std::fs::create_dir(&agents).unwrap();
++    let common = entry(&agents, Read);
++    let reader = managed(vec![common.clone()]);
++    let wider = managed(vec![common, entry(&shared, Read)]);
++    for authority in [&readonly, &wider] {
++        let policy = intersection(authority, &reader, &project).file_system_sandbox_policy();
++        let roots = policy.get_readable_roots_with_cwd(&project);
++        assert_eq!(roots, std::slice::from_ref(&agents));
++    }
++
++    let nested_child = rooted(&shared, Write, [entry(&pivot, Write)]);
++    let bounded = intersection(&nested_child, &child, &project);
++    let policy = intersection(&bounded, &child, &project).file_system_sandbox_policy();
++    assert!(!policy.can_write_local_path_with_cwd(&pivot.join(".agents"), &project));
++    assert!(policy.can_write_local_path_with_cwd(&pivot.join("sibling"), &project));
++
++    // Dropping a nested project cannot add a new read outside either profile.
++    let outside = TempDir::new().unwrap();
++    std::fs::remove_file(&source).unwrap();
++    let nested = managed(vec![entry(&root, Write), entry(&project, Write)]);
++    let broad = managed(vec![entry(&root, Write)]);
++    for target in [None, Some(outside.path())] {
++        if let Some(target) = target {
++            symlink(target, &source).unwrap();
++        }
++        let result = intersection(&nested, &broad, &root).file_system_sandbox_policy();
++        assert!(!result.can_write_local_path_with_cwd(&source, &root));
++        assert!(result.can_write_local_path_with_cwd(&project.join("ok"), &root));
++        assert!(!result.can_read_local_path_with_cwd(outside.path(), &root));
++    }
++}
++
+ #[cfg(target_os = "macos")]
+ #[test]
+ fn macos_system_path_aliases_share_the_same_physical_permissions() {
+=== codex-rs/protocol/src/permissions.rs
+@@ -22,6 +22,7 @@ use strum_macros::Display;
+ use tracing::error;
+ use ts_rs::TS;
+ 
++use self::protected_targets::protect_metadata_symlink_targets;
+ use crate::models::PermissionProfile;
+ use crate::protocol::NetworkAccess;
+ use crate::protocol::SandboxPolicy;
+@@ -31,6 +32,7 @@ mod deny_read_validator;
+ mod enforcement;
+ mod local_aliases;
+ mod path_access;
++pub(crate) mod protected_targets;
+ mod target;
+ mod windows_glob;
+ 
+@@ -41,6 +43,7 @@ pub use deny_read_validator::DenyReadValidator;
+ pub use deny_read_validator::DenyReadViolation;
+ pub use enforcement::FileSystemPolicyProjection;
+ pub use enforcement::ResolvedFileSystemPermissions;
++use enforcement::RootResolution;
+ pub use local_aliases::LocalFileSystemPolicyMatcher;
+ pub use windows_glob::WindowsDenyReadGlobScan;
+ pub use windows_glob::windows_deny_read_glob_scan;
+@@ -176,6 +179,11 @@ impl FileSystemAccessMode {
+ #[serde(tag = "kind", rename_all = "snake_case")]
+ #[ts(tag = "kind")]
+ pub enum FileSystemSpecialPath {
++    /// Executor-local, subtractive metadata boundary carried across child resume.
++    /// Not a configuration token and never resolved as a grant (including a read).
++    InheritedMetadata {
++        source: AbsolutePathBuf,
++    },
+     Root,
+     Minimal,
+     #[serde(alias = "current_working_directory")]
+@@ -241,6 +249,15 @@ pub enum FileSystemSandboxEntryMissingPathBehavior {
+ }
+ 
+ impl FileSystemSandboxEntry {
++    pub fn inherited_metadata_source(&self) -> Option<&AbsolutePathBuf> {
++        match &self.path {
++            FileSystemPath::Special {
++                value: FileSystemSpecialPath::InheritedMetadata { source },
++            } => Some(source),
++            _ => None,
++        }
++    }
++
+     pub fn new(path: FileSystemPath, access: FileSystemAccessMode) -> Self {
+         Self {
+             path,
+@@ -323,6 +340,8 @@ pub struct FileSystemSandboxPolicyContext<'a> {
+ struct ResolvedFileSystemEntry {
+     path: AbsolutePathBuf,
+     access: FileSystemAccessMode,
++    ambient_temp_root: bool,
++    optional_read: bool,
+ }
+ 
+ struct PreparedFileSystemEntry<'a> {
+@@ -618,6 +637,17 @@ impl TryFrom<RawFileSystemSandboxEntry> for FileSystemSandboxEntry {
+     type Error = String;
+ 
+     fn try_from(entry: RawFileSystemSandboxEntry) -> Result<Self, Self::Error> {
++        if let RawFileSystemPath::Special {
++            value: FileSystemSpecialPath::InheritedMetadata { source },
++        } = &entry.path
++            && (!cfg!(target_os = "macos")
++                || entry.access != FileSystemAccessMode::Deny
++                || entry.missing_path_behavior.is_some()
++                || !source.file_name().is_some_and(is_protected_metadata_name))
++        {
++            return Err("invalid or unsupported inherited metadata boundary".to_string());
++        }
++
+         Ok(Self {
+             path: entry.path.try_into()?,
+             access: entry.access,
+@@ -783,6 +813,7 @@ impl FileSystemSandboxPolicy {
+         matches!(self.kind, FileSystemSandboxKind::Restricted)
+             && self.entries.iter().any(|entry| {
+                 entry.access == FileSystemAccessMode::Deny
++                    && entry.inherited_metadata_source().is_none()
+                     && !matches!(
+                         &entry.path,
+                         FileSystemPath::Special {
+@@ -877,6 +908,7 @@ impl FileSystemSandboxPolicy {
+                         {
+                             false
+                         }
++                        FileSystemSpecialPath::InheritedMetadata { .. } => true,
+                         FileSystemSpecialPath::Minimal | FileSystemSpecialPath::Unknown { .. } => {
+                             false
+                         }
+@@ -1126,6 +1158,17 @@ impl FileSystemSandboxPolicy {
+ 
+     /// Native-path compatibility adapter for local executor boundaries.
+     pub fn can_write_local_path_with_cwd(&self, path: &Path, cwd: &Path) -> bool {
++        let inherited = self
++            .entries
++            .iter()
++            .any(|e| e.inherited_metadata_source().is_some());
++        if inherited
++            && !self
++                .resolve_for_enforcement(cwd, FileSystemPolicyProjection::Native)
++                .is_ok_and(|plan| plan.writable_roots.iter().any(|r| r.is_path_writable(path)))
++        {
++            return false;
++        }
+         with_local_policy_context(path, cwd, |path, context| {
+             self.prepare_local_matching(context)
+                 .and_then(|matching| matching.can_write_path(path))
+@@ -1482,6 +1525,15 @@ impl FileSystemSandboxPolicy {
+         dedup_absolute_paths(
+             entries
+                 .iter()
++                // A redundant optional read must not grant a replacement link's destination.
++                .filter(|entry| {
++                    !entry.optional_read
++                        || !entry.path.parent().is_some_and(|p| {
++                            matching
++                                .resolve_access(&PathUri::from_abs_path(&p))
++                                .can_read()
++                        })
++                })
+                 .filter(|entry| entry.access.can_read())
+                 .filter(|entry| {
+                     matching
+@@ -1528,9 +1580,9 @@ impl FileSystemSandboxPolicy {
+                             AbsolutePathBuf::from_absolute_path(cwd).is_ok()
+                         }
+                         FileSystemSpecialPath::SlashTmp => cfg!(unix),
+-                        FileSystemSpecialPath::Minimal | FileSystemSpecialPath::Unknown { .. } => {
+-                            false
+-                        }
++                        FileSystemSpecialPath::Minimal
++                        | FileSystemSpecialPath::InheritedMetadata { .. }
++                        | FileSystemSpecialPath::Unknown { .. } => false,
+                     },
+                 }
+         })
+@@ -1596,15 +1648,35 @@ impl FileSystemSandboxPolicy {
+         let Ok(matching) = self.prepare_local_matching(&local_context.as_context()) else {
+             return Vec::new();
+         };
+-        Self::writable_roots(cwd, &resolved_entries, &matching, projection)
++        self.writable_roots(
++            cwd,
++            &resolved_entries,
++            &matching,
++            RootResolution::Compatibility(projection),
++        )
++        .unwrap_or_else(|err| {
++            error!(
++                "cannot protect workspace metadata symlink targets; withholding write access: {err}"
++            );
++            Vec::new()
++        })
+     }
+ 
+     fn writable_roots(
++        &self,
+         cwd: &Path,
+         resolved_entries: &[ResolvedFileSystemEntry],
+         matching: &LocalFileSystemPolicyMatcher<'_>,
+-        projection: FileSystemPolicyProjection,
+-    ) -> Vec<WritableRoot> {
++        resolution: RootResolution,
++    ) -> io::Result<Vec<WritableRoot>> {
++        let projection = resolution.projection();
++        let protect_metadata_targets = cfg!(target_os = "macos")
++            && projection != FileSystemPolicyProjection::PreSandboxExecutable
++            && projection != FileSystemPolicyProjection::LinuxMounts
++            && !matches!(
++                resolution,
++                RootResolution::Compatibility(FileSystemPolicyProjection::Native)
++            );
+         // Resolve precedence and filesystem aliases once per entry, rather than repeating
+         // that work for every writable root while collecting its read-only carveouts.
+         let effective_entries: Vec<&ResolvedFileSystemEntry> = resolved_entries
+@@ -1620,7 +1692,7 @@ impl FileSystemSandboxPolicy {
+             .iter()
+             .any(|entry| entry.access.can_write())
+         {
+-            return Vec::new();
++            return Ok(Vec::new());
+         }
+         // Include resolved gitdirs in the entries used to carve out broader grants.
+         // Seatbelt grants are independent, and later bubblewrap binds cover earlier mounts.
+@@ -1634,7 +1706,10 @@ impl FileSystemSandboxPolicy {
+         let resolved_gitdir_entries: Vec<ResolvedFileSystemEntry> = if include_resolved_gitdirs {
+             effective_entries
+                 .iter()
+-                .filter(|entry| entry.access.can_write())
++                .filter(|entry| {
++                    entry.access.can_write()
++                        && (!protect_metadata_targets || !entry.ambient_temp_root)
++                })
+                 .filter_map(|entry| {
+                     let dot_git = projection
+                         .resolve_writable_path(entry.path.clone())
+@@ -1647,6 +1722,8 @@ impl FileSystemSandboxPolicy {
+                 .map(|path| ResolvedFileSystemEntry {
+                     path,
+                     access: FileSystemAccessMode::Read,
++                    ambient_temp_root: false,
++                    optional_read: false,
+                 })
+                 .collect()
+         } else {
+@@ -1690,6 +1767,11 @@ impl FileSystemSandboxPolicy {
+         let effective_cwd = AbsolutePathBuf::from_absolute_path(cwd)
+             .ok()
+             .map(|cwd| projection.resolve_writable_path(cwd));
++        let metadata_roots: HashSet<_> = writable_entries
++            .iter()
++            .filter(|entry| !entry.entry.ambient_temp_root)
++            .map(|entry| &entry.effective_path)
++            .collect();
+ 
+         let mut roots: Vec<WritableRoot> = dedup_absolute_paths(
+             writable_entries
+@@ -1715,13 +1797,18 @@ impl FileSystemSandboxPolicy {
+                 .collect();
+             let protected_metadata_names =
+                 protected_metadata_names_for_writable_root(matching, &root, &raw_writable_roots);
++            let ambient = protect_metadata_targets
++                && cfg!(any(target_os = "linux", target_os = "macos"))
++                && !metadata_roots.contains(&root);
+             let protect_missing_dot_codex = effective_cwd.as_ref() == Some(&root);
+             let mut read_only_subpaths =
+                 if projection == FileSystemPolicyProjection::PreSandboxExecutable {
+                     Vec::new()
+                 } else {
+                     default_read_only_subpaths_for_writable_root(&root, protect_missing_dot_codex)
+                         .into_iter()
++                        // A shared gitfile cannot select a mount in an independent writable root.
++                        .filter(|path| !ambient || path.starts_with(&root))
+                         .filter(|path| !has_explicit_resolved_path_entry(resolved_entries, path))
+                         .collect()
+                 };
+@@ -1786,6 +1873,7 @@ impl FileSystemSandboxPolicy {
+             WritableRoot {
+                 protected_metadata_names,
+                 root,
++                protected_entries: Default::default(),
+                 // Preserve literal in-root protected paths like `.git` and
+                 // `.codex` so downstream sandboxes can still detect and mask
+                 // the symlink itself instead of only its resolved target.
+@@ -1796,12 +1884,35 @@ impl FileSystemSandboxPolicy {
+             }
+         })
+         .collect();
++        // Windows ACL setup can create missing deny targets. Keep its existing carveouts
++        // until Windows can protect both a junction and its target without creating either.
++        if protect_metadata_targets {
++            let is_source = |root: &AbsolutePathBuf| metadata_roots.contains(root);
++            // An intersected child may keep a protected link's target without the source
++            // workspace. Rewalk the retained optional metadata read against the current roots.
++            let inherited = prepared_entries.iter().filter_map(|entry| {
++                let path = &entry.entry.path;
++                (entry.entry.optional_read
++                    && path.file_name().is_some_and(is_protected_metadata_name)
++                    && !path.parent().as_ref().is_some_and(is_source))
++                .then(|| path.clone())
++            });
++            let boundaries = self
++                .entries
++                .iter()
++                .filter_map(FileSystemSandboxEntry::inherited_metadata_source);
++            protect_metadata_symlink_targets(
++                &mut roots,
++                is_source,
++                inherited.chain(boundaries.cloned()),
++            )?;
++        }
+         if projection == FileSystemPolicyProjection::PreSandboxExecutable {
+             for root in &mut roots {
+                 root.protected_metadata_names.clear();
+             }
+         }
+-        roots
++        Ok(roots)
+     }
+ 
+     /// Returns explicit unreadable roots resolved against the provided cwd.
+@@ -1993,6 +2104,12 @@ impl FileSystemSandboxPolicy {
+                                     slash_tmp_writable = true;
+                                 }
+                             }
++                            FileSystemSpecialPath::InheritedMetadata { .. } => {
++                                return Err(io::Error::new(
++                                    io::ErrorKind::Unsupported,
++                                    "legacy policy cannot represent an inherited metadata boundary",
++                                ));
++                            }
+                             FileSystemSpecialPath::Unknown { .. } => {}
+                         },
+                     }
+@@ -2050,8 +2167,18 @@ impl FileSystemSandboxPolicy {
+             .filter_map(|entry| {
+                 resolve_entry_path(&entry.path, cwd_absolute.as_ref()).map(|path| {
+                     ResolvedFileSystemEntry {
+-                        path,
+                         access: entry.access,
++                        optional_read: cfg!(unix)
++                            && entry.access == FileSystemAccessMode::Read
++                            && entry.skips_missing_path(),
++                        path,
++                        ambient_temp_root: matches!(
++                            entry.path,
++                            FileSystemPath::Special {
++                                value: FileSystemSpecialPath::Tmpdir
++                                    | FileSystemSpecialPath::SlashTmp,
++                            }
++                        ),
+                     }
+                 })
+             })
+@@ -2093,6 +2220,7 @@ impl FileSystemSandboxPolicy {
+                         }
+                         FileSystemSpecialPath::SlashTmp
+                         | FileSystemSpecialPath::Minimal
++                        | FileSystemSpecialPath::InheritedMetadata { .. }
+                         | FileSystemSpecialPath::Unknown { .. } => Vec::new(),
+                     },
+                 };
+@@ -2335,6 +2463,7 @@ fn resolve_file_system_special_path(
+     match value {
+         FileSystemSpecialPath::Root
+         | FileSystemSpecialPath::Minimal
++        | FileSystemSpecialPath::InheritedMetadata { .. }
+         | FileSystemSpecialPath::Unknown { .. } => None,
+         FileSystemSpecialPath::ProjectRoots { subpath } => {
+             let cwd = cwd?;
+@@ -2722,15 +2851,15 @@ fn is_git_pointer_file(path: &AbsolutePathBuf) -> bool {
+         && path.as_path().file_name() == Some(OsStr::new(PROTECTED_METADATA_GIT_PATH_NAME))
+ }
+ 
+-fn resolve_gitdir_from_file(dot_git: &AbsolutePathBuf) -> Option<AbsolutePathBuf> {
++fn read_gitdir_pointer(dot_git: &AbsolutePathBuf) -> io::Result<Option<PathBuf>> {
+     let contents = match std::fs::read_to_string(dot_git.as_path()) {
+         Ok(contents) => contents,
+         Err(err) => {
+             error!(
+                 "Failed to read {path} for gitdir pointer: {err}",
+                 path = dot_git.as_path().display()
+             );
+-            return None;
++            return Err(err);
+         }
+     };
+ 
+@@ -2742,14 +2871,14 @@ fn resolve_gitdir_from_file(dot_git: &AbsolutePathBuf) -> Option<AbsolutePathBuf
+                 "Expected {path} to contain a gitdir pointer, but it did not match `gitdir: <path>`.",
+                 path = dot_git.as_path().display()
+             );
+-            return None;
++            return Ok(None);
+         }
+         None => {
+             error!(
+                 "Expected {path} to contain a gitdir pointer, but it did not match `gitdir: <path>`.",
+                 path = dot_git.as_path().display()
+             );
+-            return None;
++            return Ok(None);
+         }
+     };
+     let gitdir_raw = gitdir_raw.trim();
+@@ -2758,7 +2887,7 @@ fn resolve_gitdir_from_file(dot_git: &AbsolutePathBuf) -> Option<AbsolutePathBuf
+             "Expected {path} to contain a gitdir pointer, but it was empty.",
+             path = dot_git.as_path().display()
+         );
+-        return None;
++        return Ok(None);
+     }
+     let base = match dot_git.as_path().parent() {
+         Some(base) => base,
+@@ -2767,10 +2896,15 @@ fn resolve_gitdir_from_file(dot_git: &AbsolutePathBuf) -> Option<AbsolutePathBuf
+                 "Unable to resolve parent directory for {path}.",
+                 path = dot_git.as_path().display()
+             );
+-            return None;
++            return Ok(None);
+         }
+     };
+-    let gitdir_path = AbsolutePathBuf::resolve_path_against_base(gitdir_raw, base);
++    Ok(Some(base.join(gitdir_raw)))
++}
++
++fn resolve_gitdir_from_file(dot_git: &AbsolutePathBuf) -> Option<AbsolutePathBuf> {
++    let target = read_gitdir_pointer(dot_git).ok()??;
++    let gitdir_path = AbsolutePathBuf::from_absolute_path(target).ok()?;
+     if !gitdir_path.as_path().exists() {
+         error!(
+             "Resolved gitdir path {path} does not exist.",
+=== codex-rs/protocol/src/permissions/enforcement.rs
+@@ -34,6 +34,21 @@ impl FileSystemPolicyProjection {
+     }
+ }
+ 
++/// Compatibility queries keep configured roots separate from launch restrictions.
++#[derive(Clone, Copy)]
++pub(super) enum RootResolution {
++    Compatibility(FileSystemPolicyProjection),
++    Policy(FileSystemPolicyProjection),
++}
++
++impl RootResolution {
++    pub(super) fn projection(self) -> FileSystemPolicyProjection {
++        match self {
++            Self::Compatibility(p) | Self::Policy(p) => p,
++        }
++    }
++}
++
+ /// Filesystem permissions resolved on the host that will enforce them.
+ ///
+ /// Roots retain policy order. Deny globs remain patterns for the sandbox to enforce or expand.
+@@ -71,14 +86,15 @@ impl FileSystemSandboxPolicy {
+                 .entries
+                 .retain(|entry| !optional_read(entry));
+         }
+-        policy.resolve_for_enforcement_impl(cwd, projection)
++        policy.resolve_roots(cwd, RootResolution::Policy(projection))
+     }
+ 
+-    fn resolve_for_enforcement_impl(
++    fn resolve_roots(
+         &self,
+         cwd: &Path,
+-        projection: FileSystemPolicyProjection,
++        resolution: RootResolution,
+     ) -> io::Result<ResolvedFileSystemPermissions> {
++        let projection = resolution.projection();
+         let mut resolved = ResolvedFileSystemPermissions {
+             has_full_disk_read_access: self.has_full_disk_read_access(),
+             has_full_disk_write_access: self.has_full_disk_write_access(),
+@@ -108,7 +124,8 @@ impl FileSystemSandboxPolicy {
+             if !resolved.has_full_disk_write_access
+                 && entries.iter().any(|entry| entry.access.can_write())
+             {
+-                resolved.writable_roots = Self::writable_roots(cwd, &entries, matching, projection);
++                resolved.writable_roots =
++                    self.writable_roots(cwd, &entries, matching, resolution)?;
+             }
+         }
+         // If the matcher couldn't be prepared, withhold grants but keep explicit denials.
+=== codex-rs/protocol/src/permissions/local_aliases.rs
+@@ -82,6 +82,7 @@ impl FileSystemSandboxPolicy {
+                         | FileSystemPath::Special {
+                             value: FileSystemSpecialPath::Root
+                                 | FileSystemSpecialPath::Minimal
++                                | FileSystemSpecialPath::InheritedMetadata { .. }
+                                 | FileSystemSpecialPath::Unknown { .. }
+                         }
+                 )
+=== codex-rs/protocol/src/permissions/protected_targets.rs
+@@ -0,0 +1,256 @@
++//! Protects metadata symlinks and their targets across writable roots unless explicitly writable.
++
++use crate::protocol::WritableRoot;
++use codex_utils_absolute_path::AbsolutePathBuf;
++use codex_utils_path_uri::PathUri;
++use std::fs;
++use std::io;
++use std::path::Component;
++use std::path::Path;
++use std::path::PathBuf;
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Protection {
++    Subtree,
++    Entry,
++}
++
++pub(super) fn protect_metadata_symlink_targets(
++    roots: &mut [WritableRoot],
++    is_source: impl Fn(&AbsolutePathBuf) -> bool,
++    inherited: impl Iterator<Item = AbsolutePathBuf>,
++) -> io::Result<()> {
++    let mut protected = Vec::new();
++    let projects = roots.iter().filter(|r| is_source(&r.root));
++    let local = projects.flat_map(|r| {
++        r.protected_metadata_names
++            .iter()
++            .map(|name| (r.root.join(name), false))
++    });
++    for (source, retained) in local.chain(inherited.map(|s| (s, true))) {
++        let mut paths = Vec::new();
++        if retained {
++            let parent = source.parent().ok_or(io::ErrorKind::InvalidInput)?;
++            let name = source.file_name().ok_or(io::ErrorKind::InvalidInput)?;
++            paths.push((physical_path(&parent)?.join(name), Protection::Subtree));
++            if super::is_git_pointer_file(&source)
++                && let Some(target) = super::read_gitdir_pointer(&source)?
++            {
++                paths.extend(protected_link_paths(target, source.clone())?);
++            }
++        }
++        match fs::symlink_metadata(&source) {
++            Ok(meta) if meta.is_symlink() => paths.extend(metadata_link_paths(&source)?),
++            Ok(_) => {}
++            Err(err) if missing_prefix(&source, &err).is_some() => {}
++            Err(err) => return Err(err),
++        }
++
++        if !paths.is_empty() {
++            protected.push((PathUri::from_abs_path(&source), paths));
++        }
++    }
++    if protected.is_empty() {
++        return Ok(());
++    }
++
++    for root in roots {
++        // Compare physical paths, but put each exclusion back under the original root.
++        // Resolving an alias here can restrict a grant; it never redirects the grant.
++        let physical_root = physical_path(&root.root)?;
++        let logical_root = PathUri::from_abs_path(&root.root);
++        for (source, paths) in &protected {
++            if is_source(&root.root) && logical_root.starts_with(source) {
++                // The policy explicitly reopened this part of the protected metadata.
++                continue;
++            }
++            for (path, protection) in paths {
++                let suffix = path.strip_prefix(&physical_root).ok();
++                let exclusion = if let Some(suffix) = suffix {
++                    AbsolutePathBuf::from_absolute_path(root.root.as_path().join(suffix))?
++                } else if physical_root.starts_with(path) {
++                    // A grant rooted inside the protected target must not reopen it either.
++                    root.root.clone()
++                } else {
++                    continue;
++                };
++                match protection {
++                    Protection::Entry => {
++                        if suffix.is_some() {
++                            root.protected_entries.insert(exclusion);
++                        }
++                        root.protected_entries.insert(path.clone());
++                    }
++                    Protection::Subtree => {
++                        if !root.read_only_subpaths.contains(&exclusion) {
++                            root.read_only_subpaths.push(exclusion);
++                        }
++                    }
++                }
++            }
++        }
++    }
++    Ok(())
++}
++
++/// Keep each symlink in the chain from being retargeted. If a target is missing, protect its first
++/// missing component: allowing its creation as a symlink would let the sandbox choose the target.
++pub(crate) fn metadata_link_paths(
++    source: &AbsolutePathBuf,
++) -> io::Result<Vec<(AbsolutePathBuf, Protection)>> {
++    let parent = source.parent().ok_or(io::ErrorKind::InvalidInput)?;
++    let directory = parent.canonicalize()?;
++    let link = directory.join(source.file_name().ok_or(io::ErrorKind::InvalidInput)?);
++    let target = fs::read_link(&link)?;
++    // Keep relative targets, including `..` after a symlink, intact until we walk them.
++    protected_link_paths(directory.as_path().join(target), link)
++}
++
++fn protected_link_paths(
++    mut target: PathBuf,
++    link: AbsolutePathBuf,
++) -> io::Result<Vec<(AbsolutePathBuf, Protection)>> {
++    let mut active = vec![(link.clone(), PathBuf::new())];
++    let mut paths = vec![(link, Protection::Subtree)];
++    let mut traversed_parents = Vec::new();
++    let mut path = PathBuf::new();
++    let mut terminal = Protection::Subtree;
++    let destination = 'links: loop {
++        // Components discards a trailing slash or `/.`. Both require a directory even when
++        // the last component is another symlink. Retain that requirement in its pending suffix.
++        let spelling = target.as_os_str().as_encoded_bytes();
++        let requires_directory = spelling.ends_with(b"/") || spelling.ends_with(b"/.");
++        let unresolved_tail = |path: &Path| match requires_directory {
++            true => path.join("."),
++            false => path.to_owned(),
++        };
++        let mut parts = target.components();
++        while let Some(part) = parts.next() {
++            match part {
++                Component::Prefix(_) | Component::RootDir => {
++                    path.push(part.as_os_str());
++                    continue;
++                }
++                Component::CurDir => continue,
++                Component::ParentDir => {
++                    let directory = AbsolutePathBuf::from_absolute_path(&path)?.canonicalize()?;
++                    traversed_parents.push(directory);
++                    path.pop();
++                    continue;
++                }
++                Component::Normal(name) => path.push(name),
++            }
++            match fs::symlink_metadata(&path) {
++                Ok(meta) if meta.file_type().is_symlink() => {
++                    // macOS seals top-level aliases such as /tmp -> /private/tmp. Elsewhere
++                    // even a symlink directly under a filesystem root can be user-controlled.
++                    #[cfg(target_os = "macos")]
++                    {
++                        let link = AbsolutePathBuf::from_absolute_path(&path)?;
++                        let system_path = link.normalize_system_aliases()?;
++                        if system_path != link {
++                            target = system_path.as_path().join(unresolved_tail(parts.as_path()));
++                            continue 'links;
++                        }
++                    }
++                    let next = fs::read_link(&path)?;
++                    path.pop();
++                    // Normalize the existing parent's spelling, but protect the link itself.
++                    let directory = AbsolutePathBuf::from_absolute_path(&path)?.canonicalize()?;
++                    let link = AbsolutePathBuf::from_absolute_path(
++                        directory.as_path().join(part.as_os_str()),
++                    )?;
++                    // Re-entering a link while resolving its target is a cycle, even when that
++                    // target adds more components. A later independent use of the link is not.
++                    if active.iter().any(|(resolving, _)| resolving == &link) {
++                        break 'links None;
++                    }
++                    if paths.len() == 40 {
++                        return Err(io::Error::new(
++                            io::ErrorKind::InvalidData,
++                            format!("too many links in protected path {}", link.display()),
++                        ));
++                    }
++                    active.push((link.clone(), unresolved_tail(parts.as_path())));
++                    paths.push((link, Protection::Entry));
++                    target = directory.as_path().join(next);
++                    path.clear();
++                    continue 'links;
++                }
++                Ok(meta) if !meta.is_dir() => {
++                    if requires_directory
++                        || !parts.as_path().as_os_str().is_empty()
++                        || active.iter().any(|(_, tail)| !tail.as_os_str().is_empty())
++                    {
++                        terminal = Protection::Entry;
++                    }
++                    break 'links Some(path);
++                }
++                Ok(_) => {}
++                Err(err) if absent(&err) => break 'links Some(path),
++                Err(err) => return Err(err),
++            }
++        }
++        // Finish this link's target before walking the remaining path from its resolved directory.
++        let Some((_, remaining)) = active.pop() else {
++            break Some(path);
++        };
++        target = remaining;
++    };
++    if let Some(path) = destination {
++        paths.push((
++            physical_path(&AbsolutePathBuf::from_absolute_path(path)?)?,
++            terminal,
++        ));
++    }
++    // A directory traversed by `..` could be replaced with a symlink and redirect the target.
++    // Ancestors of an existing carveout, including the metadata link, are already protected.
++    for directory in traversed_parents {
++        if !paths.iter().any(|(path, _)| path.starts_with(&directory)) {
++            paths.push((directory, Protection::Entry));
++        }
++    }
++    Ok(paths)
++}
++
++fn absent(err: &io::Error) -> bool {
++    matches!(
++        err.kind(),
++        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
++    )
++}
++
++fn missing_prefix<'a>(path: &'a Path, err: &io::Error) -> Option<&'a Path> {
++    if absent(err) {
++        return Some(path);
++    }
++    if err.kind() != io::ErrorKind::InvalidFilename {
++        return None;
++    }
++    // A full path can exceed PATH_MAX before the kernel reaches a missing directory. Only
++    // treat it as missing if a shorter prefix proves it; any other lookup failure stays fatal.
++    for prefix in path.ancestors().collect::<Vec<_>>().into_iter().rev() {
++        if let Err(err) = fs::symlink_metadata(prefix) {
++            return absent(&err).then_some(prefix);
++        }
++    }
++    None
++}
++
++/// A configured writable root can be missing. Resolve its existing prefix for comparison only.
++fn physical_path(path: &AbsolutePathBuf) -> io::Result<AbsolutePathBuf> {
++    let mut ancestor = path.as_path();
++    loop {
++        match fs::canonicalize(ancestor) {
++            Ok(base) => {
++                let suffix = path.strip_prefix(ancestor).map_err(io::Error::other)?;
++                return AbsolutePathBuf::from_absolute_path(base.join(suffix));
++            }
++            Err(err) => {
++                ancestor = missing_prefix(ancestor, &err)
++                    .and_then(Path::parent)
++                    .ok_or(err)?
++            }
++        }
++    }
++}
+=== codex-rs/protocol/src/permissions_tests.rs
+@@ -1518,11 +1518,13 @@ fn compatibility_writable_roots_preserve_the_output_only_fallback() -> io::Resul
+                 root: output.clone(),
+                 read_only_subpaths: vec![output.join(".git")],
+                 protected_metadata_names: Vec::new(),
++                protected_entries: Default::default(),
+             },
+             WritableRoot {
+                 root: cwd.clone(),
+                 read_only_subpaths: vec![cwd.join(".codex")],
+                 protected_metadata_names: Vec::new(),
++                protected_entries: Default::default(),
+             },
+         ]
+     );
+=== codex-rs/protocol/src/protocol.rs
+@@ -4,6 +4,7 @@
+ //! between user and agent.
+ 
+ use std::collections::BTreeMap;
++use std::collections::BTreeSet;
+ use std::collections::HashMap;
+ use std::fmt;
+ use std::ops::Mul;
+@@ -1310,6 +1311,10 @@ pub struct WritableRoot {
+     /// By construction, these subpaths are all under `root`.
+     pub read_only_subpaths: Vec<AbsolutePathBuf>,
+ 
++    /// Entries protected from replacement in their physical and root-local spellings.
++    #[schemars(skip)]
++    pub protected_entries: BTreeSet<AbsolutePathBuf>,
++
+     /// Workspace metadata path names that must not be created or replaced under
+     /// `root` unless the policy grants an explicit write rule for that metadata
+     /// path.
+@@ -1330,7 +1335,11 @@ impl WritableRoot {
+             }
+         }
+ 
+-        !self.path_contains_protected_metadata_name(path)
++        !self
++            .protected_entries
++            .iter()
++            .any(|entry| entry.as_path() == path)
++            && !self.path_contains_protected_metadata_name(path)
+     }
+ 
+     fn path_contains_protected_metadata_name(&self, path: &Path) -> bool {
+@@ -1501,6 +1510,7 @@ impl SandboxPolicy {
+                                 protect_missing_dot_codex,
+                             ),
+                             protected_metadata_names: Vec::new(),
++                            protected_entries: BTreeSet::new(),
+                             root: writable_root,
+                         }
+                     })
+=== codex-rs/sandboxing/src/manager.rs
+@@ -542,6 +542,17 @@ impl SandboxManager {
+                 sandbox
+             }
+         };
++        if policy.permissions.has_inherited_metadata()
++            && (!matches!(
++                backend,
++                SandboxType::LinuxSeccomp | SandboxType::MacosSeatbelt
++            ) || backend == SandboxType::LinuxSeccomp && request.use_legacy_landlock)
++        {
++            return Err(SandboxTransformError::InvalidPolicy(io::Error::new(
++                io::ErrorKind::Unsupported,
++                "sandbox cannot enforce inherited metadata boundaries",
++            )));
++        }
+         if is_file_system_helper && backend == SandboxType::None {
+             return Err(SandboxTransformError::SandboxUnavailable);
+         }
+=== codex-rs/sandboxing/src/policy_transforms.rs
+@@ -460,6 +460,7 @@ fn resolve_permission_path(
+             }
+             FileSystemSpecialPath::SlashTmp
+             | FileSystemSpecialPath::Minimal
++            | FileSystemSpecialPath::InheritedMetadata { .. }
+             | FileSystemSpecialPath::Unknown { .. } => None,
+         },
+     }
+=== codex-rs/sandboxing/src/seatbelt.rs
+@@ -815,9 +815,24 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
+     // Protect ancestors of read-only paths so renaming a writable directory
+     // cannot move its descendants outside their policy carveouts.
+     let mut protected_ancestors = BTreeSet::new();
++    let mut protected_entries = BTreeSet::new();
+     for writable_root in &resolved_filesystem_permissions.writable_roots {
+         let root = normalize_path_for_sandbox(writable_root.root.as_path())
+             .unwrap_or_else(|| writable_root.root.clone());
++        for entry in writable_root
++            .protected_entries
++            .iter()
++            .filter(|entry| entry.starts_with(&root))
++        {
++            // Unlink and rename inspect the physical entry, without following its final symlink.
++            protected_ancestors.extend(
++                entry
++                    .ancestors()
++                    .skip(1)
++                    .take_while(|p| p.starts_with(&root)),
++            );
++            protected_entries.insert(entry.clone());
++        }
+         for path in &writable_root.read_only_subpaths {
+             // Protect the logical entry's parents as well as its target's:
+             // moving a symlink's parent would otherwise bypass its exclusion.
+@@ -834,7 +849,7 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
+             }
+         }
+     }
+-    let protected_ancestor_params: Vec<(String, PathBuf)> = protected_ancestors
++    let mut protected_ancestor_params: Vec<(String, PathBuf)> = protected_ancestors
+         .into_iter()
+         .enumerate()
+         .map(|(index, path)| (format!("PROTECTED_ANCESTOR_{index}"), path.into_path_buf()))
+@@ -967,6 +982,14 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
+         }),
+     );
+ 
++    for (index, path) in protected_entries.into_iter().enumerate() {
++        let key = format!("PROTECTED_ENTRY_{index}");
++        policy_sections.push(format!(
++            r#"(deny file-write-unlink (literal (param "{key}")))"#
++        ));
++        protected_ancestor_params.push((key, path.into_path_buf()));
++    }
++
+     // These fcntls mutate files through read-only descriptors, bypassing
+     // file-write* and file-ioctl. Even deny-default needs this explicit deny.
+     // F_MAKECOMPRESSED = 80, F_TRANSFEREXTENTS = 110.
+=== codex-rs/sandboxing/src/seatbelt_tests.rs
+@@ -2618,25 +2618,48 @@ fn seatbelt_protects_case_variants_of_metadata() {
+ fn seatbelt_protects_resolved_target_of_symlinked_metadata_directory() {
+     use std::os::unix::fs::symlink;
+ 
+-    for (name, config_name) in [(".codex", "config.toml"), (".aws", "config")] {
++    for (name, config_name, cross_root) in [
++        (".codex", "config.toml", false),
++        (".aws", "config", false),
++        (".codex", "config.toml", true),
++        (".aws", "config", true),
++    ] {
+         let tmp = TempDir::new().expect("tempdir");
+         let writable_root = tmp.path().join("workspace");
+-        let actual_config = writable_root.join("actual-config");
++        let other = if cross_root {
++            tmp.path().join("other")
++        } else {
++            writable_root.clone()
++        };
++        let actual_config = other.join("actual-config");
+         let metadata_dir = writable_root.join(name);
+         let config = actual_config.join(config_name);
+         let probe = writable_root.join("probe");
++        fs::create_dir_all(&writable_root).expect("create workspace");
+         fs::create_dir_all(&actual_config).expect("create actual config directory");
+         fs::write(&config, "original").expect("write config");
+-        symlink(&actual_config, &metadata_dir).expect("create metadata symlink");
+-        let policy = restricted_write_policy(&[writable_root.as_path()]);
++        let (hop, policy) = if cross_root {
++            let hop = other.join("current");
++            symlink("actual-config", &hop).expect("create intermediate link");
++            symlink(&hop, &metadata_dir).expect("create metadata symlink");
++            (hop, restricted_write_policy(&[&writable_root, &other]))
++        } else {
++            symlink(&actual_config, &metadata_dir).expect("create metadata symlink");
++            (metadata_dir, restricted_write_policy(&[&writable_root]))
++        };
+         let args = create_seatbelt_command_args(CreateSeatbeltCommandArgsParams {
+             command: vec![
+                 "/bin/sh".to_string(),
+                 "-c".to_string(),
+-                "printf ran > \"$2\" && printf escaped > \"$1\"".to_string(),
++                r#"printf ran > "$2" && printf ran > "$4" || exit 40
++                    if /bin/rm "$3"; then exit 41; fi
++                    printf escaped > "$1""#
++                    .to_string(),
+                 "sh".to_string(),
+                 config.display().to_string(),
+                 probe.display().to_string(),
++                hop.display().to_string(),
++                other.join("sibling").display().to_string(),
+             ],
+             file_system_sandbox_policy: &policy,
+             network_sandbox_policy: NetworkSandboxPolicy::Restricted,
+@@ -2658,6 +2681,8 @@ fn seatbelt_protects_resolved_target_of_symlinked_metadata_directory() {
+             fs::read_to_string(&probe).expect("read sibling probe"),
+             "ran"
+         );
++        assert!(hop.is_symlink());
++        assert_eq!(fs::read_to_string(other.join("sibling")).unwrap(), "ran");
+         let stderr = String::from_utf8_lossy(&output.stderr);
+         assert!(
+             !output.status.success() && stderr.contains("Operation not permitted"),
+=== codex-rs/tui/src/bottom_pane/approval_overlay.rs
+@@ -1051,6 +1051,9 @@ fn special_path_label(value: &FileSystemSpecialPath) -> String {
+         FileSystemSpecialPath::ProjectRoots { subpath } => path_label(":workspace_roots", subpath),
+         FileSystemSpecialPath::Tmpdir => ":tmpdir".to_string(),
+         FileSystemSpecialPath::SlashTmp => "/tmp".to_string(),
++        FileSystemSpecialPath::InheritedMetadata { source } => {
++            format!("no writes to {}", source.display())
++        }
+         FileSystemSpecialPath::Unknown { path, subpath } => path_label(path, subpath),
+     }
+ }
+=== codex-rs/utils/sandbox-summary/src/sandbox_summary.rs
+@@ -92,7 +92,9 @@ fn summarize_with_detail(
+                         FileSystemSpecialPath::Root => other_writes = true,
+                         FileSystemSpecialPath::Tmpdir => tmpdir_writable = true,
+                         FileSystemSpecialPath::SlashTmp => slash_tmp_writable = true,
+-                        FileSystemSpecialPath::Minimal | FileSystemSpecialPath::Unknown { .. } => {}
++                        FileSystemSpecialPath::Minimal
++                        | FileSystemSpecialPath::InheritedMetadata { .. }
++                        | FileSystemSpecialPath::Unknown { .. } => {}
+                     },
+                     FileSystemPath::GlobPattern { .. } => {}
+                 }

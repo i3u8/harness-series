@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "root": "/workspace/harness-series/2026-12-09/tools/h0236",
+    "home": "/workspace/harness-series/2026-12-09/sb/h0236-basic/home/.hermes",
+    "head": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+    "origin": "https://github.com/NousResearch/hermes-agent.git",
+    "branch": "main",
+    "channel": "stable",
+    "embedded": null,
+    "branchOverride": false,
+    "channelProtocol": 3,
+    "forwardOnly": true
+  },
+  "ts": 1796778009.7882998,
+  "status": {
+    "supported": true,
+    "hermesRoot": "/workspace/harness-series/2026-12-09/tools/h0236",
+    "behind": null,
+    "commits": [],
+    "currentSha": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+    "currentBranch": "HEAD",
+    "dirty": false,
+    "channel": "stable",
+    "fetchedAt": 1796778009788,
+    "error": "release-unavailable",
+    "message": "Could not resolve the stable source channel: Connection to api.github.com failed ([Errno 111] Connection refused) — check your connection, firewall or proxy."
+  }
+}

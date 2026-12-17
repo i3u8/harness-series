@@ -1,0 +1,17 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    },
+    "folderTrust": {
+      "enabled": false
+    }
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "disableAutoUpdate": true
+  },
+  "$version": 4
+}

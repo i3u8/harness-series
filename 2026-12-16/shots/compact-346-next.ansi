@@ -1,0 +1,36 @@
+
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   /workspace/harness-series/2026-12-16/sb/t-compact-346/proj
+
+▎ Auto mode is now Claude Code's default permission mode.
+▎ Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky
+▎ actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.
+▎ ]8;id=awvmy8;https://code.claude.com/docs/en/permission-modes\https://code.claude.com/docs/en/permission-modes]8;;\
+  1 more notice hidden (ctrl+o to expand)
+
+❯ rename max_width to max_columns in README.md and tell me when done
+
+● MOCK-REPLY: ok (647 chars in last user turn)
+
+✻ Crunched for 0s · done 9:07 AM
+
+❯ /compact
+  ⎿  Compacted (ctrl+o to see full summary)
+
+❯ what was the last thing you did?
+
+● <analysis>mock</analysis>
+  <summary>MOCK SUMMARY: the user is renaming config keys in proj/README.md; next step was to update the
+  docs.</summary>
+
+✻ Cooked for 0s · done 9:08 AM
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ [7m [0m
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

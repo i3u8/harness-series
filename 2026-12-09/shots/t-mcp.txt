@@ -1,0 +1,44 @@
+## Hermes 0.23.6
+$ hermes mcp install deepwiki
+  Installing MCP 'deepwiki'
+  Ask questions about any public GitHub repo (Devin's DeepWiki).
+  Source: https://docs.devin.ai/work-with-devin/deepwiki-mcp
+  Probing 'deepwiki' for available tools...
+  Probe failed: 403 Forbidden
+  Couldn't probe server; installed with no tool filter (all tools enabled when reachable). Run `hermes mcp configure deepwiki` after first connect to prune.
+  ✓ Installed 'deepwiki' (enabled). Start a new Hermes session to load its tools.
+  No account or credentials needed — tools are available as soon as the
+  session restarts.
+$ hermes mcp disable demo
+hermes mcp: 'disable' is not a `hermes mcp` command.
+[exit 2]
+$ hermes mcp list --json
+hermes: error: unrecognized arguments: --json
+[exit 2]
+
+## Hermes 1.0.0
+$ hermes mcp install deepwiki
+hermes mcp: 'install' is not a `hermes mcp` command.
+[exit 2]
+$ hermes mcp add demo -- $W/tools/h100/venv/bin/python $W/mock/mcp_server.py
+  Connecting to 'demo'...
+  ✓ Connected! Found 2 tool(s) from 'demo':
+    echo                                     Echo text back.
+    add                                      Add two integers.
+  Enable all 2 tools? [Y/n/select]: 
+  ✓ Saved 'demo' to ~/.hermes/config.yaml (2/2 tools enabled)
+  Open sessions reconcile MCP server changes automatically.
+[exit 0]
+$ hermes mcp disable demo
+  ✓ Disabled 'demo'
+[exit 0]
+$ hermes mcp list --json
+[
+  {
+    "name": "demo",
+    "transport": "stdio",
+    "target": "$W/tools/h100/venv/bin/python",
+    "enabled": true
+  }
+]
+[exit 0]

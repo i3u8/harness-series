@@ -1,0 +1,12 @@
+$ python3 hs.py oc-auto.log oc-legacy.log oc-v1flat-legacy.log oc-pin.log oc-events.log claude.log codex.log gemini.log qwen.log
+oc-auto            [opencode] server/discover(2026-07-28+events) → ✗-32601 → initialize(2025-11-25+events) → tools/list
+oc-legacy          [opencode] initialize(2025-11-25+events) → tools/list
+oc-v1flat-legacy   [opencode] server/discover(2026-07-28+events) → ✗-32601 → initialize(2025-11-25+events) → tools/list
+oc-pin             [opencode] server/discover(2026-07-28+events) → ✗-32601
+oc-events          [opencode] server/discover(2026-07-28+events) → tools/list → events/list → events/stream → notifications/cancelled
+claude             [claude-code] server/discover(2026-07-28) → ✗-32601 → initialize(2025-11-25) → tools/list
+codex              [codex-mcp-client] initialize(2025-06-18) → tools/list
+gemini             [mcp-test-client] initialize(2025-11-25)
+qwen               [mcp-test-client] initialize(2025-11-25)
+$ grep -o 'server=pinm status.status=failed.*pin mode)' serve.log | head -n 1
+server=pinm status.status=failed status.error="Version negotiation failed: the server did not offer pinned protocol version 2026-07-28 via server/discover (no fallback in pin mode)

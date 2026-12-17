@@ -1,0 +1,3 @@
+2026-12-09 09:05:17,243 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+2026-12-09 09:05:21,520 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:05:24,837 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=2.00

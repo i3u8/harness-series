@@ -1,0 +1,3 @@
+4502c62c76d94cafbe2bde332c00c27e  failed     delivery=nothing sent  job=ded9ac34434e  source=direct  2026-12-09T09:03:15.223700+08:00
+    RuntimeError: Every tool call in this run was refused before it ran (by a plugin, guardrail, scope, terminal guard or approval policy); no work was done.
+2026-12-09 09:03:21,013 WARNING [local-20ee8c063e0aa168148c235ce490a49c4206c66f164a9a190d8b3c0cf5c40dd8] agent.tool_executor: Tool terminal returned error (0.08s): {"output": "", "exit_code": -1, "error": "BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but cron jobs run without a user present to approve it. Do not retry

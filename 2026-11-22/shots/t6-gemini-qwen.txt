@@ -1,0 +1,23 @@
+$ python3 analyze_gemini.py mock/logs/gemini 'Gemini CLI 0.70.0 (GOOGLE_GEMINI_BASE_URL -> mock), -p then --resume latest'
+# Gemini CLI 0.70.0 (GOOGLE_GEMINI_BASE_URL -> mock), -p then --resume latest
+req model                              sys chars sys sha     tools chars contents  cachedContent  vs previous main request
+001 gemini-3.5-flash-lite                   2346 0607c489ec            0        2  False          (router call, no tools)
+002 gemini-3.5-flash-lite                   2346 0607c489ec            0        2  False          (router call, no tools)
+003 gemini-3.1-pro-preview-customtools     30747 755c5db66c        16002        1  False          
+004 gemini-3.1-pro-preview-customtools     30747 755c5db66c        16002        3  False          append-only
+005 gemini-3.5-flash-lite                   2346 0607c489ec            0        5  False          (router call, no tools)
+006 gemini-3.5-flash-lite                   2346 0607c489ec            0        5  False          (router call, no tools)
+007 gemini-3.1-pro-preview-customtools     30747 755c5db66c        16002        5  False          append-only
+008 gemini-3.1-pro-preview-customtools     30747 755c5db66c        16002        7  False          append-only
+$ python3 analyze_chat.py mock/logs/qwen 'Qwen Code 0.28.3 (OPENAI_BASE_URL -> mock), -p then --continue'
+# Qwen Code 0.28.3 (OPENAI_BASE_URL -> mock), -p then --continue
+001 system@messages[0] sys#bb7ac1d766 (22656 ch) tools=10 tools#c247678c99 msgs=2 cache_control=- 
+002 system@messages[0] sys#bb7ac1d766 (22656 ch) tools=10 tools#c247678c99 msgs=4 cache_control=- append-only
+003 system@messages[0] sys#c93a65d9f4 (14683 ch) tools=5 tools#c2a39dbea0 msgs=6 cache_control=- diverges at messages[0]
+004 system@messages[0] sys#c93a65d9f4 (14683 ch) tools=5 tools#c2a39dbea0 msgs=8 cache_control=- append-only
+005 system@messages[0] sys#bb7ac1d766 (22656 ch) tools=10 tools#c247678c99 msgs=6 cache_control=- diverges at messages[0]
+006 system@messages[0] sys#bb7ac1d766 (22656 ch) tools=10 tools#c247678c99 msgs=8 cache_control=- append-only
+007 system@messages[0] sys#c93a65d9f4 (14683 ch) tools=5 tools#c2a39dbea0 msgs=10 cache_control=- diverges at messages[0]
+008 system@messages[0] sys#c93a65d9f4 (14683 ch) tools=5 tools#c2a39dbea0 msgs=12 cache_control=- append-only
+$ jq -r '.messages[0].content[0:70]' mock/logs/qwen/003-v1_chat_completions.json
+You are now acting as the managed memory extraction subagent for an AI

@@ -1,0 +1,1 @@
+{"pid": 1504320, "kind": "hermes-gateway", "argv": ["/workspace/harness-series/2026-12-09/tools/h0236/hermes_cli/main.py", "gateway", "run", "--quiet", "--idle-exit"], "start_time": 6968232, "hermes_home": "/workspace/harness-series/2026-12-09/sb/h0236-e1/home/.hermes", "pidns": "4026532351"}

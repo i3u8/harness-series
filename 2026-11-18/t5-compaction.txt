@@ -1,0 +1,40 @@
+$ diff comp2/opencode.jsonc comp3/opencode.jsonc
+2a3,5
+>   "compaction": {
+>     "background": false
+>   },
+6c9,13
+<         "mimo-v2.6-flash-free": { "limit": { "context": 48000 } }
+---
+>         "mimo-v2.6-flash-free": {
+>           "limit": {
+>             "context": 48000
+>           }
+>         }
+
+$ python3 timeline.py sb/data/opencode/opencode.db $(cat comp-sid.txt)   # compaction.background default (true)
+    0.00s  user       Give a one-sentence summary of the attached fi
+    0.03s  assistant  first token +1.6s after start
+    2.35s  idle       
+    2.50s  user       In one sentence each: what does each attached 
+    2.52s  assistant  first token +3.0s after start
+    8.35s  idle       
+   48.07s  user       Name the top-level keys in the attached JSON f
+   48.09s  compaction reason=auto status=completed summary=1919 chars
+   48.12s  assistant  first token +3.0s after start
+   58.64s  idle       
+
+$ python3 timeline.py sb/data/opencode/opencode.db $(cat comp3-sid.txt)  # compaction.background: false
+    0.00s  user       Give a one-sentence summary of the attached fi
+    0.02s  assistant  first token +1.5s after start
+    3.15s  idle       
+    3.31s  user       In one sentence each: what does each attached 
+    3.32s  assistant  first token +9.1s after start
+   17.99s  idle       
+   58.16s  user       Name the top-level keys in the attached JSON f
+   58.17s  compaction reason=auto status=completed summary=545 chars
+   63.51s  assistant  first token +6.1s after start
+   76.40s  assistant  first token +1.7s after start
+   81.31s  assistant  first token +1.8s after start
+   83.69s  idle       
+

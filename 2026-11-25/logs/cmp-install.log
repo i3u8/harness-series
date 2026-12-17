@@ -1,0 +1,10 @@
+npm warn deprecated @github/keytar@7.10.6: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 26 packages in 14s
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @anthropic-ai/claude-code@2.1.331 (postinstall: node install.cjs)
+npm warn install-scripts   @github/keytar@7.10.6 (install: node script/install.js || npm run build)
+npm warn install-scripts   @qwen-code/audio-capture@0.28.4 (install: node install.js)
+npm warn install-scripts   @ampcode/cli@0.0.1795579235-g370682 (postinstall: node install.cjs)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

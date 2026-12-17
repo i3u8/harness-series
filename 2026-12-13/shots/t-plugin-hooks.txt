@@ -1,0 +1,30 @@
+# hooks-only Agent Plugin: plugin.json -> extensions.com.openai.hooks -> PreToolUse ^Bash$ -> record.py writes $PLUGIN_DATA/calls
+## codex 174
+$ codex exec  "RUN:echo ok"
+  -> PLUGIN_DATA/calls: none ; data dirs: 
+$ codex exec --dangerously-bypass-hook-trust "RUN:echo ok"
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+  -> PLUGIN_DATA/calls: none ; data dirs: 
+## codex 177
+$ codex exec  "RUN:echo ok"
+  -> PLUGIN_DATA/calls: none ; data dirs: agent-plugins 
+$ codex exec --dangerously-bypass-hook-trust "RUN:echo ok"
+hook: PreToolUse
+hook: PreToolUse Completed
+  -> PLUGIN_DATA/calls: 1 ; data dirs: agent-plugins 
+
+## 0.177.4 after trusting the hook in /hooks
+$ codex exec "RUN:echo ok"    # hook trusted in /hooks
+hook: PreToolUse
+hook: PreToolUse Completed
+  -> calls=1
+# append one comment line to record.py (hooks.json unchanged)
+$ codex exec "RUN:echo ok"
+hook: PreToolUse
+hook: PreToolUse Failed
+  -> calls=1
+# remove the appended line again (bundle back to the trusted content)
+$ codex exec "RUN:echo ok"
+hook: PreToolUse
+hook: PreToolUse Completed
+  -> calls=2

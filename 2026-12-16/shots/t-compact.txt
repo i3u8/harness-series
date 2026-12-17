@@ -1,0 +1,16 @@
+# the summary message that opens the next request after /compact (tail; earlier part identical)
+
+## 2.1.346
+Summary:
+MOCK SUMMARY: the user is renaming config keys in proj/README.md; next step was to update the docs.
+If you need specific details from before compaction (like exact code snippets, error messages, or content you
+  generated), read the full transcript at: ~/.claude/projects/<proj>/38d1c847-89cf-4625-89d6-2c58d06eb479.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do
+  not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick
+  up the last task as if the break never happened.
+
+## 2.1.348
+Summary:
+MOCK SUMMARY: the user is renaming config keys in proj/README.md; next step was to update the docs.
+If you need specific details from before compaction (like exact code snippets, error messages, or content you
+  generated), read the full transcript at: ~/.claude/projects/<proj>/43bb5a41-76b5-4c77-b02d-1bbd4e6a2bf3.jsonl

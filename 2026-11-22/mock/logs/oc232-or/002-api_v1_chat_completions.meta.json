@@ -1,0 +1,23 @@
+{
+ "path": "/api/v1/chat/completions",
+ "time": 1795309588.6414602,
+ "headers": {
+  "Content-Type": "application/json",
+  "User-Agent": "opencode/latest/2.3.2/cli",
+  "b3": "08890447c6f3b3ae1fa41796442aed94-74805a315988af8e-1-fececc59eb1337e2",
+  "http-referer": "https://opencode.ai/",
+  "traceparent": "00-08890447c6f3b3ae1fa41796442aed94-74805a315988af8e-01",
+  "x-opencode-client": "cli",
+  "x-opencode-project": "c751b3d196f2a996329561e24e912c3966d2f588",
+  "x-opencode-session": "ses_dff35b196ffeLfHWuEN2Y9bZco",
+  "x-opencode-session-id": "ses_dff35b196ffeLfHWuEN2Y9bZco",
+  "x-session-affinity": "ses_dff35b196ffeLfHWuEN2Y9bZco",
+  "x-session-id": "ses_dff35b196ffeLfHWuEN2Y9bZco",
+  "x-title": "opencode",
+  "Connection": "keep-alive",
+  "Accept": "*/*",
+  "Host": "127.0.0.1:18080",
+  "Accept-Encoding": "gzip, deflate, br, zstd",
+  "Content-Length": "2260"
+ }
+}

@@ -1,0 +1,9 @@
+  1 more notice hidden (ctrl+o to expand)
+  ❯ /release-notes                View release notes
+    /reload-skills                Pick up skills added or changed on disk during this session
+    /reload-plugins               Activate pending plugin changes in the current session
+    /relkit:release-notes (MCP)   Draft release notes (MCP prompt)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ /rel
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ▶▶ auto mode on (shift+tab to cycle)

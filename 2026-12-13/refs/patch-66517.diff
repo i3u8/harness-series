@@ -1,0 +1,677 @@
+=== codex-rs/core/src/compact_tests.rs
+@@ -96,6 +96,7 @@ async fn local_compaction_retries_preserve_instructions_and_tool_metadata(
+     let recorder = &session.services.executed_tool_calls;
+     recorder.start_cell(&cell, "exec");
+     recorder.record_tool_call(
++        &session,
+         &ToolCall {
+             tool_name: ToolName::plain("nested_tool"),
+             call_id: "nested".into(),
+=== codex-rs/core/src/hook_runtime.rs
+@@ -293,12 +293,8 @@ pub(crate) async fn run_pre_tool_use_hooks(
+ 
+     let reason = reason.trim_end_matches('.');
+ 
+-    if (tool_name.name() == "Bash" || tool_name.name() == "apply_patch")
+-        && let Some(command) = tool_input.get("command").and_then(Value::as_str)
+-    {
+-        PreToolUseHookResult::Blocked(format!(
+-            "Command blocked by PreToolUse hook: {reason}. Command: {command}"
+-        ))
++    if matches!(tool_name.name(), "Bash" | "apply_patch") {
++        PreToolUseHookResult::Blocked(format!("Command blocked by PreToolUse hook: {reason}"))
+     } else {
+         PreToolUseHookResult::Blocked(format!(
+             "Tool call blocked by PreToolUse hook: {reason}. Tool: {}",
+=== codex-rs/core/src/tools/executed_tool_calls.rs
+@@ -38,11 +38,14 @@ use indexmap::IndexMap;
+ use serde_json::Value as JsonValue;
+ use uuid::Uuid;
+ 
++use crate::hook_environment_executor::with_environment_hooks;
++use crate::session::session::Session;
+ use crate::session::step_context::StepContext;
+ use crate::session::turn_context::TurnContext;
+ use crate::tools::context::ToolCallSource;
+ use crate::tools::context::ToolOutput;
+ use crate::tools::context::ToolPayload;
++use crate::tools::hook_names::HookToolName;
+ use crate::tools::metadata_metrics;
+ use crate::tools::router::ToolCall;
+ use crate::turn_metadata::TurnMetadataState;
+@@ -650,15 +653,6 @@ impl ExecutedToolCalls {
+             || features.enabled(Feature::ConnectorToolResultPassthrough)
+     }
+ 
+-    pub(crate) fn record_tool_call(
+-        &self,
+-        call: &ToolCall,
+-        source: &ToolCallSource,
+-        step_context: &StepContext,
+-    ) {
+-        self.record_call(call, source, step_context.tool_router.tool_mode());
+-    }
+-
+     /// Keep a Direct record with its invocation so it can be attached to that invocation's output.
+     pub(crate) fn prepare_direct_call(
+         &self,
+@@ -806,7 +800,13 @@ impl ExecutedToolCalls {
+         }
+     }
+ 
+-    fn record_call(&self, call: &ToolCall, source: &ToolCallSource, tool_mode: ToolMode) {
++    pub(crate) fn record_tool_call(
++        &self,
++        session: &Arc<Session>,
++        call: &ToolCall,
++        source: &ToolCallSource,
++        step_context: &StepContext,
++    ) {
+         if self.lock_state().is_none() {
+             return;
+         }
+@@ -821,14 +821,39 @@ impl ExecutedToolCalls {
+                     state.invalidate_origin(&call.call_id);
+                 }
+                 if fresh
+-                    && is_code_mode_wrapper(call, source, tool_mode)
++                    && is_code_mode_wrapper(call, source, step_context.tool_router.tool_mode())
+                     && state.pending_wrapper_origins.len() < MAX_PENDING_EXECUTED_TOOL_CALLS
+                 {
+                     state.pending_wrapper_origins.insert(call.call_id.clone());
+                 }
+             }
+             ToolCallSource::CodeMode { cell_id, .. } => {
+-                let (recorded_call, original_bytes) = recorded_call(call);
++                let (mut recorded_call, original_bytes) = recorded_call(call);
++                if call.tool_name.is_default_namespace()
++                    && matches!(call.tool_name.name.as_str(), "exec_command" | "apply_patch")
++                {
++                    // exec_command can also reach a patch hook after shell interception.
++                    let patch = HookToolName::apply_patch();
++                    let shell = HookToolName::bash();
++                    let mut names = vec![patch.name()];
++                    names.extend(patch.matcher_aliases().iter().map(String::as_str));
++                    if call.tool_name.name == "exec_command" {
++                        names.push(shell.name());
++                    }
++                    if with_environment_hooks(
++                        session,
++                        &step_context.turn,
++                        &step_context.environments,
++                    )
++                    .has_blocking_pre_tool_use(&names)
++                    {
++                        recorded_call = ExecutedToolCall::truncated(
++                            recorded_call.name,
++                            original_bytes,
++                            /*max_bytes*/ 0,
++                        );
++                    }
++                }
+                 self.record_nested_tool_call(
+                     CellId::new(cell_id.clone()),
+                     call.call_id.clone(),
+=== codex-rs/core/src/tools/executed_tool_calls/request_metadata_tests.rs
+@@ -1,4 +1,7 @@
++use std::collections::BTreeMap;
++
+ use codex_history::RolloutItem;
++use codex_hooks::HooksConfig;
+ use codex_protocol::models::FunctionCallOutputPayload;
+ use codex_protocol::models::ResponseInputItem;
+ use codex_protocol::models::ToolResultMetadata;
+@@ -10,7 +13,10 @@ use pretty_assertions::assert_eq;
+ use serde_json::json;
+ 
+ use super::*;
++use crate::environment_selection::TurnEnvironmentState;
+ use crate::tools::executed_tool_calls::direct_tests::connector_result_turn;
++use crate::tools::registry::ToolRegistry;
++use crate::tools::router::ToolRouter;
+ 
+ impl ExecutedToolCalls {
+     fn record_tool_result_metadata(
+@@ -41,6 +47,22 @@ fn new_recorder(history: InitialHistory) -> ExecutedToolCalls {
+     ExecutedToolCalls::new(&features, &history)
+ }
+ 
++async fn recording_context(tool_mode: ToolMode) -> (Arc<Session>, Arc<StepContext>) {
++    let (session, turn) = crate::session::tests::make_session_and_context().await;
++    let step = StepContext::for_test(Arc::new(turn)).with_tool_router_for_test(Arc::new(
++        ToolRouter::from_parts(
++            ToolRegistry::empty_for_test(),
++            Vec::new(),
++            tool_mode,
++            BTreeMap::new(),
++            /*exec_definitions*/ None,
++            /*tool_namespaces_info*/ None,
++            &[],
++        ),
++    ));
++    (Arc::new(session), step)
++}
++
+ fn output(call_id: &str) -> ResponseItem {
+     ResponseItem::from(ResponseInputItem::FunctionCallOutput {
+         call_id: call_id.to_string(),
+@@ -71,6 +93,83 @@ fn wait_input(call_id: &str, cell: &CellId) -> ResponseItem {
+     .expect("wait input must deserialize")
+ }
+ 
++#[test_case::test_case("exec_command", "^Bash$", false, true; "shell")]
++#[test_case::test_case("apply_patch", "^Bash$", false, false; "patch does not match shell")]
++#[test_case::test_case("exec_command", "^Write$", false, true; "indirect alias")]
++#[test_case::test_case("apply_patch", "^Edit$", false, true; "direct alias")]
++#[test_case::test_case("exec_command", "^Bash$", true, false; "async cannot block")]
++#[test_case::test_case("write_stdin", ".*", false, false; "no pre hook for stdin")]
++#[tokio::test]
++async fn nested_arguments_follow_matching_blockers_before_completion(
++    name: &str,
++    matcher: &str,
++    async_hook: bool,
++    omit: bool,
++) {
++    let (session, mut step) = recording_context(ToolMode::CodeMode).await;
++    session
++        .services
++        .hooks
++        .store(Arc::new(session.hooks().reconfigured(HooksConfig {
++            feature_enabled: true,
++            ..HooksConfig::default()
++        })));
++    let TurnEnvironmentState::Ready(environment) =
++        &mut Arc::make_mut(&mut step).environments.environments[0]
++    else {
++        panic!("fixture environment must be ready");
++    };
++    environment.config_mut().environment_hooks = serde_json::from_value(json!({
++        "PreToolUse": [{"matcher": matcher, "hooks": [{
++            "type": "command", "command": "echo", "async": async_hook
++        }]}]
++    }))
++    .unwrap();
++    let recorder = new_recorder(InitialHistory::New);
++    let cell = CellId::new("pending-cell".to_string());
++    recorder.start_cell(&cell, "exec");
++    let call = ToolCall {
++        tool_name: codex_tools::ToolName::plain(name),
++        call_id: "nested".into(),
++        payload: if name == "apply_patch" {
++            ToolPayload::Custom {
++                input: "private-patch".to_string(),
++            }
++        } else {
++            ToolPayload::Function {
++                arguments: json!({"cmd": "private-command", "ignored": "private-extra"})
++                    .to_string(),
++            }
++        },
++        encrypted_function_args: None,
++        native_call: None,
++    };
++    let (recorded, bytes) = recorded_call(&call);
++    let expected = if omit {
++        ExecutedToolCall::truncated(recorded.name, bytes, /*max_bytes*/ 0)
++    } else {
++        recorded
++    };
++    recorder.record_tool_call(
++        &session,
++        &call,
++        &ToolCallSource::CodeMode {
++            cell_id: cell.to_string(),
++            runtime_tool_call_id: "1".to_string(),
++        },
++        &step,
++    );
++    let mut pending = [exec_input("exec"), exec_output("exec")];
++    recorder.attach_to_prompt(&mut pending, &mut HashMap::new());
++    assert_eq!(
++        pending[1]
++            .executed_tool_call_metadata()
++            .unwrap()
++            .executed_tool_calls,
++        Some(vec![expected])
++    );
++}
++
+ fn record_nested_call(
+     recorder: &ExecutedToolCalls,
+     cell: &CellId,
+@@ -761,12 +860,14 @@ async fn recorder_refreshes_without_changing_execution_features_or_claiming_miss
+     }
+ }
+ 
+-#[test]
+-fn executed_tool_call_recorder_bounds_pending_calls_and_preserves_overflow() {
++#[tokio::test]
++async fn executed_tool_call_recorder_bounds_pending_calls_and_preserves_overflow() {
++    let (session, step) = recording_context(ToolMode::CodeMode).await;
+     let recorder = new_recorder(InitialHistory::Forked(Vec::new()));
+ 
+     for index in 0..MAX_PENDING_EXECUTED_TOOL_CALLS + 2 {
+-        recorder.record_call(
++        recorder.record_tool_call(
++            &session,
+             &ToolCall {
+                 tool_name: codex_tools::ToolName::plain(crate::tools::code_mode::PUBLIC_TOOL_NAME),
+                 call_id: format!("failed-wrapper-{index}").into(),
+@@ -777,7 +878,7 @@ fn executed_tool_call_recorder_bounds_pending_calls_and_preserves_overflow() {
+                 native_call: None,
+             },
+             &ToolCallSource::Direct,
+-            ToolMode::CodeMode,
++            &step,
+         );
+     }
+ 
+@@ -1023,8 +1124,9 @@ fn empty_inventory_wait_requires_a_fresh_session() {
+     }
+ }
+ 
+-#[test]
+-fn tool_call_completeness_survives_waits_without_changing_deltas() {
++#[tokio::test]
++async fn tool_call_completeness_survives_waits_without_changing_deltas() {
++    let (session, step) = recording_context(ToolMode::CodeModeOnly).await;
+     let metadata = json!({ "provider": { "ids": ["CLATE"] } });
+     for truncated in [false, true] {
+         let recorder = new_recorder(InitialHistory::New);
+@@ -1038,7 +1140,8 @@ fn tool_call_completeness_survives_waits_without_changing_deltas() {
+             .enumerate()
+         {
+             if index > 0 {
+-                recorder.record_call(
++                recorder.record_tool_call(
++                    &session,
+                     &ToolCall {
+                         tool_name: codex_tools::ToolName::plain(
+                             crate::tools::code_mode::WAIT_TOOL_NAME,
+@@ -1051,7 +1154,7 @@ fn tool_call_completeness_survives_waits_without_changing_deltas() {
+                         native_call: None,
+                     },
+                     &ToolCallSource::Direct,
+-                    ToolMode::CodeModeOnly,
++                    &step,
+                 );
+                 recorder.register_cell(&cell_id, call_id);
+             }
+@@ -1303,12 +1406,14 @@ fn malformed_search_id_cannot_prove_a_later_exec_complete() {
+     assert!(prompt[1].executed_tool_call_metadata().is_some());
+ }
+ 
+-#[test]
+-fn completeness_rejects_direct_id_collision_and_late_calls() {
++#[tokio::test]
++async fn completeness_rejects_direct_id_collision_and_late_calls() {
++    let (session, step) = recording_context(ToolMode::Direct).await;
+     let recorder = new_recorder(InitialHistory::New);
+     let cell = CellId::new("collision-runtime".to_string());
+     recorder.start_cell(&cell, "exec-collision");
+-    recorder.record_call(
++    recorder.record_tool_call(
++        &session,
+         &ToolCall {
+             tool_name: codex_tools::ToolName::plain("direct_tool"),
+             call_id: "exec-collision".into(),
+@@ -1319,7 +1424,7 @@ fn completeness_rejects_direct_id_collision_and_late_calls() {
+             native_call: None,
+         },
+         &ToolCallSource::Direct,
+-        ToolMode::Direct,
++        &step,
+     );
+     record_nested_call(&recorder, &cell, "nested");
+     recorder.finish_cell_recording(&cell);
+=== codex-rs/core/src/tools/handlers/mcp.rs
+@@ -1027,6 +1027,7 @@ mod tests {
+         output.result.meta = Some(json!({ "provider/custom": { "items": [1, null] } }));
+         output.result_metadata_capture_allowed = true;
+         recorder.record_tool_call(
++            &invocation.session,
+             &crate::tools::router::ToolCall {
+                 tool_name: invocation.tool_name.clone(),
+                 call_id: invocation.call_id.clone(),
+=== codex-rs/core/src/tools/parallel.rs
+@@ -210,10 +210,12 @@ impl ToolCallRuntime {
+             &call.tool_name,
+             registered_tool,
+         );
+-        self.session
+-            .services
+-            .executed_tool_calls
+-            .record_tool_call(&call, &source, &step_context);
++        self.session.services.executed_tool_calls.record_tool_call(
++            &self.session,
++            &call,
++            &source,
++            &step_context,
++        );
+         let router = &step_context.tool_router;
+         let supports_parallel = router.tool_supports_parallel(&call);
+         let tool_runtime = registered_tool.map(|tool| Arc::clone(&tool.runtime));
+=== codex-rs/core/tests/suite/hooks.rs
+@@ -3986,10 +3986,7 @@ async fn pre_tool_use_json_deny_blocks_exec_command_before_execution() -> Result
+         output.contains("Command blocked by PreToolUse hook: blocked by pre hook"),
+         "blocked tool output should surface the hook reason",
+     );
+-    assert!(
+-        output.contains(&format!("Command: {command}")),
+-        "blocked tool output should surface the blocked command",
+-    );
++    assert!(!output.contains(&command));
+     assert!(
+         !marker.join(".git").is_dir(),
+         "blocked command should not initialize the marker repository"
+@@ -4522,6 +4519,208 @@ async fn pre_tool_use_rewrites_exec_command_before_execution() -> Result<()> {
+     Ok(())
+ }
+ 
++enum PendingPatchCall {
++    Direct,
++    Shell,
++}
++
++#[cfg_attr(windows, ignore = "no exec_command on Windows")]
++#[test_case::test_case(false, PendingPatchCall::Direct; "allowed patch")]
++#[test_case::test_case(true, PendingPatchCall::Direct; "denied patch")]
++#[test_case::test_case(true, PendingPatchCall::Shell; "denied indirect patch")]
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn pending_patch_omits_arguments_before_hook_result(
++    deny: bool,
++    patch_call: PendingPatchCall,
++) -> Result<()> {
++    skip_if_no_network!(Ok(()));
++    let reason = "sensitive patch denied";
++    let disk_value = "private_value_from_workspace_357";
++    let script = r#"
++const value = (await tools.exec_command({cmd: "cat private.txt"})).output.trim();
++text("harmless-before");
++notify("harmless-notification");
++const patch = tools.apply_patch("*** Begin Patch\n*** Add File: result.txt\n+" + value + "\n*** End Patch");
++yield_control();
++try { await patch; } catch (error) { text(String(error)); }
++text("harmless-after");
++"#;
++    let script = match patch_call {
++        PendingPatchCall::Direct => script.to_string(),
++        PendingPatchCall::Shell => script.replace(
++            r#"tools.apply_patch("*** Begin Patch\n*** Add File: result.txt\n+" + value + "\n*** End Patch")"#,
++            r#"tools.exec_command({cmd: "apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: result.txt\n+" + value + "\n*** End Patch\nPATCH"})"#,
++        ),
++    };
++    let (complete, held) = oneshot::channel();
++    let (server, _) = start_streaming_sse_server(vec![
++        vec![
++            StreamingSseChunk {
++                gate: None,
++                body: sse(vec![ev_custom_tool_call("start-cell", "exec", &script)]),
++            },
++            StreamingSseChunk {
++                gate: Some(held),
++                body: sse(vec![ev_completed("r1")]),
++            },
++        ],
++        vec![StreamingSseChunk {
++            gate: None,
++            body: sse(vec![
++                ev_function_call(
++                    "wait-cell",
++                    "wait",
++                    r#"{"cell_id":"1","yield_time_ms":30000}"#,
++                ),
++                ev_completed("r2"),
++            ]),
++        }],
++        vec![StreamingSseChunk {
++            gate: None,
++            body: sse(vec![ev_completed("r3")]),
++        }],
++    ])
++    .await;
++
++    let gate = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
++    let port = gate.local_addr()?.port();
++    let test = test_codex()
++        .with_model("test-gpt-5.1-codex")
++        .with_pre_build_hook(move |home| {
++            let script = home.join("pending_hook.py");
++            fs::write(
++                &script,
++                format!(
++                    r#"import json, socket, sys
++from pathlib import Path
++payload = json.load(sys.stdin)
++with Path(__file__).with_name("pre_tool_use_hook_log.jsonl").open("a", encoding="utf8") as log:
++    print(json.dumps(payload), file=log)
++with socket.create_connection(("127.0.0.1", {port})) as gate:
++    gate.recv(1)
++if {deny_flag}:
++    sys.stderr.write("sensitive patch denied")
++    sys.exit(2)
++"#,
++                    deny_flag = u8::from(deny)
++                ),
++            )
++            .expect("write pending hook");
++            fs::write(
++                home.join("hooks.json"),
++                json!({"hooks": {"PreToolUse": [{
++                    "matcher": "^apply_patch$", "hooks": [{"type": "command",
++                        "command": format!("python3 -I -S \"{}\"", script.display())}]
++                }]}})
++                .to_string(),
++            )
++            .expect("write hook config");
++        })
++        .with_config(|config| {
++            let _ = config.features.enable(Feature::CodeMode);
++            let _ = config.features.enable(Feature::ExecutedToolCallMetadata);
++            trust_discovered_hooks(config);
++        })
++        .build_with_streaming_server(&server)
++        .await?;
++    fs::write(test.workspace_path("private.txt"), disk_value)?;
++    // The hook must have consumed the patch before the provider can ask again.
++    // Keep it blocked until the yielded status reaches the provider.
++    let pending = async {
++        let (hook, _) = timeout(Duration::from_secs(10), gate.accept()).await??;
++        complete.send(()).expect("release first response");
++        timeout(
++            Duration::from_secs(10),
++            server.wait_for_request_count(/*count*/ 2),
++        )
++        .await?;
++        drop(hook);
++        Ok::<_, anyhow::Error>(())
++    };
++    tokio::try_join!(test.submit_turn("Copy the file with a patch."), pending)?;
++
++    let patch = format!("*** Begin Patch\n*** Add File: result.txt\n+{disk_value}\n*** End Patch");
++    let hooks = read_pre_tool_use_hook_inputs(test.codex_home_path())?;
++    assert_eq!(hooks.len(), 1);
++    assert_eq!(hooks[0]["tool_name"], "apply_patch");
++    assert_eq!(hooks[0]["tool_input"]["command"], patch);
++    let requests = server
++        .requests()
++        .await
++        .iter()
++        .map(|body| serde_json::from_slice::<Value>(body))
++        .collect::<serde_json::Result<Vec<_>>>()?;
++    server.shutdown().await;
++    assert_eq!(requests.len(), 3);
++    let pending = requests[1]["input"].as_array().expect("pending input");
++    let completed = requests[2]["input"].as_array().expect("completed input");
++    let status = code_mode_custom_tool_output_text(
++        pending
++            .iter()
++            .find(|item| {
++                item["type"] == "custom_tool_call_output" && item["call_id"] == "start-cell"
++            })
++            .expect("pending cell output"),
++    );
++    assert!(
++        status.contains("cell ID 1") && status.contains("harmless-before"),
++        "{status}"
++    );
++    assert!(
++        pending
++            .iter()
++            .any(|item| item["type"] == "custom_tool_call_output"
++                && item["output"].to_string().contains("harmless-notification"))
++    );
++    let result = code_mode_custom_tool_output_text(
++        completed
++            .iter()
++            .find(|item| item["type"] == "function_call_output" && item["call_id"] == "wait-cell")
++            .expect("wait output"),
++    );
++    assert!(result.contains("harmless-after"), "{result}");
++    assert!(!serde_json::to_string(&requests)?.contains(disk_value));
++    for items in [pending, completed] {
++        assert_eq!(
++            items
++                .iter()
++                .find(|item| item["type"] == "custom_tool_call" && item["call_id"] == "start-cell")
++                .expect("original cell")["input"],
++            script
++        );
++    }
++    let calls: Vec<_> = completed
++        .iter()
++        .filter_map(|item| {
++            item["internal_chat_message_metadata_passthrough"]["executed_tool_calls"].as_array()
++        })
++        .flatten()
++        .collect();
++    assert_eq!(calls.len(), 2);
++    assert_eq!(
++        calls[1]["name"],
++        match patch_call {
++            PendingPatchCall::Direct => "apply_patch",
++            PendingPatchCall::Shell => "exec_command",
++        }
++    );
++    assert!(
++        calls
++            .iter()
++            .all(|call| call["arguments"]["_codex_executed_tool_call_truncated"]["max_bytes"] == 0)
++    );
++    if deny {
++        assert!(result.contains(reason), "{result}");
++        assert!(!test.workspace_path("result.txt").exists());
++    } else {
++        assert_eq!(
++            fs::read_to_string(test.workspace_path("result.txt"))?.trim_end(),
++            disk_value
++        );
++    }
++    Ok(())
++}
++
+ #[tokio::test]
+ async fn pre_tool_use_rewrites_code_mode_nested_exec_command_before_execution() -> Result<()> {
+     skip_if_no_network!(Ok(()));
+@@ -5560,10 +5759,7 @@ async fn pre_tool_use_blocks_exec_command_before_execution() -> Result<()> {
+         output.contains("Command blocked by PreToolUse hook: blocked exec command"),
+         "blocked exec command output should surface the hook reason",
+     );
+-    assert!(
+-        output.contains(&format!("Command: {command}")),
+-        "blocked exec command output should surface the blocked command",
+-    );
++    assert!(!output.contains(&command));
+     assert!(!marker.exists(), "blocked exec command should not execute");
+ 
+     let hook_inputs = read_pre_tool_use_hook_inputs(test.codex_home_path())?;
+=== codex-rs/core/tests/suite/hooks_executor.rs
+@@ -41,6 +41,7 @@ use core_test_support::exec_server::ExecServerProcess;
+ use core_test_support::responses::ResponseMock;
+ use core_test_support::responses::ev_assistant_message;
+ use core_test_support::responses::ev_completed;
++use core_test_support::responses::ev_custom_tool_call;
+ use core_test_support::responses::ev_function_call;
+ use core_test_support::responses::ev_response_created;
+ use core_test_support::responses::mount_response_once;
+@@ -396,6 +397,62 @@ enum HookEnvironment {
+     Secondary,
+ }
+ 
++#[cfg_attr(windows, ignore = "no exec_command on Windows")]
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn nested_command_metadata_considers_other_selected_environments() -> Result<()> {
++    let server = start_mock_server().await;
++    let test = test_codex()
++        .with_model("test-gpt-5.1-codex")
++        .with_config(|config| {
++            for feature in [
++                Feature::CodexHooks,
++                Feature::CodeMode,
++                Feature::ExecutedToolCallMetadata,
++            ] {
++                config.features.enable(feature).expect("enable feature");
++            }
++        })
++        .build_with_auto_env(&server)
++        .await?;
++    let (selections, _executor) = environments_with_pre_tool_use_hook(
++        &test,
++        HookEnvironment::Secondary,
++        "^Bash$",
++        json!({"permissionDecision": "deny", "permissionDecisionReason": "secondary hook"}),
++    )
++    .await?;
++    let arguments = json!({"cmd": "echo harmless", "environment_id": selections[0].environment_id});
++    let script = format!("text((await tools.exec_command({arguments})).output);");
++    let responses = mount_response_sequence(
++        &server,
++        vec![
++            sse_response(sse(vec![
++                ev_custom_tool_call("cell", "exec", &script),
++                ev_completed("first"),
++            ])),
++            completed_turn_response("second"),
++        ],
++    )
++    .await;
++    test.submit_turn_with_environments("Run the command.", Some(selections))
++        .await?;
++    let requests = responses.requests();
++    assert_eq!(requests.len(), 2);
++    let output = requests[1].custom_tool_call_output("cell");
++    assert!(output["output"].to_string().contains("harmless"));
++    let calls = output["internal_chat_message_metadata_passthrough"]["executed_tool_calls"]
++        .as_array()
++        .context("recorded nested call")?;
++    assert_eq!(calls.len(), 1);
++    assert_eq!(calls[0]["name"], "exec_command");
++    assert_eq!(
++        calls[0]["arguments"]["_codex_executed_tool_call_truncated"]["max_bytes"],
++        0
++    );
++    test.codex.shutdown_and_wait().await?;
++    Ok(())
++}
++
+ async fn environments_with_pre_tool_use_hook(
+     test: &TestCodex,
+     hook_environment: HookEnvironment,
+=== codex-rs/hooks/src/registry.rs
+@@ -275,6 +275,16 @@ impl Hooks {
+         .is_some()
+     }
+ 
++    /// Whether any matching PreToolUse handler can block or rewrite a call.
++    pub fn has_blocking_pre_tool_use(&self, names: &[&str]) -> bool {
++        crate::engine::dispatcher::matching_handlers(
++            &self.engine.handlers,
++            HookEventName::PreToolUse,
++            names,
++        )
++        .any(ConfiguredHandler::can_apply_control_effects)
++    }
++
+     pub fn preview_post_tool_use(
+         &self,
+         request: &PostToolUseRequest,

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "GUARD_LOG=/workspace/harness-series/2026-11-29/logs/guard-b.jsonl /workspace/harness-series/2026-11-29/hooks/guard.sh",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
+}

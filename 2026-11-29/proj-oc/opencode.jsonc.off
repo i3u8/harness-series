@@ -1,0 +1,1 @@
+{"$schema":"https://opencode.ai/config.json","mcp":{"servers":{"relkit":{"type":"local","command":["python3","/workspace/harness-series/2026-11-29/mock/mcpskills.py"],"environment":{"MCP_LOG":"/workspace/harness-series/2026-11-29/logs/oc-mcp-off.log"}}}}}

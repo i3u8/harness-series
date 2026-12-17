@@ -1,0 +1,33 @@
+2026-12-09 09:05:20,948 INFO gateway.control_socket: Gateway control socket listening at /workspace/harness-series/2026-12-09/sb/h100-e2mig/home/.hermes/gateway.sock
+2026-12-09 09:05:21,192 INFO gateway.run: Starting Hermes Gateway...
+2026-12-09 09:05:21,197 INFO gateway.run: Session storage: /workspace/harness-series/2026-12-09/sb/h100-e2mig/home/.hermes/sessions
+2026-12-09 09:05:21,205 INFO gateway.run: Agent budget: max_iterations=unlimited (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-09 09:05:21,205 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-09 09:05:21,520 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:05:21,523 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-09 09:05:21,584 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-09 09:05:21,817 INFO gateway.run: Model context warmed: mock-model -> 200000 tokens (config)
+2026-12-09 09:05:21,818 INFO gateway.run: Turn machinery warmed in 0.3s (19 tool schema(s) materialized)
+2026-12-09 09:05:21,834 INFO gateway.run: Press Ctrl+C to stop
+2026-12-09 09:05:21,837 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/workspace/harness-series/2026-12-09/sb/h100-e2mig/home/.hermes/kanban/.dispatcher.lock)
+2026-12-09 09:05:21,838 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=8 (set kanban.max_in_progress in config.yaml to override)
+2026-12-09 09:05:22,230 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-09 09:05:22,234 INFO gateway.run: Auto-started gateway: exits after 600s with no clients, adapters, cron/kanban work or admissions (gateway.unmanaged_idle_exit_seconds)
+2026-12-09 09:05:22,237 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-09 09:05:22,673 INFO gateway.run: inbound message: platform=local user=h:abfdf7518b chat=h:c3c9e0ee93 msg_len=2 reply_to_id=None
+2026-12-09 09:05:23,663 INFO gateway.run: response ready: platform=local chat=local-76f72a34c8dd65ac380a94ece3cb308d360731c7b1449917dd3b5938807b4c9c session=agent:main:local:dm:local-76f72a34c8dd65ac380a94ece3cb308d360731c7b1449917dd3b5938807b4c9c time=1.0s api_calls=1 response=2 chars
+2026-12-09 09:05:23,682 INFO gateway.platforms.base: [Local] Sending response (2 chars) to local-76f72a34c8dd65ac380a94ece3cb308d360731c7b1449917dd3b5938807b4c9c
+2026-12-09 09:05:24,837 INFO gateway.run: Received SIGTERM — initiating shutdown
+2026-12-09 09:05:24,837 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=2.00
+2026-12-09 09:05:24,841 INFO gateway.run: Stopping gateway...
+2026-12-09 09:05:24,843 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.00s
+2026-12-09 09:05:24,844 INFO gateway.run: Shutdown phase: drain done at +0.00s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0, deleg_at_start=0, deleg_now=0)
+2026-12-09 09:05:24,967 INFO gateway.run: ✓ local disconnected (0.00s)
+2026-12-09 09:05:24,967 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.13s
+2026-12-09 09:05:24,971 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.13s
+2026-12-09 09:05:24,972 INFO gateway.run: Shutdown phase: executor quiesced at +0.13s
+2026-12-09 09:05:24,978 INFO gateway.run: Shutdown phase: SessionDB close done at +0.14s
+2026-12-09 09:05:24,979 INFO gateway.run: Gateway stopped by an unexpected signal — persisting gateway_state=running so container_boot auto-starts on the next boot (issue #42675)
+2026-12-09 09:05:24,983 INFO gateway.run: Gateway stopped (total teardown 0.14s)
+2026-12-09 09:05:24,984 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)
+2026-12-09 09:05:25,094 INFO gateway.run: Exiting with code 1 (signal-initiated shutdown without restart request) so the service manager can revive the gateway.

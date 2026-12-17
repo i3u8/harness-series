@@ -1,0 +1,16 @@
+$ tools/c172/node_modules/.bin/codex --version
+codex-cli 0.172.0
+$ tools/c173/node_modules/.bin/codex --version
+codex-cli 0.173.0
+$ tools/c174/node_modules/.bin/codex --version
+codex-cli 0.174.0
+$ diff <(tools/c172/node_modules/.bin/codex resume --help) <(tools/c174/node_modules/.bin/codex resume --help) | grep '^>'
+>       --cloud
+>           Open the session on Codex Cloud
+> 
+>       --env <ENV_ID>
+>           Use this saved Cloud environment when starting a thread with --cloud
+> 
+# codex --cloud in a real terminal, API key only (no ChatGPT sign-in)
+$ codex --cloud
+Error: Sign in with ChatGPT and reopen Codex to use Cloud.

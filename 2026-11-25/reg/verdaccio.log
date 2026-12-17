@@ -1,0 +1,13 @@
+warn --- http address - http://127.0.0.1:4873/ - verdaccio/6.11.3
+warn --- error saving file {
+  url: 'https://registry.npmjs.org/@smithy/util-buffer-from/-/util-buffer-from-2.2.0.tgz',
+  sha: '6fc88585165ec73f8681d426d96de5d402021e4b',
+  registry: 'npmjs'
+}: this package is already present
+ConflictError: this package is already present
+    at getError (file:///workspace/harness-series/2026-11-25/reg/node_modules/@verdaccio/core/build/error-utils.mjs:73:20)
+    at Object.getConflict (file:///workspace/harness-series/2026-11-25/reg/node_modules/@verdaccio/core/build/error-utils.mjs:78:9)
+    at UploadTarball.<anonymous> (file:///workspace/harness-series/2026-11-25/reg/node_modules/verdaccio/build/lib/local-storage.mjs:318:42)
+    at UploadTarball.emit (node:events:526:24)
+    at file:///workspace/harness-series/2026-11-25/reg/node_modules/@verdaccio/local-storage-legacy/lib/local-fs.mjs:130:36
+    at FSReqCallback.oncomplete (node:fs:185:23)

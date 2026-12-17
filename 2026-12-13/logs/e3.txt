@@ -1,0 +1,52 @@
+### 0.177.4, openai provider, -c approvals_reviewer="auto_review"
+$ codex exec -c approvals_reviewer="auto_review" RUN:touch /workspace/harness-series/2026-12-13/outside/e3a.txt ESC
+approval: on-request
+ declined:
+2026-12-13T01:00:52.312841Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+   req 009 user auto_review_enabled= True
+   req 012 guardian_review auto_review_enabled= False
+   req 013 guardian_review auto_review_enabled= False
+   req 014 guardian_review auto_review_enabled= False
+   req 015 guardian_review auto_review_enabled= False
+   req 016 user auto_review_enabled= True
+### 0.177.4, openai provider, config.toml approvals_reviewer = "auto_review"
+$ codex exec RUN:touch /workspace/harness-series/2026-12-13/outside/e3b.txt ESC
+approval: on-request
+ declined:
+2026-12-13T01:01:00.090892Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+   req 009 user auto_review_enabled= True
+   req 012 guardian_review auto_review_enabled= False
+   req 013 guardian_review auto_review_enabled= False
+   req 014 guardian_review auto_review_enabled= False
+   req 015 guardian_review auto_review_enabled= False
+   req 016 user auto_review_enabled= True
+### 0.176.0-alpha.22, custom provider, no reviewer
+$ codex exec RUN:touch /workspace/harness-series/2026-12-13/outside/e3c.txt ESC
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+approval: on-request
+2026-12-13T01:01:00.499168Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+2026-12-13T01:01:00.501097Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+   req 001 user auto_review_enabled= False
+   req 002 user auto_review_enabled= False
+### thread started on 0.176.0-alpha.22 (openai default), resumed by 0.177.4
+$ codex exec say hi
+approval: on-request
+$ (0.177.4) codex exec resume --last "RUN:touch /workspace/harness-series/2026-12-13/outside/e3d.txt ESC"
+approval: on-request
+ declined:
+2026-12-13T01:01:14.075030Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+exec_command failed: CreateProcess { message: "Rejected(\"Automatic approval review failed: guardian assessment was not valid JSON
+   req 009 user auto_review_enabled= True
+   req 018 user auto_review_enabled= True
+   req 021 guardian_review auto_review_enabled= False
+   req 022 guardian_review auto_review_enabled= False
+   req 023 guardian_review auto_review_enabled= False
+   req 024 guardian_review auto_review_enabled= False
+   req 025 user auto_review_enabled= True

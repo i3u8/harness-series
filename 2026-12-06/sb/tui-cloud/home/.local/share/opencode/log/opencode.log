@@ -1,0 +1,3 @@
+timestamp=2026-12-06T01:16:12.786Z level=INFO run=02a4725e message="cli starting" version=2.4.5 channel=latest local=false args="[\"--version\"]" role=cli
+timestamp=2026-12-06T01:16:20.846Z level=INFO run=bd5a873a message="cli starting" version=2.4.5 channel=latest local=false args="[\"--version\"]" role=cli
+timestamp=2026-12-06T01:16:20.916Z level=INFO run=650a03d4 message="cli starting" version=2.4.5 channel=latest local=false args="[\"run\",\"--help\"]" role=cli

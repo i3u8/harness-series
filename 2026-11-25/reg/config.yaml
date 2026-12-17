@@ -1,0 +1,20 @@
+storage: ./storage
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: 10
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  'oc-*':
+    access: $all
+    publish: $all
+  '@*/*':
+    access: $all
+    proxy: npmjs
+  '**':
+    access: $all
+    proxy: npmjs
+listen: 127.0.0.1:4873
+log: { type: stdout, format: pretty, level: warn }

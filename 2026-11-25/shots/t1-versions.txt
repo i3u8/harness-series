@@ -1,0 +1,12 @@
+$ opencode --version
+opencode v2.4.1
+$ claude --version
+2.1.331 (Claude Code)
+$ codex --version
+codex-cli 0.172.0
+$ gemini --version
+0.71.1
+$ qwen --version
+0.28.4
+$ amp --version
+0.0.1795579235-g370682 (released 2026-11-25T04:00:35.000Z, 3h ago)

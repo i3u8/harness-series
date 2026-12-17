@@ -1,0 +1,31 @@
+{
+ "hasCompletedOnboarding": true,
+ "lastOnboardingVersion": "2.1.332",
+ "theme": "dark",
+ "customApiKeyResponses": {
+  "approved": [
+   "-for-local-mock-0000"
+  ],
+  "rejected": []
+ },
+ "bypassPermissionsModeAccepted": true,
+ "projects": {
+  "/workspace/harness-series/2026-11-29/proj": {
+   "hasTrustDialogAccepted": true,
+   "hasCompletedProjectOnboarding": true,
+   "allowedTools": []
+  }
+ },
+ "mcpServers": {
+  "relkit": {
+   "type": "stdio",
+   "command": "python3",
+   "args": [
+    "/workspace/harness-series/2026-11-29/mock/mcpskills.py"
+   ],
+   "env": {
+    "MCP_LOG": "/workspace/harness-series/2026-11-29/sb/big-332/home/mcp.log"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+== h0236
+prefix     800 tok | one refresh $0.0003 vs rewrite $0.0046 | first=stop | refreshes before stop= 0 (spent $0.000) | stop: cache economics unavailable
+prefix  20,000 tok | one refresh $0.0060 vs rewrite $0.1140 | first=warm | refreshes before stop=18 (spent $0.108) | stop: refreshes would cost more than the cache write they prevent
+prefix 100,000 tok | one refresh $0.0300 vs rewrite $0.5700 | first=warm | refreshes before stop=18 (spent $0.540) | stop: refreshes would cost more than the cache write they prevent
+== h100
+prefix     800 tok | one refresh $0.0003 vs rewrite $0.0046 | first=stop | refreshes before stop= 0 (spent $0.000) | stop: cache economics unavailable
+prefix  20,000 tok | one refresh $0.0060 vs rewrite $0.1140 | first=warm | refreshes before stop=18 (spent $0.108) | stop: refreshes would cost more than the cache write they prevent
+prefix 100,000 tok | one refresh $0.0300 vs rewrite $0.5700 | first=warm | refreshes before stop=18 (spent $0.540) | stop: refreshes would cost more than the cache write they prevent

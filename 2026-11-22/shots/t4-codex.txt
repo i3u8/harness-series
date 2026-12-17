@@ -1,0 +1,31 @@
+$ jq -c '{instructions: has("instructions"), top_tools: (.tools|length), input: [.input[] | .type + ":" + (.role // "")]}' mock/logs/codex/001-v1_responses.json
+{"instructions":false,"top_tools":0,"input":["additional_tools:developer","message:developer","message:developer","message:developer","message:developer","message:user","message:user"]}
+$ jq -c '[.input[0].tools[] | .name + "(" + (.tools|length|tostring) + ")"]' mock/logs/codex/001-v1_responses.json
+["functions(5)","clock(1)","collaboration(6)"]
+$ python3 analyze2.py mock/logs/codex 'Codex 0.171.0, exec + exec resume'
+# Codex 0.171.0, exec + exec resume
+system prompt: 26194 chars sha 21bdc17591 | tools: 26071 chars sha d805a33e44
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+001 input[1] developer  input[0] additional_tools 21bdc17591      7  user                  
+002 input[1] developer  input[0] additional_tools 21bdc17591      9  custom_tool_call_outp append-only  LCP 60724/60724
+003 input[1] developer  input[0] additional_tools 21bdc17591     11  user                  append-only  LCP 61354/61354
+004 input[1] developer  input[0] additional_tools 21bdc17591     13  custom_tool_call_outp append-only  LCP 61682/61682
+$ python3 analyze2.py mock/logs/codex-cmp-dyn 'Codex 0.171.0, auto compaction (model_auto_compact_token_limit=9000)' | head -6
+# Codex 0.171.0, auto compaction (model_auto_compact_token_limit=9000)
+system prompt: 26194 chars sha 21bdc17591 | tools: 26071 chars sha d805a33e44
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+001 input[1] developer  input[0] additional_tools 21bdc17591      7  user                  
+002 input[1] developer  input[0] additional_tools 21bdc17591     10  user                  append-only  LCP 60597/60597
+003 input[1] developer  input[0] additional_tools 21bdc17591      8  user                  diverges at input[0]  LCP 50/61739
+$ python3 analyze2.py mock/logs/codex-cmp-dyn 'same, item ids ignored' --strip-ids | head -6
+# same, item ids ignored
+system prompt: 26194 chars sha 21bdc17591 | tools: 25980 chars sha c881e7fc65
+req system prompt at    tools at                  sys sha     items  last item             vs previous step
+001 input[1] developer  input[0] additional_tools 21bdc17591      7  user                  
+002 input[1] developer  input[0] additional_tools 21bdc17591     10  user                  append-only  LCP 60171/60171
+003 input[1] developer  input[0] additional_tools 21bdc17591      8  user                  diverges at input[7]  LCP 60180/61240
+$ jq -r '.input[0].id, .input[1].id' mock/logs/codex-cmp-dyn/002-v1_responses.json mock/logs/codex-cmp-dyn/003-v1_responses.json
+at_01a200cd-b39c-7863-abbf-ac868578fced
+msg_01a200cd-b39c-7863-abbf-ac984905a3e6
+at_01a200cd-b433-7571-8f94-f77bcc2d25bb
+msg_01a200cd-b433-7571-8f94-f78abcc1c9bc

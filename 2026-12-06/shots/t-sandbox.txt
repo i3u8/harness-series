@@ -1,0 +1,22 @@
+# profile 'alias': / read; …/aliases/outer -> $W/sbx/w5 (ancestor) write; $W/sbx/w5/inner -> data write;
+#                  data/private deny (real path); inner/nested/readonly read
+# <probe>: try to read private/secret and sibling, append to nested/readonly/keep, create sibling2
+$ codex --version
+codex-cli 0.172.0
+$ codex sandbox -P alias -C $W/sbx/w5/data -- sh -c '<probe>'
+read  private/secret: ALLOWED
+read  sibling: ALLOWED
+write nested/readonly/keep: ALLOWED
+write sibling2: allowed
+keep now: original
+changed
+
+$ codex --version
+codex-cli 0.174.0
+$ codex sandbox -P alias -C $W/sbx/w5/data -- sh -c '<probe>'
+read  private/secret: denied
+read  sibling: ALLOWED
+write nested/readonly/keep: denied
+write sibling2: allowed
+keep now: original
+

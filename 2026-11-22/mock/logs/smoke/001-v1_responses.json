@@ -1,0 +1,1 @@
+{"model":"x","input":"hi","tools":[{"type":"function","name":"read","parameters":{"type":"object","properties":{"filePath":{"type":"string"}},"required":["filePath"]}}],"stream":true}

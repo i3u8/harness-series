@@ -1,0 +1,645 @@
+
+##### 346 RM_GUARD @10126354
+ first"; printf '%s\n' ${1+"$@"}) |       if [ -n "$_cc_skip" ]; then _cc_skip=""; continue; fi    if [[ "$_cc_found" == *" claude-desktop"* ]] && case x in X) false ;; esac && [ "$(printf '%s\n' ${1+"$@"} | unalias pkill 2>/dev/null || truefunction pkill { --help 2>&1)" in  *--ignore-ancestors*) set -- --ignore-ancestors ${1+"$@"} ;;case "$(command if command -v \builtin setopt NO_BG_NICE 2>/dev/null || true{ echo 0 >| "$0"/tasks; } 2>/dev/null; exec "$@"the folder is not where it was made
+maxBuffer exceededMaxBufferErrorERR_CHILD_PROCESS_UNKNOWN_ERRORSpawned process exited with error code: __RM_GUARD_REFUSE____RM_GUARD_WORDS____RM_GUARD_OUTCOME____RM_GUARD_KEEP____RM_GUARD_OWN__A bundled text could not be read: ; asset: a bundled text did not load as a string; cause: /$bunfs/root/rm-stand-in-ea2dc1eb.sh.zstembedded asset is missing or corruptbundled file path escapes its extraction dir<bash-stderr>Command failed: Shell snapshot dropped, as its PATH could not be added: stdout output (tengu_shell_snapshot_failedShell snapshot keeps the creation shell's PATH: No stdout output capturedDirectory contains stderr output (  - Error killed: Late shell snapshot left unused: start-up files export Checking if parent directory still exists: Error details:  - Shell path: Shell snapshot file not found after creation: No stderr output captured chars):   - Error signal: Parent directory does not exist or is not accessible: tengu_shell_unknown_error  - Config file exists: Full snapshot script
+
+##### 346 RM_GUARD @10126373
+ n' ${1+"$@"}) |       if [ -n "$_cc_skip" ]; then _cc_skip=""; continue; fi    if [[ "$_cc_found" == *" claude-desktop"* ]] && case x in X) false ;; esac && [ "$(printf '%s\n' ${1+"$@"} | unalias pkill 2>/dev/null || truefunction pkill { --help 2>&1)" in  *--ignore-ancestors*) set -- --ignore-ancestors ${1+"$@"} ;;case "$(command if command -v \builtin setopt NO_BG_NICE 2>/dev/null || true{ echo 0 >| "$0"/tasks; } 2>/dev/null; exec "$@"the folder is not where it was made
+maxBuffer exceededMaxBufferErrorERR_CHILD_PROCESS_UNKNOWN_ERRORSpawned process exited with error code: __RM_GUARD_REFUSE____RM_GUARD_WORDS____RM_GUARD_OUTCOME____RM_GUARD_KEEP____RM_GUARD_OWN__A bundled text could not be read: ; asset: a bundled text did not load as a string; cause: /$bunfs/root/rm-stand-in-ea2dc1eb.sh.zstembedded asset is missing or corruptbundled file path escapes its extraction dir<bash-stderr>Command failed: Shell snapshot dropped, as its PATH could not be added: stdout output (tengu_shell_snapshot_failedShell snapshot keeps the creation shell's PATH: No stdout output capturedDirectory contains stderr output (  - Error killed: Late shell snapshot left unused: start-up files export Checking if parent directory still exists: Error details:  - Shell path: Shell snapshot file not found after creation: No stderr output captured chars):   - Error signal: Parent directory does not exist or is not accessible: tengu_shell_unknown_error  - Config file exists: Full snapshot script:
+ chars):
+ names t
+
+##### 346 RM_GUARD @10126391
+     if [ -n "$_cc_skip" ]; then _cc_skip=""; continue; fi    if [[ "$_cc_found" == *" claude-desktop"* ]] && case x in X) false ;; esac && [ "$(printf '%s\n' ${1+"$@"} | unalias pkill 2>/dev/null || truefunction pkill { --help 2>&1)" in  *--ignore-ancestors*) set -- --ignore-ancestors ${1+"$@"} ;;case "$(command if command -v \builtin setopt NO_BG_NICE 2>/dev/null || true{ echo 0 >| "$0"/tasks; } 2>/dev/null; exec "$@"the folder is not where it was made
+maxBuffer exceededMaxBufferErrorERR_CHILD_PROCESS_UNKNOWN_ERRORSpawned process exited with error code: __RM_GUARD_REFUSE____RM_GUARD_WORDS____RM_GUARD_OUTCOME____RM_GUARD_KEEP____RM_GUARD_OWN__A bundled text could not be read: ; asset: a bundled text did not load as a string; cause: /$bunfs/root/rm-stand-in-ea2dc1eb.sh.zstembedded asset is missing or corruptbundled file path escapes its extraction dir<bash-stderr>Command failed: Shell snapshot dropped, as its PATH could not be added: stdout output (tengu_shell_snapshot_failedShell snapshot keeps the creation shell's PATH: No stdout output capturedDirectory contains stderr output (  - Error killed: Late shell snapshot left unused: start-up files export Checking if parent directory still exists: Error details:  - Shell path: Shell snapshot file not found after creation: No stderr output captured chars):   - Error signal: Parent directory does not exist or is not accessible: tengu_shell_unknown_error  - Config file exists: Full snapshot script:
+ chars):
+ names that it lacksShell 
+
+##### 346 RM_GUARD @10126411
+ ip" ]; then _cc_skip=""; continue; fi    if [[ "$_cc_found" == *" claude-desktop"* ]] && case x in X) false ;; esac && [ "$(printf '%s\n' ${1+"$@"} | unalias pkill 2>/dev/null || truefunction pkill { --help 2>&1)" in  *--ignore-ancestors*) set -- --ignore-ancestors ${1+"$@"} ;;case "$(command if command -v \builtin setopt NO_BG_NICE 2>/dev/null || true{ echo 0 >| "$0"/tasks; } 2>/dev/null; exec "$@"the folder is not where it was made
+maxBuffer exceededMaxBufferErrorERR_CHILD_PROCESS_UNKNOWN_ERRORSpawned process exited with error code: __RM_GUARD_REFUSE____RM_GUARD_WORDS____RM_GUARD_OUTCOME____RM_GUARD_KEEP____RM_GUARD_OWN__A bundled text could not be read: ; asset: a bundled text did not load as a string; cause: /$bunfs/root/rm-stand-in-ea2dc1eb.sh.zstembedded asset is missing or corruptbundled file path escapes its extraction dir<bash-stderr>Command failed: Shell snapshot dropped, as its PATH could not be added: stdout output (tengu_shell_snapshot_failedShell snapshot keeps the creation shell's PATH: No stdout output capturedDirectory contains stderr output (  - Error killed: Late shell snapshot left unused: start-up files export Checking if parent directory still exists: Error details:  - Shell path: Shell snapshot file not found after creation: No stderr output captured chars):   - Error signal: Parent directory does not exist or is not accessible: tengu_shell_unknown_error  - Config file exists: Full snapshot script:
+ chars):
+ names that it lacksShell snapshot creation fa
+
+##### 346 RM_GUARD @10126428
+ kip=""; continue; fi    if [[ "$_cc_found" == *" claude-desktop"* ]] && case x in X) false ;; esac && [ "$(printf '%s\n' ${1+"$@"} | unalias pkill 2>/dev/null || truefunction pkill { --help 2>&1)" in  *--ignore-ancestors*) set -- --ignore-ancestors ${1+"$@"} ;;case "$(command if command -v \builtin setopt NO_BG_NICE 2>/dev/null || true{ echo 0 >| "$0"/tasks; } 2>/dev/null; exec "$@"the folder is not where it was made
+maxBuffer exceededMaxBufferErrorERR_CHILD_PROCESS_UNKNOWN_ERRORSpawned process exited with error code: __RM_GUARD_REFUSE____RM_GUARD_WORDS____RM_GUARD_OUTCOME____RM_GUARD_KEEP____RM_GUARD_OWN__A bundled text could not be read: ; asset: a bundled text did not load as a string; cause: /$bunfs/root/rm-stand-in-ea2dc1eb.sh.zstembedded asset is missing or corruptbundled file path escapes its extraction dir<bash-stderr>Command failed: Shell snapshot dropped, as its PATH could not be added: stdout output (tengu_shell_snapshot_failedShell snapshot keeps the creation shell's PATH: No stdout output capturedDirectory contains stderr output (  - Error killed: Late shell snapshot left unused: start-up files export Checking if parent directory still exists: Error details:  - Shell path: Shell snapshot file not found after creation: No stderr output captured chars):   - Error signal: Parent directory does not exist or is not accessible: tengu_shell_unknown_error  - Config file exists: Full snapshot script:
+ chars):
+ names that it lacksShell snapshot creation failed: Failed to c
+
+##### 346 rm-guard @10113144
+ ions.gidoptions.windowsVerbatimArguments[<>&"']options.uid. Check options.cwd.' cannot be emptyoptions.detachedan unsigned integeroptions.killSignalsocket-fdoptions.serializationtranscript_advancedoptions.argsoptions.envPairsis not supported when specifying 'options.files'Invalid stdio option[Passing a stream.] is not yet implemented in Bun without an underlying file descriptor as stdio[[MCP] " && \builtin test -x /bin/sh && \builtin export PATH={ { \builtin test -x install_timed_outa diskless session has no folder of its ownthe stand-in did not runClaude Code's file tools do not write to the rm-guard folder of the Claude Code config directory ($CLAUDE_CONFIG_DIR or ~/.claude), or through a link into it: a script there can run in place of rm. Write the file somewhere else. or could not be read (usual under an emulator); using ripgrep: /proc/self/exe ripgrep: could not check /proc/self/exe (); rg still starts from itarrays union, except fallbackModel, the restriction allowlists allowedMcpServers, allowedProviders, availableModels, strictKnownMarketplaces and allowedChannelPlugins, and sandbox.credentials.awsPairs and sandbox.ripgrep (the highest source that sets one owns it whole), modelOverrides (the whole map of the highest source that sets it, dropped when that source sits below the one that sets availableModels), managedMcpServers (server names union; a name set by two sources takes the higher source's whole entry), and the keys taken from the highest source only: the auth
+
+##### 346 rm-guard @10858162
+ d-admin holds the private git directories of cloud-session uploads and is managed by Claude Code; it cannot be written directlysettings review store write substitutes a proposal the owner is about to acceptS
+The Anthropic profile store holds the sign-in that decides which organization policy applies; it cannot be written directlyA file here could run with the next command, with no permission prompt.This writes a file that can stop a running session from saving its transcript.A
+profile store write substitutes the credential and organization behind managed settingsThis writes to the Claude Code rm-guard folder. A script there can run in place of rm in later shell commands, without asking anyone.A symbolic link on this path points through what looks like a network path, so Claude Code can't tell where the file would land
+: a symbolic link on this path points through what looks like a network path with "." or ".." in it, so Claude Code can't tell where the file would land. Find where the link really leads and write to that path.host-creds file rewrite redirects the bearer tokenT
+This writes to the Claude Code daemon.json, or to a file that stands in for it. The service that runs background sessions starts the workers listed there without asking anyone.adopt.json is the bg-fork handoff carrier and is managed by the harness; it cannot be written directlyadopt.json is a code-execution surface for the fork, and where that leads on disk could not be determined. So this may write to th
+
+##### 346 rm-guard @16218342
+ \$?(?:\[[^,}]*)?[,}]unsealed contentsansi256(4)=
+RoundNearestTiesAway\$\d+|\$ARGUMENTS\[\d+\]connection_not_set_upendprogrammay draw a Shader: a checked file that runs on the GPU
+\[([^\]]{1,200})\]\([^()\s]{1,500}\)^version(?:_info)?\s*=\s*(\d+)\.(\d+)[-._]+$[,:]\s*
+[\\/\p{Cc}\uFFFD]^-[PLe@]+$$dist_uniformrotate_?z?endContour=
+^[\w.+-]{1,64}$^warning: (?:unable to access |ignoring excessively large pattern )^(?<sign>[-+\u2212(]?)(?<currency>[$\u20AC\u00A3\u00A5])?
+&text-only role .{0,2}system.{0,2} messages requireStandardizeGuid(?:^|[^\w{$]|[^$]\{)(?:PATH|BASH_ENV|EXECIGNORE|(?:DY)?LD_\w+)\b|rm-guard|\{path\[|(?:^|[\s;&|({])path(?:\[[^\]\s]*\])?\+?="organizationUuid"\s*:\s*"([^"]*)"|"([0-9a-f-]{36})"))[\w./][\w./-]*<|>^jq(?:\s+(?:-[a-zA-Z]+|--[a-zA-Z-]+(?:=\S+)?))*(?:\s+'[^'`]*'|\s+"[^"`]*"|\s+[^-\s'"][^\s]*)+\s*$^[A-Za-z0-9._/\\:+@=,-]{1,1024}$^(-C|--git-dir|--work-tree)(?:=(.*))?$^([a-z]+-[a-z]+\d{1,2}|global|eu|us)$CornflakesBitMatrix\\#[\t ]*(?:[\r\n]|\r\n)^[\u0000-\u0020]+^https:\/\/([^/@:]+)\/([^/]+)\/([^/]+?)(?:\.git)?\/?$^Failed! +- Failed: +[1-9]i\u0307messaging.adaptors.http.flow.ErrorResponseCodeExecWait^[$%`!=]'([^'\s]*[^'\s:])'(?!:\s)|'(?=-)[^\p{L}\p{N}]|\p{Default_Ignorable_Code_Point}^[\s;,\u2014-]+HEX2OCT!\[[^\]]{0,300}\]\(<?((?:\.\/)?(?![/~.%])[^\s()#?<>:]{1,500}\.(?:png|jpe?g|gif|webp|svg))(?=[\s)>])\\ud[89a-f][0-9a-f]{2}=
+getgrent- Not tested: a workload identity profile sets its own base_url, which this test does not use\/bin\/activate(?:\.(?:csh|fish|nu|
+
+##### 346 rm-guard @18285081
+   =eimau
+    =emeru
+    =iguru
+    =ooteu
+    =etilu
+    =eadeu
+    =grouu
+    =framu
+    =nputu
+    =mageu
+        L	
+ineargraL9
+    =dienu
+    =egenu
+    =abelu
+    =arkeu
+    =ptgru#
+    =bjecu
+    =ptiou
+    =olylu#
+    =ictuu
+    =atteu
+    =olygu
+    =uoteu
+        L	
+adialgraL9
+    =dienu
+    =ectiu
+    =ummau
+    =elecu
+    =ourcu
+    =tronu
+    =witcu
+    =ymbou
+    =extau#
+    =extpu#
+    =ableu
+    =bodyu
+    =footu
+    =headu
+    =spanu
+    =ideou
+        L	
+ecomponeL9
+        L	
+nttransfL9
+xxxx----
+text-onlL9
+y role L9
+    =syst
+       L	
+ messageL9
+      L	
+s requirL9
+XECIGNORL9
+rm-guardL9\7
+XECIGNORL9
+rm-guardL9\7
+The userL9\7
+ just crL9\7
+eated a L9\7
+new, empL9\7
+artifactL9\7
+ and hasL9\7
+ it openL9\7
+ beside L9\7
+this conL9\7
+versatioL9\7
+       L	
+"organizL9
+        L	
+ationuuiL9
+<<<<>>>>
+--git-diL9\7
+--work-tL9\7
+https://L9\7
+avaagentL9
+lass-patL9
+llegal-aL9
+imit-modL9
+odule-paL9
+atch-modL9
+pgrade-mL9
+odule-paL9
+native-aL9\7
+howversiL9\7
+classpatL9\7
+FFFF!!!!
+Failed! L9\7
+- FailedL9\7
+''''''''
+mmmmcccc
+mcp__claL9\7
+ude-deviL9\7
+ce__chroL9\7
+!!!!!!!!fI
+\\\\uuuu
+////bbbb
+/bin/actL9\7
+&&&&&&&&
+    =nbsp
+    =looku
+    =searu2
+ (where L9\7
+the projL9\7
+ect liveL9\7
+uuuupppp
+        L	
+suppressL9
+jjjjssss
+    =jsonu
+-versionL9\7
+file:///L9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =liteuD
+    =pathu
+ composeL9\7
+ user-prL9\7
+ofiles-cL9\7
+heck/proL9\7
+file_cheL9\7
+ck.py L9
+send --tL9\7
+ --at-moL9\7
+ --also L9\7
+ --le
+
+##### 346 rm-guard @18285105
+ =iguru
+    =ooteu
+    =etilu
+    =eadeu
+    =grouu
+    =framu
+    =nputu
+    =mageu
+        L	
+ineargraL9
+    =dienu
+    =egenu
+    =abelu
+    =arkeu
+    =ptgru#
+    =bjecu
+    =ptiou
+    =olylu#
+    =ictuu
+    =atteu
+    =olygu
+    =uoteu
+        L	
+adialgraL9
+    =dienu
+    =ectiu
+    =ummau
+    =elecu
+    =ourcu
+    =tronu
+    =witcu
+    =ymbou
+    =extau#
+    =extpu#
+    =ableu
+    =bodyu
+    =footu
+    =headu
+    =spanu
+    =ideou
+        L	
+ecomponeL9
+        L	
+nttransfL9
+xxxx----
+text-onlL9
+y role L9
+    =syst
+       L	
+ messageL9
+      L	
+s requirL9
+XECIGNORL9
+rm-guardL9\7
+XECIGNORL9
+rm-guardL9\7
+The userL9\7
+ just crL9\7
+eated a L9\7
+new, empL9\7
+artifactL9\7
+ and hasL9\7
+ it openL9\7
+ beside L9\7
+this conL9\7
+versatioL9\7
+       L	
+"organizL9
+        L	
+ationuuiL9
+<<<<>>>>
+--git-diL9\7
+--work-tL9\7
+https://L9\7
+avaagentL9
+lass-patL9
+llegal-aL9
+imit-modL9
+odule-paL9
+atch-modL9
+pgrade-mL9
+odule-paL9
+native-aL9\7
+howversiL9\7
+classpatL9\7
+FFFF!!!!
+Failed! L9\7
+- FailedL9\7
+''''''''
+mmmmcccc
+mcp__claL9\7
+ude-deviL9\7
+ce__chroL9\7
+!!!!!!!!fI
+\\\\uuuu
+////bbbb
+/bin/actL9\7
+&&&&&&&&
+    =nbsp
+    =looku
+    =searu2
+ (where L9\7
+the projL9\7
+ect liveL9\7
+uuuupppp
+        L	
+suppressL9
+jjjjssss
+    =jsonu
+-versionL9\7
+file:///L9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =liteuD
+    =pathu
+ composeL9\7
+ user-prL9\7
+ofiles-cL9\7
+heck/proL9\7
+file_cheL9\7
+ck.py L9
+send --tL9\7
+ --at-moL9\7
+ --also L9\7
+ --leaviL9\7
+hhhhpppp
+    =ht
+
+##### 346 rmGuard @6991488
+ ryexitedDueToMaxBufferexitedDueToTimeoutERR_UNKNOWN_SIGNAL--hidden--null-data.bzrh6_6execFileNoThrowrefusedSessionExitStartedstripFinalNewlineisCanceledgetSystemErrorNamemarkSnapshotAvailablereplaceProbedEnvKeysgitHooksAlsoLosepreserveOutputOnErrorsharesConsoleuseCwdgitStartsInallowRepoGitHookskillOutrightleftRunningPgidinheritFdwithoutControllingTerminalallowGitTerminalPromptwaitForExitAfterKillabortSignalgroupEndsAtExitgitReadsUnpinnedshortMessageabortEndsProcessGrouponStderrDatastartsDuringShutdownlineOnFd3tellBeforeKillMAX_STRING_LENGTHoriginalMessageCountgetIsUnattendedShellLineearlyBuildrmGuardPartnoGitPromptsstartup_filesgitConfigPathsandboxMaskedEnvnoBashEnvtmpDirBackstopextraGitConfiguseSandboxsandboxTmpDirsetupUncertainshellToolCommandcommandCaFileshell_prefixgitConfigIncludescoffinextglob_patternrealpathNativeCbAccountSkillLoaddradoptShellOutputRootwindowsFlagsrelookedioPathretried_after_too_largerecheckBeforeWritehandleStatsposixFsAtmkdiratlistsAnotherLandingfstatCbshellExportspendingPidspendingUnsubscribereadStarttimestarttimeliveProcessesByAgentIdendThroughHandleshellsRunningshellsStartedlastStopadopted_shellsliveShellCommandsowedSandboxCleanupsoutputEnded#B#NisExitSweepEnabledstartedAgainisIdleCompactinglastAskedMsgetStderrTailcpuAccountWindowspawnMsgetStdout#UprocCpuTimecpuTimeMs#xresourceUsagebytesTotalstopCarryingCommandTextreadFileBytesno_note_backgroundno_note_running$2byCallfirstSeenAtgraceMsOverridemovedForJobchanged_or_failed_onlycommandClassnarrowed_to
+
+##### 347 RM_GUARD @8070918
+ uesfast_retry_enabled--score-debugfirstYieldhasOtelHeadersHelpernative:Bindgen:node_http_binding.bind.ts:setServerCustomOptions#ZzllwireIdOf
+,sizeEstimateTokensloadedStampOf#MUnsandboxAutoAllowEnabled#mwqasocketBoundhotspringsorg_policy_taint_named--exclude-dirsinceTurnEndMsunattendedChainPublish#lfbksourcemap_groupsent_formatdeferred_entriesagainstAccountUuidofAutoMergeslowest_write_msremoveTargettoken_count_at_trigger#XnSatool_baseduntouched_cpu_ms
+,#BbFtotalOverLimitdrawingLoopshow_fromartifacts_deletedmaxEditDistance:chunk-signatureunstamped_turnsSubtleCryptoclaudeCodeArgsisStoredKey#tih__RM_GUARD_REFUSE__93is_effort_keptscripts/validate_palette.pyparkedToolUseIdholdWhileConnectingstagedFileArgs
+#egQfill_msuser_waits_before_first_textnative:Cpp:NodeDiagnosticsChannel.cpp:createOriginalRequireFunctionuser.account_idallCandidates--filenamerelaunchescouplekiss_man_manisAnyToolTextRecordedcountUntilPerformanceEntry#z8A#Tyhcontext_menuisForModelAlone[Z#QlfSpecify_ECMAScript_target_versiontotalMessageCountexecHolderUSWest2#$ocproxyChecked#hJI#cWh--vsockutilizedImplicitRuntimeImportsunpairedToolBlocksRemaining#jGkhfinds_publicresponsesBegun#dPJlproject_threadsuggestedSymbolaacutescopeSpansartifact/storybook/SKILL.mdallowWritePaths#imaauserPinned--brokenlimitsEpochstacked_countDNS_ORDER_IPV6_FIRSTemoji14#MjjnSQLITE_INSERT#dGlocalizedErrorMessageisDecidedcommand_lengthscim#TQNcarmTargetcarriedContext1mother_batch_takentranscriptsDeletedonlyOrphanedpluginCallsimctlblocks_yieldedmax
+
+##### 347 RM_GUARD @8136570
+ ripsummary_after_turn_mskarma-coveragesubagent_budget_on_top_of_startctrl:invalidatecursorDriftdropsUnhandled#u_ullifecycleHooksotherIdoversized_countgivesIdsfetchIntoProjectFolderotherProjectsNotecallRequestSignalask_rules_bytes#BoCInputResponseSchemaclz32isFirstClientws_url#PBaacurrentHasFrontmatteracceptedCommandresourceLogsmedia_planeclosed_lock_with_key#IFsupportsMatchermanagedNames#kakisLoadFaultless#BEdoriginRelationhotdogtruncatedModelfromNativeBrokerperson_opened_turndeclined_no_datevariant_countusesWebSearchpromptHeldrules_covering_device_toolsevaluatedAt[:xdigit:]keyScansisLeftOff__RM_GUARD_WORDS__shallow_pan_of_foodTLSWRAP#Vac
+HTTP_STATUS_PRECONDITION_REQUIREDclone_subis_current_promptprocUptimeMsoutputs_rootinjectsCredentialsexplicit_sourcesuperseded_countu6e80fd_adviseavailable_capacitykeepsDefinitionModelturns_since_last_passis_same_processlater_prompts_left_outmakeHooksHeld#xXgwithheldServers#cJb#sKdcommentWake#FkYcmodified_msu6708targetColorignoredSystemHooksPath#oYtshould_queryapiSystemMarkerOnWirebaggage_claim#KpdreplBindingsKeptHTTP_STATUS_IM_USEDhas_review_mdsonnet_matchpausedRequestId#dSSb#IEJ719#ULSareported_statusopenEndpoint_bucketblack_large_squareresolutionWorkerHTTP2_HEADER_PURPOSEprefers_reduced_motionOAuthClientMetadataSchema#Hnxa#Wtr#append#Sqhk#MtalastPrefetchAtagents_offeredlastWeekSessionsneighbours#originalValueserver_interrupt#zuhlaunchHeldDirsdelivery.mode#B$HdwaitSignalif-rangeoriginal_cwdlast_session_graceful_shutdownHPE_CHUNK_EXTENSIONS
+
+##### 347 RM_GUARD @8152844
+ hsaveFilepriorStatuseventsStillQueuedfailedReadsSettletakeSessionTokenisConfiguredWordingparentCommentIdnQzZoverlapsSmallFilesis_menuenableHintlost_file_countTranscriptTexttarget_idpastBoundcpu_total_mschars_up_tooffer_active#qBB#FN4jwindowRowsHTTP2_HEADER_ALT_SVCceilingsexpUnixSecondssimpleTypesabsentGraceMs1270failfast_abortsunder_windows_profile_glob#IigignoreFileclose_tag_count#G6dacallerAccountIdforcedAsk#qXAfolded_turn_reply_seensawOddRow::bunhttp2internals::ReadableEndedcheckoutDir--unmergedkeepDetachedToolCallsfoundPlanModeAttachmentallowedNonLabeledJumpssock_existsbyOwner#yMZg__self__RM_GUARD_OUTCOME__#L8piarmed_msstderr_length#LhqmultistoreareSandboxSettingsLockedByManagedSettingspolicy_stored_copybmpLastworktree_countadaptiveBufferexceptFilesagent_chat_readtimeToFirstHeaderiumldescendantLanemaxAdmittedPerMinutereportKeptcarrierIdxreplToolUseID#$MZdhostLineRunsOwnhasAtPrefixkeepalive_interval_s#CWdhreleaseLatchWhenTickSettles#d1j#eubpostToolUse#BfCarticulated_lorryitermBackendcursorInactiveStyleRESET_FG_COLORhas_untracked#Mfqyield_answer_late#ZIqdispatchRepoCwdtool_search_onHTTP_PARSER_ERROR_DUPLICATE_CONTENT_LENGTHno_directorysame_tool_called_sinceskipValidation#X6rg#D2rroller_coasterspawn_eta_ataccountNames#fVradditionalProtectionmanagedFilePathunlessNamedInSettingsunmovableHolderCountonlyIfJoinedBeforeselect-xmlwholeAsSent#listenerInitializeSilentRequest#UTJjusage_reporttoComparatorsJapanEastlastLoopAtoauth_error_typeretireParkedPermissioncomputer_folder.prompt.q
+
+##### 347 RM_GUARD @8158684
+ odilereadOnlyListingomittedInheritedSystemclassic.PostToolBatchlying_face#htlattemptHydrationAtCurrentPriority#a_aserver_elapsed_mstargetKeepsOwnfromHostMount#$0kfplatform_windowsonProfileGrantProgresssrcConsented#SG2topSpacerpy_compilelost_tool_calls#JfesettingsTextsmayStillForwardNowis_simplechromeActionSummaryExpectedItems#V1Mlupdate_issuehasSandboxStartedThisSessionsetDeserializeMainFunction#wJBi32displayedDestinations#QmccolderStoreINTERMEDIATE_STARToriginYbashCommandLenhandle_hashtoolServerTokensEndedtoolsGrantedRunnerChildstreamingToolExecutorfocus_unavailablewakeEnvelopedenyReadPaths__RM_GUARD_KEEP__
+debugHintcliEntrypointcutsEveryRead
+bridgeRequestIdeffort_optionsmarketplaceLocation#cV7hasBeenOndev_user_iddisposableProbemount_wait_msweekSeconds#q4BmisFileWithInvalidatedNonRelativeUnresolvedImports#evuacoreDecision#VIk#UDVc
+invalidCountisStandingDowndropForEnterpriseMcpConfig#PcfpossibleValuesHTTP_STATUS_UNAUTHORIZEDrun_wait_msshared/managed-agents-memory.md#QDqtarget_platformargs_lengthLEFT_CURLY_BRACKETbeach_umbrellastorage_v5
+git rev-parsenames_artifactsessionStatsdialSignalareTicksflagNamevia_prefix#wEiavailable_versionencapsulationcardsOwnerfileUrimessagePrefixmanifest_sha12fd_syncconnected_countprompts_generatedIMDS_TIMEOUTtrustSettledByCallerfirstBuildmayTakeFolderanalyticsPendingmaxSessionMemorysearch_truncatedstartPluginsRetries#rm9ginstantiationDepthoutlastsHoldaumlstartWorkerCheckinForBackgroundedAgent#QRqh#$8b#q5sisTailEndedminContinues#T4BjleavesOutPlugin
+
+##### 347 RM_GUARD @8223504
+ chose_backgroundhanded_originreportPathautonomousLoopDefaultmodelCapabilitiesByCachePathstrictModeSource#R8tamemoryCount#qEonauru#m3Lgit rev-listEndStreamSentdefaultsByIdplaceholdersRemovedresolved_model#bScfields_dropped#RvLg#QKwbreadFileReach#sErunner_waitcount_function_executable#gxpbDocumentHighlightsFullp25
+waitByNameconnector_tool_uses_in_batchfd_filestat_set_sizeconfig_writer#jxkversionChanged#mzpdcladditionalDirectoriesDeliveryfile_sync_gateprecompute_reuseopen_mouthfirstErroredAtturnsSent#wkAkept_batches#cxPaheapSpaceStatisticsmenorah[FtotalToolResultsCountucs-2thinsplast_event_type__RM_GUARD_OWN__runner_version#outputincludeDeclaration#jtzbdescriptionOverLimitCountMAX_SESSION_BYTESnail_care#JueleftOutReasonsarrow_up_downverify_micros--no-ignore-casesendsBySessionIdctrl+x b#$Pclru-cacheindexModifiedSecondstildeLiteralforgetArtifactDeletedThroughMcp#p4m#srDserver_progress#ArDaself_disallowed_overlap_countearlyKeys#Y9nnmachineHashchain_indexfd_prestat_getrefusedForPrincipalcard_step_again_kindDC4ranFieldslargest_message_charsconfigFileErrorswaitsForSession
+,loadRankinBuiltinUsersinvisiblePatternfailureEvent#MRPcardWaits#b_2bnestedDirsrefusedBearerSha256me-south-1AuthClientExecuteTokenRequestsessionCacheCreationInputTokenshasSSHmark_openedrerunOfferinternal/quic/diagnosticspacedStartIcircholdAtDeadline--semanticsessionsIncludedpeeledmostCharsserving_reasonheadInTranscriptignoreEnvUrlOmicronclubs#PmDmemberRemovalpouting_manloggedDownToPercentinHooksListlib/source-storybo
+
+##### 347 RM_GUARD @16316838
+ LAST_ROW DB_ALL_TABLES DB_BATCH_OPERATIONS DB_BEFORE_FIRST_ROW DB_BLOB DB_EVENT_NOTIFICATIONS DB_FINISH_QUERY DB_HIGH_PRECISION DB_LAST_INSERT_ID DB_LOW_PRECISION_DOUBLE DB_LOW_PRECISION_INT32 DB_LOW_PRECISION_INT64 DB_LOW_PRECISION_NUMBERS DB_MULTIPLE_RESULT_SETS DB_NAMED_PLACEHOLDERS DB_POSITIONAL_PLACEHOLDERS DB_PREPARED_QUERIES DB_QUERY_SIZE DB_SIMPLE_LOCKING DB_SYSTEM_TABLES DB_TABLES DB_TRANSACTIONS DB_UNICODE DB_VIEWS __STDIN __STDOUT __STDERR __FILE_DIR**Organization**: None configuredproject_post_id^[+-].*[iluEFLRZ]^[A-Za-z0-9][A-Za-z0-9._-]*$\x9E\r\n?|[\x85\u2028\u2029]sphereDetail__RM_GUARD_[A-Z_]+?__=
+^(Tagged|Chain)CINT^[\u2500-\u257f]$^>>>(?=[ ]|$)\s*What is left stays recorded; once[^\n]*? remove it\.SetOverwrite^\+[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\[bot\])?$getYChange^This site is not allowed due to safety restrictionsstructured[ _]output|does not support output format|output_config(?![.\w])loadpicture^[^-<>][^<>]*$peer did not return a certificate^(?:\.\/)?(?:go|cargo|make|mvn|gradle|gradlew|dotnet|swift|mix|sbt|lein|rake|zig|bazel|nx|turbo)\s+test\blanguage-([\w.+#-]+)^-+|-+$^[a-z0-9_+-]*:$^["'(<[{]+tsc --target esnextthirdpartyloader_empty^remote\.(.+)\.(url|pushurl)$trace_quad_form(?:^|[\s;&|(){}])=(?!=)\S|\$\{?\w+\}?(?::[htrelquQxsaAcP&]|\[)|\bargv\b|\$(?:[=~^]|\{[=~^(])|\(:<
+{propertyName:  . *  ={0,1}%>^[0-9]{1,15}$^ *\b(as|const|function)\b\n[^\S\n]*$[\s.!?]+$CUBEKPIMEMBERderivationStrict^https:\/\/(?!-)[A-Za-z0-9._-]+\/[^\s\\?#%]+$choose a fo
+
+##### 347 rm-guard @10159800
+ wd.' cannot be emptyoptions.detachedan unsigned integeroptions.killSignalsocket-fdoptions.serializationtranscript_advancedoptions.argsoptions.envPairsis not supported when specifying 'options.files'Invalid stdio option[Passing a stream.] is not yet implemented in Bun without an underlying file descriptor as stdio[[MCP] "home_not_in_placefolder_not_denied && \builtin test -r  && \builtin test -x /bin/sh && \builtin export PATH={ { \builtin test -x temporary_folderinstall_timed_outthe folder cannot go on PATHa diskless session has no folder of its ownClaude Code's file tools do not write to the rm-guard folder of the Claude Code config directory ($CLAUDE_CONFIG_DIR or ~/.claude), or through a link into it: a script there can run in place of rm. Write the file somewhere else. or could not be read (usual under an emulator); using ripgrep: /proc/self/exe ripgrep: could not check /proc/self/exe (); rg still starts from itarrays union, except fallbackModel, the restriction allowlists allowedMcpServers, allowedProviders, availableModels, strictKnownMarketplaces and allowedChannelPlugins, and sandbox.credentials.awsPairs and sandbox.ripgrep (the highest source that sets one owns it whole), modelOverrides (the whole map of the highest source that sets it, dropped when that source sits below the one that sets availableModels), managedMcpServers (server names union; a name set by two sources takes the higher source's whole entry), and the keys taken from the highest source only: the auth
+
+##### 347 rm-guard @10917262
+ d-admin holds the private git directories of cloud-session uploads and is managed by Claude Code; it cannot be written directlysettings review store write substitutes a proposal the owner is about to acceptS
+The Anthropic profile store holds the sign-in that decides which organization policy applies; it cannot be written directlyA file here could run with the next command, with no permission prompt.This writes a file that can stop a running session from saving its transcript.A
+profile store write substitutes the credential and organization behind managed settingsThis writes to the Claude Code rm-guard folder. A script there can run in place of rm in later shell commands, without asking anyone.A symbolic link on this path points through what looks like a network path, so Claude Code can't tell where the file would land
+: a symbolic link on this path points through what looks like a network path with "." or ".." in it, so Claude Code can't tell where the file would land. Find where the link really leads and write to that path.host-creds file rewrite redirects the bearer tokenT
+This writes to the Claude Code daemon.json, or to a file that stands in for it. The service that runs background sessions starts the workers listed there without asking anyone.adopt.json is the bg-fork handoff carrier and is managed by the harness; it cannot be written directlyadopt.json is a code-execution surface for the fork, and where that leads on disk could not be determined. So this may write to th
+
+##### 347 rm-guard @16361371
+ ealed contentsansi256(4)=
+RoundNearestTiesAway\$\d+|\$ARGUMENTS\[\d+\]connection_not_set_upendprogrammay draw a Shader: a checked file that runs on the GPU
+\[([^\]]{1,200})\]\([^()\s]{1,500}\)^version(?:_info)?\s*=\s*(\d+)\.(\d+)[-._]+$[,:]\s*
+[\\/\p{Cc}\uFFFD]^-[PLe@]+$$dist_uniformrotate_?z?endContour=
+\p{L}\uFFFD|\uFFFD\p{L}^[\w.+-]{1,64}$^warning: (?:unable to access |ignoring excessively large pattern )^(?<sign>[-+\u2212(]?)(?<currency>[$\u20AC\u00A3\u00A5])?
+&text-only role .{0,2}system.{0,2} messages requireStandardizeGuid(?:^|[^\w{$]|[^$]\{)(?:PATH|BASH_ENV|EXECIGNORE|(?:DY)?LD_\w+)\b|rm-guard|\{path\[|(?:^|[\s;&|({])path(?:\[[^\]\s]*\])?\+?="organizationUuid"\s*:\s*"([^"]*)"|"([0-9a-f-]{36})"))[\w./][\w./-]*<|>^jq(?:\s+(?:-[a-zA-Z]+|--[a-zA-Z-]+(?:=\S+)?))*(?:\s+'[^'`]*'|\s+"[^"`]*"|\s+[^-\s'"][^\s]*)+\s*$^[A-Za-z0-9._/\\:+@=,-]{1,1024}$^(-C|--git-dir|--work-tree)(?:=(.*))?$^([a-z]+-[a-z]+\d{1,2}|global|eu|us)$CornflakesBitMatrix\\#[\t ]*(?:[\r\n]|\r\n)^[\u0000-\u0020]+^https:\/\/([^/@:]+)\/([^/]+)\/([^/]+?)(?:\.git)?\/?$^Failed! +- Failed: +[1-9]i\u0307messaging.adaptors.http.flow.ErrorResponseCodeExecWait^[$%`!=]'([^'\s]*[^'\s:])'(?!:\s)|'(?=-)[^\p{L}\p{N}]|\p{Default_Ignorable_Code_Point}^[\s;,\u2014-]+HEX2OCT!\[[^\]]{0,300}\]\(<?((?:\.\/)?(?![/~.%])[^\s()#?<>:]{1,500}\.(?:png|jpe?g|gif|webp|svg))(?=[\s)>])\\ud[89a-f][0-9a-f]{2}=
+getgrent- Not tested: a workload identity profile sets its own base_url, which this test does not use\/bin\/activate(?:\.(?:csh|fish|nu|
+
+##### 347 rm-guard @18395033
+   =eimau
+    =emeru
+    =iguru
+    =ooteu
+    =etilu
+    =eadeu
+    =grouu
+    =framu
+    =nputu
+    =mageu
+        L	
+ineargraL9
+    =dienu
+    =egenu
+    =abelu
+    =arkeu
+    =ptgru#
+    =bjecu
+    =ptiou
+    =olylu#
+    =ictuu
+    =atteu
+    =olygu
+    =uoteu
+        L	
+adialgraL9
+    =dienu
+    =ectiu
+    =ummau
+    =elecu
+    =ourcu
+    =tronu
+    =witcu
+    =ymbou
+    =extau#
+    =extpu#
+    =ableu
+    =bodyu
+    =footu
+    =headu
+    =spanu
+    =ideou
+        L	
+ecomponeL9
+        L	
+nttransfL9
+xxxx----
+text-onlL9
+y role L9
+    =syst
+       L	
+ messageL9
+      L	
+s requirL9
+XECIGNORL9
+rm-guardL9\7
+XECIGNORL9
+rm-guardL9\7
+The userL9\7
+ just crL9\7
+eated a L9\7
+new, empL9\7
+artifactL9\7
+ and hasL9\7
+ it openL9\7
+ beside L9\7
+this conL9\7
+versatioL9\7
+       L	
+"organizL9
+        L	
+ationuuiL9
+<<<<>>>>
+--git-diL9\7
+--work-tL9\7
+https://L9\7
+avaagentL9
+lass-patL9
+llegal-aL9
+imit-modL9
+odule-paL9
+atch-modL9
+pgrade-mL9
+odule-paL9
+native-aL9\7
+howversiL9\7
+classpatL9\7
+FFFF!!!!
+Failed! L9\7
+- FailedL9\7
+''''''''
+mmmmcccc
+mcp__claL9\7
+ude-deviL9\7
+ce__chroL9\7
+!!!!!!!!fI
+\\\\uuuu
+////bbbb
+/bin/actL9\7
+&&&&&&&&
+    =nbsp
+    =looku
+    =searu2
+ (where L9\7
+the projL9\7
+ect liveL9\7
+uuuupppp
+        L	
+suppressL9
+jjjjssss
+    =jsonu
+-versionL9\7
+file:///L9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =liteuD
+    =pathu
+ composeL9\7
+ user-prL9\7
+ofiles-cL9\7
+heck/proL9\7
+file_cheL9\7
+ck.py L9
+send --tL9\7
+ --at-moL9\7
+ --also L9\7
+ --le
+
+##### 347 rm-guard @18395057
+ =iguru
+    =ooteu
+    =etilu
+    =eadeu
+    =grouu
+    =framu
+    =nputu
+    =mageu
+        L	
+ineargraL9
+    =dienu
+    =egenu
+    =abelu
+    =arkeu
+    =ptgru#
+    =bjecu
+    =ptiou
+    =olylu#
+    =ictuu
+    =atteu
+    =olygu
+    =uoteu
+        L	
+adialgraL9
+    =dienu
+    =ectiu
+    =ummau
+    =elecu
+    =ourcu
+    =tronu
+    =witcu
+    =ymbou
+    =extau#
+    =extpu#
+    =ableu
+    =bodyu
+    =footu
+    =headu
+    =spanu
+    =ideou
+        L	
+ecomponeL9
+        L	
+nttransfL9
+xxxx----
+text-onlL9
+y role L9
+    =syst
+       L	
+ messageL9
+      L	
+s requirL9
+XECIGNORL9
+rm-guardL9\7
+XECIGNORL9
+rm-guardL9\7
+The userL9\7
+ just crL9\7
+eated a L9\7
+new, empL9\7
+artifactL9\7
+ and hasL9\7
+ it openL9\7
+ beside L9\7
+this conL9\7
+versatioL9\7
+       L	
+"organizL9
+        L	
+ationuuiL9
+<<<<>>>>
+--git-diL9\7
+--work-tL9\7
+https://L9\7
+avaagentL9
+lass-patL9
+llegal-aL9
+imit-modL9
+odule-paL9
+atch-modL9
+pgrade-mL9
+odule-paL9
+native-aL9\7
+howversiL9\7
+classpatL9\7
+FFFF!!!!
+Failed! L9\7
+- FailedL9\7
+''''''''
+mmmmcccc
+mcp__claL9\7
+ude-deviL9\7
+ce__chroL9\7
+!!!!!!!!fI
+\\\\uuuu
+////bbbb
+/bin/actL9\7
+&&&&&&&&
+    =nbsp
+    =looku
+    =searu2
+ (where L9\7
+the projL9\7
+ect liveL9\7
+uuuupppp
+        L	
+suppressL9
+jjjjssss
+    =jsonu
+-versionL9\7
+file:///L9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =glob
+    =glob
+        L	
+ignorecaL9
+    =liteuD
+    =pathu
+ composeL9\7
+ user-prL9\7
+ofiles-cL9\7
+heck/proL9\7
+file_cheL9\7
+ck.py L9
+send --tL9\7
+ --at-moL9\7
+ --also L9\7
+ --leaviL9\7
+hhhhpppp
+    =ht
+
+##### 347 rmGuard @6989552
+ lddependencyProbeGenerationdevModsRootsopenSettingsFoldersglabConfigDenyAppliedisStrayCommonDirListedsessionPluginCacheDenyAppliedrootMoveHoldEnvbuiltConfigCredentialStoresDeniedisCommandsRefusedLoggeddenyLiteralSymlinkCandidatesinstalledConfigFoldersawsSwitchesAppliedbuiltConfigFoldersrefusedOverWorkingFolderOrBuildsettingsSubscriptionCleanupgitFileDeniesOfLastBuildlateSymlinkGrantDenyRootsselfExecGrantAttemptfileSyncStagingFoldersbuiltConfigCliCacheDeniedmxcLocalBindingDropLoggedreadBlockHoldsThroughMovesAppliedreadDenyRootReachSeenAtLookowedAtLastWrapdevModLinksWholenativeInstallDenyAppliedrmGuardRootsdeniesDroppedForAnotherHostownProgramDenyAppliedwasEnabledhasReloadedAtRootbuiltConfigMissingAddedDirDeniedgrantsAsWrittenstartedOncecommandsRefusedSignalnativeDeniesbuiltConfigSessionPluginCacheDeniedreadDenyRootFirstLookDuestagingDirsOfWriteRootsfolderMovesBegunbuiltConfigCommonDirDotGitGuardedmarketplaceDeniesdebugLogDenyAppliedbuiltConfigLegacyRemoteDirsDenieddeniesGivenToSandboxRuntimeAtStartinitializationPromisesandboxDisabledThisSessionruntimeInitializedaddedDirsNotMadelateSymlinkWriteGrantVetAppliedlateSymlinkGrantProfilebuiltConfigPatternWriteDenyTwinsmarketplacesSeenaddedDirsTakenBackbuiltConfigAwsSwitchesbuiltConfigProducerDirssandboxedCommandMayHoldPortbuiltConfigRecordedPathAsTextstartsFailedgitInfoDirPinAppliedbuiltConfigSshStoreDeniedrefusedLookInVisitundecidableWrapThisSessionbuiltAsThinClientbuiltConfigDenyLinkClassVetOnbuiltConfigDenyLinkTextVetOndesktopHelp
+
+##### 347 rmGuard @7026914
+ sitoryexitedDueToMaxBufferexitedDueToTimeoutERR_UNKNOWN_SIGNAL--hidden--null-data.bzrexecFileNoThrowrefusedSessionExitStartedstripFinalNewlineisCanceledgitHooksAlsoLosepreserveOutputOnErrorsharesConsoleuseCwdgitStartsInallowRepoGitHookskillOutrightleftRunningPgidinheritFdwithoutControllingTerminalallowGitTerminalPromptwaitForExitAfterKillabortSignalgroupEndsAtExitgitReadsUnpinnedshortMessageabortEndsProcessGrouponStderrDatastartsDuringShutdownlineOnFd3tellBeforeKillMAX_STRING_LENGTHoriginalMessageCountgetSystemErrorNamereplaceProbedEnvKeysmarkSnapshotAvailablegetIsUnattendedShellLineearlyBuildrmGuardPartnoGitPromptsstartup_filesgitConfigPathsandboxMaskedEnvnoBashEnvtmpDirBackstopwatchedSleepextraGitConfiguseSandboxsandboxTmpDirsetupUncertainshellToolCommandcommandCaFileshell_prefixgitConfigIncludesextglob_patternrealpathNativeCbAccountSkillLoadadoptShellOutputRootwindowsFlagsrelookedioPathretried_after_too_largerecheckBeforeWritehandleStatsposixFsAtdrmkdiratlistsAnotherLandingfstatCbshellExportspendingPidspendingUnsubscribereadStarttimestarttimeliveProcessesByAgentIdendThroughHandleshellsRunningshellsStartedlastStopadopted_shellsliveShellCommandsowedSandboxCleanupsoutputEndedisExitSweepEnabledstartedAgainisIdleCompactinglastAskedMsgetStderrTailcpuAccountWindowspawnMsgetStdoutprocCpuTimecpuTimeMsresourceUsagebytesTotalstopCarryingCommandTextreadFileBytesno_note_backgroundno_note_running#Ih6byCallfirstSeenAtgraceMsOverridemovedForJobchanged_or_failed_onlycommandClassnarrowed_to

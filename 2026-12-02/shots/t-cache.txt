@@ -1,0 +1,43 @@
+# two print-mode turns in one session: --thinking low, then --session <id> --thinking high
+## cache-170-plain
+req1: messages=1 thinking={"type": "adaptive", "display": "summarized"} output_config={"effort": "low"}
+       mid-conversation system msgs=[]
+req2: messages=3 thinking={"type": "adaptive", "display": "summarized"} output_config={"effort": "high"}
+       mid-conversation system msgs=[]
+unchanged (ignoring moving cache_control): {'tools': True, 'system': True, 'thinking': True, 'output_config': False} | req1.messages is prefix of req2.messages: True
+  appended: {"role": "assistant", "content": [{"type": "text", "text": "MOCK-REPLY: ok (8 chars in last user turn)"}]}
+  appended: {"role": "user", "content": [{"type": "text", "text": "turn two"}]}
+common prefix req1->req2: 7091 of 7236 chars of req1 (98.0%)
+## cache-170-effort
+req1: messages=2 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'})]
+req2: messages=5 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'}), (4, {'effort': 'high'})]
+unchanged (ignoring moving cache_control): {'tools': True, 'system': True, 'thinking': True, 'output_config': True} | req1.messages is prefix of req2.messages: True
+  appended: {"role": "assistant", "content": [{"type": "text", "text": "MOCK-REPLY: ok (8 chars in last user turn)"}]}
+  appended: {"role": "user", "content": [{"type": "text", "text": "turn two"}]}
+  appended: {"role": "system", "content": [], "output_config": {"effort": "high"}}
+common prefix req1->req2: 7252 of 7368 chars of req1 (98.4%)
+## cache-170-tools
+req1: messages=2 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'})]
+req2: messages=6 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'}), (4, None), (5, {'effort': 'low'})]
+unchanged (ignoring moving cache_control): {'tools': True, 'system': True, 'thinking': True, 'output_config': True} | req1.messages is prefix of req2.messages: True
+  appended: {"role": "assistant", "content": [{"type": "text", "text": "MOCK-REPLY: ok (8 chars in last user turn)"}]}
+  appended: {"role": "user", "content": [{"type": "text", "text": "turn two"}]}
+  appended: {"role": "system", "content": [{"type": "text", "text": "Updated system prompt section \"tools\":\n\n<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc
+  appended: {"role": "system", "content": [], "output_config": {"effort": "low"}}
+common prefix req1->req2: 5206 of 5322 chars of req1 (97.8%)
+## cache-170-toolsoff
+req1: messages=2 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'})]
+req2: messages=6 thinking={"type": "adaptive", "display": "summarized", "block_binding": {"prefix_mismatch_behavior": "drop_block"}} output_config={"effort": "low"}
+       mid-conversation system msgs=[(1, {'effort': 'low'}), (4, None), (5, {'effort': 'low'})]
+unchanged (ignoring moving cache_control): {'tools': False, 'system': True, 'thinking': True, 'output_config': True} | req1.messages is prefix of req2.messages: True
+  tools req1: ['read', 'bash'] req2: ['read', 'bash', 'edit']
+  appended: {"role": "assistant", "content": [{"type": "text", "text": "MOCK-REPLY: ok (8 chars in last user turn)"}]}
+  appended: {"role": "user", "content": [{"type": "text", "text": "turn two"}]}
+  appended: {"role": "system", "content": [{"type": "text", "text": "Updated system prompt section \"tools\":\n\n<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc
+  appended: {"role": "system", "content": [], "output_config": {"effort": "low"}}
+common prefix req1->req2: 1503 of 5114 chars of req1 (29.4%)

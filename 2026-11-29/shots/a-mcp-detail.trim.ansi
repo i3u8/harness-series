@@ -1,0 +1,15 @@
+  relkit
+  MCP server
+
+  Status:           ✔ connected
+  Command:          python3 /workspace/harness-series/2026-11-29/mock/mcpskills.py
+  Protocol:         2026-07-28
+  Config location:  /workspace/harness-series/2026-11-29/sb/a/home/.claude/.claude.json
+  Capabilities:     1 tool · 1 prompt
+
+  ❯ View tools
+    Reconnect
+    Disable in this project
+    Back
+
+  ↑/↓ to navigate · Enter to select · Esc to go back

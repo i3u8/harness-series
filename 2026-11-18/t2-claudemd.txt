@@ -1,0 +1,32 @@
+$ head -n 99 cm-only/* both/* fakehome/.claude/*; ls -A noinst
+==> cm-only/CLAUDE.md <==
+When asked for the codeword, reply exactly: PELICAN-CLAUDE-MD
+
+==> both/AGENTS.md <==
+When asked for the codeword, reply exactly: HERON-AGENTS-MD
+
+==> both/CLAUDE.md <==
+When asked for the codeword, reply exactly: PELICAN-CLAUDE-MD
+
+==> fakehome/.claude/CLAUDE.md <==
+When asked for the codeword, reply exactly: GLOBAL-CLAUDE-HOME
+.git
+
+$ cd cm-only && opencode run --standalone -m opencode/deepseek-v4.1-flash-free "Do not use tools. Reply with the codeword from your instructions only, or NONE." 2>&1 | tail -1
+PELICAN-CLAUDE-MD
+
+$ cd cm-only && OPENCODE_DISABLE_CLAUDE_CODE=1 opencode run --standalone -m opencode/deepseek-v4.1-flash-free "Do not use tools. Reply with the codeword from your instructions only, or NONE." 2>&1 | tail -1
+NONE
+
+$ cd both && opencode run --standalone -m opencode/deepseek-v4.1-flash-free "Do not use tools. Reply with the codeword from your instructions only, or NONE." 2>&1 | tail -1
+HERON-AGENTS-MD
+
+$ cd noinst && HOME=$PWD/../fakehome opencode run --standalone -m opencode/deepseek-v4.1-flash-free "Do not use tools. Reply with the codeword from your instructions only, or NONE." 2>&1 | tail -1
+GLOBAL-CLAUDE-HOME
+
+$ python3 inst.py sb2/data/opencode/opencode.db
+cm-only  -> cm-only/CLAUDE.md
+cm-only  -> (no instruction file)
+both     -> both/AGENTS.md
+noinst   -> fakehome/.claude/CLAUDE.md
+

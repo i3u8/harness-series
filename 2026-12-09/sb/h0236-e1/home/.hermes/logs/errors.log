@@ -1,0 +1,5 @@
+2026-12-09 09:02:26,214 WARNING hermes_cli.post_update: config migration skipped: This config predates version 12 (~2 years old) and can no longer be auto-migrated. Back up ~/.hermes/config.yaml and run `hermes setup` to regenerate, or manually set _config_version: 12 after reviewing the changelog.
+2026-12-09 09:02:27,028 WARNING hermes_cli.source_releases: Could not resolve the stable source release: <urlopen error [Errno 111] Connection refused>
+2026-12-09 09:02:30,865 WARNING gateway.run: No messaging platforms enabled.
+2026-12-09 09:02:36,016 WARNING [local-523e7523b8449b40b1010995a37863289c430d6de21a6778025a0aac146c7fb4] agent.tool_executor: Tool terminal returned error (0.01s): {"output": "", "exit_code": -1, "error": "BLOCKED: Command flagged as dangerous (shell command via -c/-lc flag) but cron jobs run without a user present to approve it. Find an alternative approach tha
+2026-12-09 09:02:37,615 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=no supervisor=none parent_pid=54 parent_name=sand-exit-watch loadavg_1m=1.07

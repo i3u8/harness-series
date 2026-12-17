@@ -1,0 +1,1 @@
+export XDG_DATA_HOME=/workspace/harness-series/2026-11-18/sb/data XDG_CONFIG_HOME=/workspace/harness-series/2026-11-18/sb/config XDG_STATE_HOME=/workspace/harness-series/2026-11-18/sb/state XDG_CACHE_HOME=/workspace/harness-series/2026-11-18/sb/cache

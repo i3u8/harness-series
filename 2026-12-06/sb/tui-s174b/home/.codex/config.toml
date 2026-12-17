@@ -1,0 +1,18 @@
+model = "gpt-5.5"
+openai_base_url = "http://127.0.0.1:18090/t/s174b/v1"
+forced_login_method = "api"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[feedback]
+enabled = false
+[tui]
+screen_reader_detection_done = true
+collapse_turn_details = false
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 2
+[notice.model_migrations]
+"gpt-5.5" = "gpt-6-sol"
+[projects."/workspace/harness-series/2026-12-06/proj"]
+trust_level = "trusted"

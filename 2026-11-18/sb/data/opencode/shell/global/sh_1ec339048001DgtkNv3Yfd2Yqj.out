@@ -1,0 +1,6 @@
+2:  "$schema": "https://json-schema.org/draft/2020-12/schema",
+3:  "$id": "https://opencode.ai/config.json",
+4:  "type": "object",
+5:  "properties": {
+888:  "additionalProperties": false,
+889:  "$defs": {

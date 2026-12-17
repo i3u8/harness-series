@@ -1,0 +1,64 @@
+################ codex 175  
+$ codex exec  "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-175-default.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-175-default.txt ESC
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-175-default.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:58:48.796479Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-13T00:58:48.798589Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+  -> exit=0  file exists? no  mock requests: 2
+################ codex 175  -s workspace-write
+$ codex exec -s workspace-write "RUN:touch /workspace/harness-series/2026-12-13/outside/e2-175-ws.txt ESC"
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+model: gpt-5.5
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+user
+RUN:touch /workspace/harness-series/2026-12-13/outside/e2-175-ws.txt ESC
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher
+exec
+/bin/bash -lc 'touch /workspace/harness-series/2026-12-13/outside/e2-175-ws.txt' in /workspace/harness-series/2026-12-13/proj
+2026-12-13T00:58:55.333538Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-13T00:58:55.334813Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+  -> exit=0  file exists? no  mock requests: 2
+e2-174-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-174-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-175-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-default 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-default 009 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-ws 008 turn user sandbox_mode= workspace-write auto_review_enabled= False
+e2-177-ws 009 turn user sandbox_mode= workspace-write auto_review_enabled= False

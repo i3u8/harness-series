@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "providers": {
+    "xai": { "settings": { "baseURL": "http://127.0.0.1:18080/t/oc231-xai/v1", "apiKey": "xai-fake-not-a-real-key" } }
+  },
+  "model": "xai/grok-4.7",
+  "small_model": "xai/grok-4.7"
+}

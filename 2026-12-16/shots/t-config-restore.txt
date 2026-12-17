@@ -1,0 +1,38 @@
+## 346  CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=unset  (~/.claude.json cut to 200 bytes)
+$ claude -p 'second run'
+Claude configuration file at ~/.claude.json is corrupted: JSON Parse error: Expected '}'
+The corrupted file has been backed up to: ~/.claude/backups/.claude.json.corrupted.1797383432279
+A backup file exists at: ~/.claude/backups/.claude.json.backup.1797383431447
+You can manually restore it by running: cp -f "~/.claude/backups/.claude.json.backup.1797383431447" "~/.claude.json"
+Configuration error in ~/.claude.json: JSON Parse error: Expected '}'
+[exit=1]
+after: ~/.claude.json valid JSON? no; files: .claude.json
+
+## 346  CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=1  (~/.claude.json cut to 200 bytes)
+$ claude -p 'second run'
+Claude configuration file at ~/.claude.json is corrupted: JSON Parse error: Expected '}'
+The corrupted file has been backed up to: ~/.claude/backups/.claude.json.corrupted.1797383433237
+A backup file exists at: ~/.claude/backups/.claude.json.backup.1797383432415
+You can manually restore it by running: cp -f "~/.claude/backups/.claude.json.backup.1797383432415" "~/.claude.json"
+Configuration error in ~/.claude.json: JSON Parse error: Expected '}'
+[exit=1]
+after: ~/.claude.json valid JSON? no; files: .claude.json
+
+## 348  CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=unset  (~/.claude.json cut to 200 bytes)
+$ claude -p 'second run'
+Claude configuration file at ~/.claude.json is corrupted: JSON Parse error: Expected '}'
+The corrupted file has been backed up to: ~/.claude/backups/.claude.json.corrupted.1797383434198
+A backup file exists at: ~/.claude/backups/.claude.json.backup.1797383433384
+You can manually restore it by running: cp -f "~/.claude/backups/.claude.json.backup.1797383433384" "~/.claude.json"
+Configuration error in ~/.claude.json: JSON Parse error: Expected '}'
+[exit=1]
+after: ~/.claude.json valid JSON? no; files: .claude.json
+
+## 348  CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=1  (~/.claude.json cut to 200 bytes)
+$ claude -p 'second run'
+Claude configuration file at ~/.claude.json is corrupted: JSON Parse error: Expected '}'
+The corrupted file has been backed up to: ~/.claude/backups/.claude.json.corrupted.1797383435158
+Restored ~/.claude.json from ~/.claude/backups/.claude.json.backup.1797383434336. Changes made since that backup are lost.
+MOCK-REPLY: ok (591 chars in last user turn)
+[exit=0]
+after: ~/.claude.json valid JSON? yes; files: .claude.json
